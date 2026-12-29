@@ -1,0 +1,351 @@
+{
+  "engine": "v26.11.0",
+  "cases": 20,
+  "paths": 240,
+  "random": 2400,
+  "frames": 154787,
+  "requests": 43926,
+  "treeSpans": 312417,
+  "detail": [
+    {
+      "id": 1,
+      "score": 100,
+      "steps": 7,
+      "timing": 105,
+      "damage": 2937,
+      "alt": 100,
+      "wrong": 158898,
+      "idle": 110426,
+      "recovered": 95,
+      "proof": [
+        "stack",
+        "release",
+        "trace",
+        "traffic"
+      ]
+    },
+    {
+      "id": 2,
+      "score": 100,
+      "steps": 7,
+      "timing": 105,
+      "damage": 2755,
+      "alt": 100,
+      "wrong": 80177,
+      "idle": 56590,
+      "recovered": 95,
+      "proof": [
+        "gc",
+        "mem",
+        "log",
+        "restart"
+      ]
+    },
+    {
+      "id": 3,
+      "score": 100,
+      "steps": 7,
+      "timing": 105,
+      "damage": 1563,
+      "alt": 100,
+      "wrong": 89639,
+      "idle": 71362,
+      "recovered": 94,
+      "proof": [
+        "connection",
+        "tx",
+        "trace",
+        "dbload"
+      ]
+    },
+    {
+      "id": 4,
+      "score": 100,
+      "steps": 7,
+      "timing": 105,
+      "damage": 1605,
+      "alt": 100,
+      "wrong": 79635,
+      "idle": 43626,
+      "recovered": 95,
+      "proof": [
+        "plan",
+        "log",
+        "trace",
+        "locks"
+      ]
+    },
+    {
+      "id": 5,
+      "score": 99,
+      "steps": 8,
+      "timing": 120,
+      "damage": 1758,
+      "alt": 100,
+      "wrong": 97743,
+      "idle": 71349,
+      "recovered": 94,
+      "proof": [
+        "locks",
+        "connection",
+        "log",
+        "victim"
+      ]
+    },
+    {
+      "id": 6,
+      "score": 100,
+      "steps": 7,
+      "timing": 105,
+      "damage": 1312,
+      "alt": 100,
+      "wrong": 53061,
+      "idle": 36845,
+      "recovered": 95,
+      "proof": [
+        "victim",
+        "log",
+        "trace",
+        "locks"
+      ]
+    },
+    {
+      "id": 7,
+      "score": 100,
+      "steps": 7,
+      "timing": 105,
+      "damage": 4270,
+      "alt": 100,
+      "wrong": 360334,
+      "idle": 170935,
+      "recovered": 94,
+      "proof": [
+        "key",
+        "dbload",
+        "log",
+        "ttl"
+      ]
+    },
+    {
+      "id": 8,
+      "score": 100,
+      "steps": 7,
+      "timing": 105,
+      "damage": 3225,
+      "alt": 100,
+      "wrong": 149263,
+      "idle": 91338,
+      "recovered": 95,
+      "proof": [
+        "ttl",
+        "dbload",
+        "trace",
+        "evict"
+      ]
+    },
+    {
+      "id": 9,
+      "score": 100,
+      "steps": 7,
+      "timing": 105,
+      "damage": 3503,
+      "alt": 100,
+      "wrong": 160292,
+      "idle": 105243,
+      "recovered": 95,
+      "proof": [
+        "evict",
+        "log",
+        "dbload",
+        "traffic"
+      ]
+    },
+    {
+      "id": 10,
+      "score": 100,
+      "steps": 7,
+      "timing": 105,
+      "damage": 2048,
+      "alt": 98,
+      "wrong": 51673,
+      "idle": 34925,
+      "recovered": 94,
+      "proof": [
+        "ready",
+        "stack",
+        "trace",
+        "ack"
+      ]
+    },
+    {
+      "id": 11,
+      "score": 100,
+      "steps": 7,
+      "timing": 105,
+      "damage": 1446,
+      "alt": 100,
+      "wrong": 38595,
+      "idle": 27374,
+      "recovered": 95,
+      "proof": [
+        "ack",
+        "stack",
+        "log",
+        "ready"
+      ]
+    },
+    {
+      "id": 12,
+      "score": 99,
+      "steps": 8,
+      "timing": 120,
+      "damage": 1465,
+      "alt": 100,
+      "wrong": 35066,
+      "idle": 24317,
+      "recovered": 95,
+      "proof": [
+        "redelivery",
+        "query",
+        "log",
+        "victim"
+      ]
+    },
+    {
+      "id": 13,
+      "score": 100,
+      "steps": 7,
+      "timing": 105,
+      "damage": 2535,
+      "alt": 100,
+      "wrong": 149135,
+      "idle": 80441,
+      "recovered": 95,
+      "proof": [
+        "workpool",
+        "trace",
+        "log",
+        "dbload"
+      ]
+    },
+    {
+      "id": 14,
+      "score": 99,
+      "steps": 8,
+      "timing": 120,
+      "damage": 3144,
+      "alt": 100,
+      "wrong": 165188,
+      "idle": 81965,
+      "recovered": 93,
+      "proof": [
+        "trace",
+        "log",
+        "workpool",
+        "traffic"
+      ]
+    },
+    {
+      "id": 15,
+      "score": 99,
+      "steps": 8,
+      "timing": 120,
+      "damage": 2099,
+      "alt": 100,
+      "wrong": 91408,
+      "idle": 55591,
+      "recovered": 95,
+      "proof": [
+        "quota",
+        "cpu",
+        "log",
+        "stack"
+      ]
+    },
+    {
+      "id": 16,
+      "score": 99,
+      "steps": 8,
+      "timing": 120,
+      "damage": 844,
+      "alt": 100,
+      "wrong": 42571,
+      "idle": 26799,
+      "recovered": 94,
+      "proof": [
+        "restart",
+        "heap",
+        "log",
+        "gc"
+      ]
+    },
+    {
+      "id": 17,
+      "score": 98,
+      "steps": 10,
+      "timing": 150,
+      "damage": 4315,
+      "alt": 100,
+      "wrong": 77293,
+      "idle": 53850,
+      "recovered": 93,
+      "proof": [
+        "probe",
+        "release",
+        "log",
+        "mem"
+      ]
+    },
+    {
+      "id": 18,
+      "score": 99,
+      "steps": 8,
+      "timing": 120,
+      "damage": 2294,
+      "alt": 100,
+      "wrong": 79619,
+      "idle": 16895,
+      "recovered": 96,
+      "proof": [
+        "split",
+        "version",
+        "log",
+        "routine"
+      ]
+    },
+    {
+      "id": 19,
+      "score": 99,
+      "steps": 8,
+      "timing": 120,
+      "damage": 1039,
+      "alt": 100,
+      "wrong": 46126,
+      "idle": 32404,
+      "recovered": 94,
+      "proof": [
+        "trace",
+        "log",
+        "tail",
+        "dbload"
+      ]
+    },
+    {
+      "id": 20,
+      "score": 98,
+      "steps": 13,
+      "timing": 195,
+      "damage": 9858,
+      "alt": 98,
+      "wrong": 206424,
+      "idle": 155614,
+      "recovered": 90,
+      "proof": [
+        "origin",
+        "speed",
+        "dbload",
+        "traffic"
+      ]
+    }
+  ]
+}

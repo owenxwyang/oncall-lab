@@ -1,0 +1,113 @@
+{
+  "version": "Chrome/159.0.8154.113",
+  "done": [
+    "首次启动直接告警、首击证据、说明和日报",
+    "键盘命令、Tab 补全、方向键历史、无效输入拒绝、日志级别",
+    "实例、时间、服务、请求 ID 和关键词联动，日志与慢段双向回查",
+    "图表键盘检查、历史只读、同组对照、四倍速、暂停与快进",
+    "三级提示、无提示考核、自由模式、重开与更换种子",
+    "完全关闭入口、空窗、不可确认、撤回、中文组合输入、原样文本、刷新与提前交班",
+    "错题练习、主题重练、灰度组、证据回看与跨关存档",
+    "写出本地 JSON 与 CSV，拒绝损坏备份，恢复原始进度与记录",
+    "损坏本地存档后重新开始，禁用存储时仍可推进、标记与切关",
+    "390 像素真实点击，错误处置、未满足条件、失败和重开"
+  ],
+  "groups": [
+    {
+      "version": "Chrome/159.0.8154.113",
+      "group": "query",
+      "ms": 785,
+      "observedClickProcessingMs": [
+        9,
+        7,
+        1,
+        2,
+        6,
+        0,
+        5,
+        4,
+        4,
+        3,
+        4,
+        0,
+        3,
+        3
+      ],
+      "external": 0,
+      "errors": 0
+    },
+    {
+      "version": "Chrome/159.0.8154.113",
+      "group": "time",
+      "ms": 2427,
+      "observedClickProcessingMs": [
+        2,
+        6,
+        2,
+        6,
+        3,
+        3,
+        1,
+        3,
+        1,
+        6,
+        2,
+        8,
+        1,
+        1,
+        5,
+        5,
+        1,
+        2,
+        1,
+        6,
+        1,
+        5,
+        1
+      ],
+      "external": 0,
+      "errors": 0
+    },
+    {
+      "version": "Chrome/159.0.8154.113",
+      "group": "failure",
+      "ms": 844,
+      "observedClickProcessingMs": [],
+      "external": 0,
+      "errors": 0
+    },
+    {
+      "version": "Chrome/159.0.8154.113",
+      "group": "storage",
+      "ms": 1825,
+      "observedClickProcessingMs": [],
+      "external": 0,
+      "errors": 0
+    },
+    {
+      "version": "Chrome/159.0.8154.113",
+      "group": "narrow",
+      "ms": 617,
+      "observedClickProcessingMs": [
+        6,
+        4,
+        1,
+        7,
+        2,
+        2,
+        2,
+        7,
+        4,
+        1,
+        2,
+        3,
+        1,
+        26
+      ],
+      "external": 0,
+      "errors": 0
+    }
+  ],
+  "external": 0,
+  "errors": 0
+}

@@ -1,0 +1,26 @@
+{
+  "v": 3,
+  "current": 1,
+  "games": [
+    {
+      "id": 1,
+      "seed": 1932,
+      "mode": "guide",
+      "t": 0,
+      "ops": [],
+      "pins": [
+        {
+          "k": "traffic",
+          "t": 0,
+          "s": "all"
+        }
+      ],
+      "guess": [],
+      "hints": 0,
+      "note": "",
+      "confirmed": null,
+      "closed": null
+    }
+  ],
+  "records": []
+}

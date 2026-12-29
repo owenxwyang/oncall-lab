@@ -1,0 +1,2783 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>值班现场 · 潮汐票务演练室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='7' width='32' height='32' fill='%2313293a'/%3E%3Cpath fill='%234ce2c1' d='M13 11h6l3 14H10zM15 4h2v5h-2zM3 10l9-3v5zm26 0-9-3v5z'/%3E%3C/svg%3E">
+<style>:root{
+  --bg:#f3f6f8;--card:#fff;--ink:#142738;--text:#304657;--sub:#5b6c7d;--muted:#6b7c8b;
+  --teal:#00796c;--aqua:#00877a;--tint:#eaf8f5;--dark:#102535;--nav:#112536;--line:#dce4e9;
+  --lite:#eef3f6;--red:#c43c28;--amber:#945817;--radius:15px;
+  --mono:"SF Mono","Menlo","Consolas",monospace;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:14px;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol{margin:0}
+body:has(dialog[open]){overflow:hidden}
+b,strong{font-weight:630}
+a,button,select,input,textarea{font:inherit;color:inherit}
+button,input,textarea,select{-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;border:0;background:transparent;cursor:pointer;line-height:1.45;transition:background .15s,border-color .15s,color .15s}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #279cdd;outline-offset:2px;z-index:2}
+button:active:not(:disabled){transform:translateY(1px)}
+input::placeholder,textarea::placeholder{color:#718091}
+input,select,textarea{min-width:0;outline:none;border:1px solid #d3dde4;border-radius:8px;background:#fff}
+select{appearance:none;-webkit-appearance:none;font-size:13px;padding:6px 28px 6px 10px;height:33px;cursor:pointer;color:var(--text);max-width:100%;line-height:1.4}
+.select{display:inline-flex;align-items:center;position:relative;min-width:0;max-width:100%}
+.select .ic{position:absolute;right:8px;color:var(--sub);pointer-events:none}
+.ic{flex:0 0 auto;vertical-align:middle;display:inline-block}
+.icon-btn{color:var(--sub);width:32px;height:32px;border-radius:7px;flex:0 0 auto}
+.icon-btn:not(:disabled):hover,.hint-btn:hover,.mini:hover{color:var(--teal);background:var(--tint)}
+.mono,code,time,kbd,.event-time{font-family:var(--mono)}
+code{font-size:12px;word-break:break-word}
+h1{font-size:26px;line-height:1.35;letter-spacing:.1px;font-weight:680}
+h2,h3{display:flex;align-items:center;gap:8px;font-size:16px;line-height:1.4;font-weight:650}
+h3{font-size:14px}
+h2 .ic{color:var(--teal)}
+small,.micro{font-size:12px;color:var(--sub);line-height:1.6}
+.micro{margin-top:13px}
+.mini{font-size:12px;color:var(--teal);font-weight:550;gap:4px;border-radius:5px;min-height:25px;padding:1px 4px}
+.right{display:flex;align-items:center;margin-left:auto}
+.max{width:min(1440px,100%);margin:0 auto;padding:0 clamp(20px,3.6vw,54px)}
+.top{background:var(--nav);color:#fafcfd}
+.topinner{height:62px;display:flex;align-items:center;gap:clamp(28px,4.2vw,70px)}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;line-height:1}
+.brand b{font-size:20px;font-weight:680;letter-spacing:1px}
+.brand span{color:#83efcf;background:#173e44;padding:5px 7px;border-radius:5px;font-weight:550;font-size:11px}
+nav{display:flex;align-items:center;height:100%;gap:clamp(15px,2vw,34px)}
+nav button{position:relative;height:100%;color:#bdcbd6;font-size:14px;font-weight:520;gap:8px;white-space:nowrap}
+nav .selected,nav button:hover{color:white}
+nav .selected .ic{color:#66dfc0}
+nav .selected:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0;background:#53ddb7}
+.header-extra{gap:18px;color:#eef5f8}
+.header-extra button:hover{color:#77e3c8}
+.header-extra .save-state{font-size:12px;color:#b9cbd4}
+.save-state .ic{color:#67daba}
+.cmd-btn{padding:6px 8px 6px 10px;border-radius:8px;border:1px solid #49606f;background:#203748;font-size:13px}
+kbd{font-size:11px;padding:0 4px;border:1px solid #4b6271;color:#cadeea;background:#2c4557;border-radius:4px}
+.top-help{color:#c5d5df;width:24px}
+.top-help:not(:disabled):hover{background:transparent;color:#fff}
+.incident{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:23px 0 21px}
+.subject{min-width:0}
+.eyebrow,.clockline,.action-summary,.gallery-summary{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:500;color:var(--sub)}
+.eyebrow .mono{font-size:12px;color:#405367;font-weight:650}
+.eyebrow i,.clockline i,.action-summary i{width:1px;height:12px;background:#c5d2db;margin:0 3px}
+.divider{color:#5b6c7d}
+.incident h1{margin:7px 0 5px}
+.incident p{color:#536879;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;line-height:1.4;white-space:nowrap;border-radius:5px;padding:3px 7px;background:var(--lite);color:var(--sub);font-weight:600}
+.bad,.error{color:#b93926;background:#ffebe6}
+.eyebrow .pill{padding:3px 8px;font-size:12px}
+.eyebrow .pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.ok,.chosen{color:#006b5e;background:#e3f7f2}
+.blue,.info{color:#286080;background:#e7f2f9}
+.warn,.amber{color:var(--amber);background:#fff4df}
+.danger-text{color:var(--red)!important}
+.controls{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:11px}
+.clockline{gap:6px;font-size:13px}
+.clockline strong{font-size:17px;color:var(--ink)}
+.clockline i{margin:0 8px}
+.clockline b{color:var(--ink);font-size:16px;line-height:1}
+.clockline b span{color:var(--sub);font-size:13px;font-weight:500}
+.control-buttons{display:flex;align-items:center;gap:7px}
+.control-buttons button,.secondary,.primary{border:1px solid #cfdbe2;min-height:37px;padding:7px 14px;border-radius:9px;background:#fff;font-weight:550;font-size:13px;color:#233c4e;box-shadow:0 1px 2px #18304606}
+.control-buttons .ic-play{color:var(--aqua)}
+.control-buttons .pause{color:var(--teal);background:#ebfbf7}
+.control-buttons .icon-btn{padding:5px;width:37px}
+.control-buttons button:hover,.secondary:hover,.select select:hover,.chip:hover{background:#f5fbfb;border-color:#a1bebc}
+.primary{color:#fff;background:var(--teal);border-color:var(--teal)}
+.primary:hover:not(:disabled){background:#006b60;border-color:#006b60}
+.primary.danger{background:#bd3e29;border-color:#bd3e29}
+.primary.danger:hover{background:#a93727;border-color:#a93727}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(302px,25.2vw,350px);gap:20px;align-items:start}
+.workspace{display:flex;flex-direction:column;min-width:0;gap:17px}
+.card{background:#fff;border:1px solid var(--line);box-shadow:0 2px 4px #142a3e03;border-radius:var(--radius);min-width:0}
+.signals{padding:15px 22px 17px;position:relative}
+.tools-top,.filters-top,.rail-head,.sub-head,.plot-legend,.trace-head,.inline-actions{display:flex;align-items:center;gap:9px}
+.tools-top h2{margin-right:6px}
+.time-select{font-size:12px;gap:6px;color:#536979;background:#f2f6f8;border-radius:6px;padding:4px 9px}
+.time-select:hover{background:var(--lite);color:var(--teal)}
+.live{width:7px;height:7px;display:inline-block;border-radius:50%;background:#138678}
+.live.past{background:#cb8123}
+.filters-top{gap:8px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0 0;border-bottom:1px solid var(--line)}
+.metric{display:flex;flex-direction:column;align-items:flex-start;border-radius:7px 7px 0 0;position:relative;padding:3px 10px 13px clamp(9px,1.6vw,25px);gap:2px}
+.metric+.metric:before{content:"";position:absolute;left:0;top:7px;bottom:19px;width:1px;background:#e6ecef}
+.metric:first-child{padding-left:2px}
+.metric:hover{background:#f6fafb}
+.metric.active:after{content:"";height:2px;position:absolute;bottom:-1px;left:0;right:0;background:var(--teal)}
+.metric.warn{background:transparent}
+.metric.warn:hover{background:#fff8f6}
+.metric.warn.active:after{background:#e65343}
+.metric-name{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:7px}
+.arrowmark{color:var(--red);font-size:14px}
+.metric-value{font-size:clamp(24px,2.2vw,32px);font-weight:650;line-height:1.25;color:var(--ink);letter-spacing:-.6px;white-space:nowrap}
+.metric.warn.active .metric-value,.metric.warn.active .metric-value small{color:var(--red)}
+.metric-value small{font-size:13px;color:#4e6473;font-weight:500;letter-spacing:0}
+.metric-ref{font-size:12px;color:var(--sub)}
+.metric-ref em{font-size:11px;color:var(--red);font-style:normal;margin-left:8px}
+.compact .metrics{border:0;margin-top:11px}
+.compact .metric{padding-bottom:1px}
+.compact .metric.active:after{display:none}
+.compact .metric-value{font-size:23px}
+.compact .metric-ref{display:none}
+.plot-legend{font-size:12px;color:var(--sub);margin:8px 0 20px;gap:6px}
+.bare select{height:29px;border:0;font-size:12px;font-weight:560;background:var(--lite);padding-left:9px;padding-right:24px}
+.legend-dash{width:19px;border-bottom:1.5px dashed #738392;margin-left:9px}
+.plot-legend .right{gap:5px}
+.plot-legend .mini{color:#536b7a}
+.plot-legend .icon-btn{width:25px;height:24px}
+#chart{position:relative;height:clamp(112px,14.2vh,155px);margin:0 6px 27px 45px;cursor:crosshair;isolation:isolate}
+#chart>svg{width:100%;height:100%;position:absolute;left:0;top:0;overflow:visible;z-index:1;pointer-events:none}
+.gridline,.x-axis,.y-axis,.marker,.plot-dot,#cross,#tooltip,.no-data{position:absolute;pointer-events:none}
+.gridline{left:0;right:0;height:1px;background:#e8eef1}
+.x-axis,.y-axis{font-size:11px;color:#607382;font-variant-numeric:tabular-nums;white-space:nowrap}
+.x-axis{top:calc(100% + 9px)}
+.y-axis{right:calc(100% + 11px);transform:translateY(50%)}
+.marker{inset-block:-4px 0;border-left:1px dashed #9aaebc;color:#4f6475}
+.marker span{position:absolute;top:-14px;font-size:10px;background:#edf2f6;white-space:nowrap;padding:1px 6px;border-radius:4px}
+.marker.action{color:var(--teal);border-color:#6cc7b9}
+.marker.action span{background:#e5f7f3}
+.marker.alarm{color:var(--red);border-color:#ffae9f}
+.marker.alarm span{background:#fff0ea}
+.plot-dot{right:0;width:10px;height:10px;border-radius:50%;border:2px solid #fff;transform:translate(50%,-50%);box-shadow:0 0 0 4px #a1b4c22e;z-index:3}
+#cross{top:-5px;bottom:0;border-left:1px solid #40586a;z-index:5}
+#tooltip{top:30%;left:4px;background:#162f42;color:white;white-space:nowrap;padding:7px 9px;border-radius:6px;font-size:12px;box-shadow:0 2px 8px #141e2e14}
+#tooltip.left{left:auto;right:4px}
+.no-data{top:44%;left:50%;transform:translateX(-50%);font-size:12px;color:var(--sub)}
+.history-bar{background:#fff6e8;color:#855219;border-radius:7px;padding:7px 10px;font-size:13px;display:flex;align-items:center;gap:7px;margin-top:38px}
+.compact .history-bar{margin-top:12px}
+.history-bar .mini{margin-left:auto}
+aside{position:sticky;top:12px}
+.rail-content{display:flex;flex-direction:column;gap:15px}
+.rail-card{overflow:hidden}
+.guide-art{position:relative;isolation:isolate;overflow:hidden;min-height:141px;background:#123143;color:#fff}
+.beacon{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.guide-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#112d41e0,#14354870 55%,transparent 83%);z-index:-1}
+.guide-copy{padding:17px 19px;max-width:84%}
+.mode-btn{font-size:12px;border:1px solid #57938d;background:#134a4f;color:#a0f9e1;border-radius:6px;padding:4px 8px;gap:6px}
+.mode-btn:hover{background:#195c61}
+.step-title{font-size:20px;font-weight:640;letter-spacing:.4px;margin:13px 0 4px}
+.guide-copy p{max-width:218px;color:#d8eaf2;font-size:12px;line-height:1.6}
+.notebook{padding:18px 19px 20px}
+.rail-head{justify-content:space-between}
+.hint-btn{font-size:12px;color:var(--teal);font-weight:560;padding:3px 5px;gap:4px;border-radius:5px}
+.notebook section{margin-top:17px}
+.rail-label{display:flex;align-items:center;gap:6px;font-size:13px;color:#42586a;font-weight:550;margin-bottom:8px;min-height:21px}
+.rail-label span{font-size:12px;color:var(--sub);font-weight:450}
+.choices{width:100%;border:1px dashed #b9cbd7;border-radius:8px;color:var(--teal);min-height:39px;font-size:13px;font-weight:550;flex-direction:column;gap:4px;padding:7px}
+.choices:not(.pinned-choice){flex-direction:row}
+.choices:hover{background:#f1f9f8}
+.choices span{display:flex;align-items:center;gap:5px;text-align:left}
+.pinned-choice{border:1px solid #b5e0d9;background:#effaf7;color:#076e62}
+.pin-help{display:flex;gap:10px;font-size:13px;line-height:1.7;color:#54697a;background:#f5f8fa;padding:13px 12px;border-radius:8px;align-items:flex-start}
+.pin-help .ic{margin-top:2px;transform:rotate(35deg)}
+.pinned-item{display:flex;align-items:center;font-size:13px;gap:4px;min-width:0}
+.pinned-item>button:first-child{justify-content:flex-start;min-width:0;flex:1;padding:4px 0}
+.pinned-item>button:first-child span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pinned-item>button:first-child:hover,.pinned-item>button:first-child .ic{color:var(--teal)}
+.pinned-item .icon-btn{width:24px;height:26px}
+.action-stack{display:grid;gap:9px;border-top:1px solid var(--line);padding-top:17px;margin-top:19px}
+.full{width:100%;min-height:42px;font-size:14px}
+.action-stack .primary{position:relative}
+.action-stack .ic-arrow{position:absolute;right:13px}
+.health-note{margin-top:12px;color:var(--sub);font-size:12px;display:flex;gap:10px;align-items:center}
+.health-note progress{flex:1}
+.loss-card{padding:14px 19px 16px}
+.loss-card strong{display:block;font-size:24px;margin:6px 0 0}
+.loss-card strong small{font-weight:480}
+.loss-card p{font-size:12px;color:var(--sub);margin-top:2px}
+.muted-link{color:var(--sub);font-size:13px}
+.muted-link:hover{text-decoration:underline}
+footer{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);padding:22px 0 30px}
+footer span{margin-left:auto}
+.mobile-bar{display:none}
+/* 证据面板 */
+.observations{scroll-margin-top:14px}
+.tabs{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 15px;overflow:auto;scrollbar-width:thin;scrollbar-color:#b8c8d3 transparent}
+.tabs button{color:#556a7b;padding:15px 8px;font-size:14px;font-weight:550;white-space:nowrap;border-bottom:2px solid transparent;gap:6px}
+.tabs button.active{border-bottom-color:var(--teal);color:var(--teal);font-weight:650}
+.tabs button:hover{color:var(--teal);background:#f7fbfb}
+#data-pane{padding:18px 21px 22px}
+.fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.fact{border:1px solid #e0e7ec;border-radius:10px;padding:12px 10px 12px 14px;display:flex;align-items:flex-start;gap:6px}
+.fact:hover{border-color:#bcced6}
+.fact-main{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}
+.fact-main>span{font-size:12px;color:var(--sub);font-weight:500}
+.fact-main b{font-size:14px;font-weight:610;line-height:1.5;letter-spacing:.05px}
+.fact-main small{font-size:12px}
+.pin{margin-left:auto;color:#597184;border:1px solid #d7e1e6;border-radius:7px;width:30px;height:30px}
+.pin .ic{transform:rotate(35deg)}
+.pin:hover{border-color:#8ec9be}
+.pin.pinned{color:#fff;background:var(--teal);border-color:var(--teal)}
+.pin.pinned:hover{background:#006b60;color:white}
+.pinned .ic,.pin:active .ic{transform:none}
+.fact:has(.pinned),.highlight,.inspect{background:#eefaf7;border-color:#91cfc3}
+.sub-head{justify-content:space-between;margin:18px 0 12px}
+.sub-head:first-child{margin-top:0}
+.topology{display:grid;grid-template-columns:minmax(0,1fr) 7% minmax(0,1fr) minmax(0,1.34fr);align-items:center;background:#f8fafb;border:1px solid var(--lite);border-radius:11px;padding:16px;position:relative}
+.node{border:1px solid #d8e4e9;padding:7px 10px;min-width:0;display:flex;gap:9px;align-items:center;border-radius:9px;background:#fff;justify-content:flex-start;box-shadow:0 1px 2px #17334905}
+.node b,.node small{display:block;text-align:left;overflow-wrap:anywhere}
+.node b{font-size:13px}
+.node .ic{color:var(--teal)}
+.node.hot{border-color:#f5b4aa;background:#fff5f2}
+.node.hot .ic,.node.hot small{color:var(--red)}
+.node:hover{border-color:var(--teal)}
+.branches{display:flex;flex-direction:column;gap:7px;position:relative;padding-left:25%}
+.branches:before{content:"";position:absolute;left:12.5%;height:70%;top:15%;width:1px;background:#99afbc}
+.branches .node{position:relative}
+.branches .node:before,.pipe{height:1px;background:#99afbc;position:relative}
+.branches .node:before{content:"";position:absolute;right:100%;width:17%}
+.branches .node:nth-child(2):before{width:34%}
+.branches .node:after,.pipe:after{content:"";position:absolute;display:block;right:0;top:50%;transform:translateY(-50%);border:4px solid transparent;border-left:6px solid #819ba9;border-right:0}
+.branches .node:after{right:100%}
+.event-row{display:flex;gap:14px;align-items:center;font-size:13px;margin:10px 0;color:var(--text)}
+.event-row+.event-row{margin-bottom:18px}
+.event-type{font-weight:560;color:var(--teal);flex:none}
+.event-time{color:var(--sub);font-size:12px}
+.quick-metrics,.event-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--sub);font-size:12px}
+.quick-metrics{margin:11px 0 15px}
+.chip{border:1px solid var(--line);border-radius:18px;padding:5px 12px;background:#fff;font-size:12px;color:#40586a}
+.chip.chosen{border-color:#a6dcd4;color:var(--teal);background:var(--tint)}
+.flow,.bar-group,.groups,.plan{padding:14px;border-radius:10px;background:#f5f8fa;margin-bottom:14px}
+.flow{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:8px;font-size:13px;margin-bottom:0}
+.flow+.micro{margin:6px 0 14px}
+.bar-group,.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-size:12px}
+progress{height:7px;width:100%;display:block;margin-top:6px;border-radius:8px;border:0;overflow:hidden;accent-color:var(--teal);background:#e0e7ed}
+progress::-webkit-progress-bar{background:#e0e7ed}
+progress::-webkit-progress-value{background:var(--aqua);border-radius:7px}
+.health-note progress{margin:0}
+.plan{display:grid;gap:8px}
+.plan code{font-size:13px;line-height:1.9}
+.groups{gap:9px;padding:9px}
+.groups button{padding:8px 5px;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:8px;word-break:break-word}
+.groups button:hover{border-color:var(--teal)}
+.input-with-icon{min-width:130px;flex:1;position:relative;display:flex;align-items:center}
+.input-with-icon input{padding:6px 12px 6px 32px;width:100%;font-size:13px;height:34px}
+.input-with-icon .ic{position:absolute;left:10px;pointer-events:none}
+.filter-tag{margin:12px 0 0;padding:6px 10px;border-radius:7px;background:var(--tint);font-size:12px;color:var(--teal);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.filter-tag .mini{margin-left:auto}
+.log-head{margin:8px 0 6px;font-size:12px;color:var(--sub)}
+.log-head .right{gap:4px}
+.log-list{margin-inline:-8px}
+.log{display:flex;gap:10px;border-top:1px solid #e8edf0;padding:12px 8px;align-items:center}
+.log-body{min-width:0;flex:1}
+.log-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+.request-link{color:var(--teal);margin-left:auto;font-family:var(--mono);gap:4px}
+.request-link:hover{text-decoration:underline}
+.message{display:block;margin-top:6px;overflow-wrap:anywhere;line-height:1.65;color:#263e53}
+.trace-head{margin:18px 0 12px;justify-content:space-between;flex-wrap:wrap}
+.trace-head select{font-family:var(--mono);font-size:12px}
+.trace-info{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:10px;border-radius:7px;background:#f5f8fb;font-size:12px;overflow-wrap:anywhere}
+.trace-info strong{margin-left:auto}
+.span-row,.span-select{display:flex;align-items:center;gap:12px}
+.span-row{padding:5px 0;border-bottom:1px solid var(--lite)}
+.span-select{flex:1;min-width:0;text-align:left;border-radius:6px;padding:5px 6px}
+.span-select:hover{background:#f3f9f8}
+.span-name{width:36%;display:flex;flex-direction:column;overflow-wrap:anywhere;gap:2px;font-size:12px}
+.span-name small{font-size:11px}
+.span-name b{font-weight:550;font-family:var(--mono)}
+.track{display:flex;align-items:center;position:relative;flex:1;min-width:0;height:25px;border-right:1px solid #e4ebef;background:repeating-linear-gradient(90deg,#e4ebef 0,#e4ebef 1px,transparent 1px,transparent 25%)}
+.track i{position:absolute;height:11px;border-radius:3px;background:#31587d;min-width:2px}
+.track .d1{background:#087d77}
+.track .d2{background:#54afa5}
+.track .critical{background:#de5b43}
+.span-cost{font:12px var(--mono);width:70px;text-align:right;flex:none}
+.empty{display:flex;justify-content:center;align-items:center;flex-direction:column;gap:8px;text-align:center;padding:38px 10px;color:var(--sub);font-size:13px}
+/* 弹层、记录和交班 */
+dialog{border:1px solid #dde6e9;border-radius:17px;padding:0;width:min(480px,calc(100vw - 34px));max-width:none;max-height:88dvh;overflow:auto;color:var(--ink);box-shadow:0 20px 90px #031b2a38}
+dialog.medium{width:min(590px,calc(100vw - 34px))}
+dialog.wide{width:min(850px,calc(100vw - 34px))}
+dialog::backdrop{background:#0b1e31a3;backdrop-filter:blur(3px)}
+.modal-head{position:sticky;display:flex;align-items:center;justify-content:space-between;padding:15px 22px;border-bottom:1px solid #e2e9ec;background:white;z-index:8;top:0}
+.modal-head h2{font-size:18px}
+.modal-body{padding:20px 23px 24px}
+.modal-body p,.howto{font-size:14px;line-height:1.8;color:#495d6d;overflow-wrap:anywhere}
+.modal-body p+p{margin-top:10px}
+.modal-body h3{margin:20px 0 10px;font-size:15px}
+.modal-body>.row{font-size:13px;border-bottom:1px solid var(--lite)}
+.row,.condition{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 0;color:var(--sub)}
+.row strong{color:var(--ink)}
+.notice,.hint-box{display:flex;align-items:flex-start;gap:10px;margin:15px 0 0;padding:13px;background:#f2f8fa;border-radius:9px;font-size:13px}
+.notice.amber{background:#fff5e4;color:#885111}
+.notice .ic{margin-top:1px}
+.notice p{font-size:13px;color:inherit;margin-top:3px}
+.hint-box{display:block;border-left:3px solid #4fb9a7}
+.hint-box p{margin-top:3px}
+.hint-box+button{margin-top:14px}
+.dialog-actions,.review-buttons{display:flex;justify-content:flex-end;gap:10px;margin-top:21px}
+.dialog-actions button{min-height:39px}
+.dialog-list,.action-list,.commands{display:flex;flex-direction:column;gap:9px;margin-top:13px}
+.list-btn,.case-card{border:1px solid #dbe4e9;padding:13px 14px;border-radius:9px;gap:12px;justify-content:space-between;text-align:left;min-height:43px}
+.list-btn small,.case-card small{display:block;font-size:12px;margin-top:5px}
+.list-btn:hover,.case-card:hover,.list-btn.chosen,.case-card.current{border-color:#94c9c0;background:#f1fbf9}
+.guess-btn{justify-content:flex-start}
+.guess-btn .ic{margin-left:auto}
+.letter{display:flex;justify-content:center;align-items:center;flex:none;width:26px;height:26px;background:var(--lite);color:#436379;border-radius:7px;font-size:13px}
+.chosen .letter{background:var(--teal);color:white}
+.pin-detail{display:flex;gap:7px;align-items:center}
+.pin-detail .list-btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;overflow-wrap:anywhere;min-width:0;flex:1}
+.pin-detail .list-btn small{margin:0}
+.pin-detail .list-btn b{font-size:13px}
+.action-summary,.gallery-summary{font-size:13px;gap:7px;margin-bottom:10px}
+.action-meta{color:var(--teal);font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.action-list .list-btn{padding:11px 13px}
+.action-list b{font-size:14px}
+.action-list small{margin-top:3px}
+.checklist{padding:10px 14px;margin:15px 0;background:#f6f8fa;border-radius:10px}
+.condition{font-size:13px;padding:6px 0;justify-content:flex-start}
+.condition b{margin-left:auto;text-align:right}
+.condition .ic{color:var(--amber)}
+.condition.met .ic,.condition.met b{color:var(--teal)}
+.inline-actions{flex-wrap:wrap;justify-content:flex-end;margin:14px 0}
+.note-title{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:15px 0 7px;font-size:14px;font-weight:600}
+.note-title span{font-size:12px;color:var(--sub);font-weight:450}
+textarea{display:block;width:100%;padding:10px;resize:vertical;min-height:84px;font-size:14px}
+.howto{padding-left:22px}
+.howto li+li{margin-top:9px}
+.timeline{list-style:none;margin:15px 0;padding:0 0 0 7px}
+.timeline li{display:flex;gap:13px;position:relative;padding:0 0 19px 18px;border-left:1px solid #dce6eb;font-size:13px}
+.timeline li:before{content:"";position:absolute;left:-5px;top:5px;width:9px;height:9px;border-radius:50%;background:#278e85;box-shadow:0 0 0 3px #fff}
+.timeline li:last-child{border-color:transparent;padding-bottom:0}
+.timeline time{color:var(--sub);font-size:12px}
+.timeline small{display:block;margin-top:4px}
+.verdict{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px 18px;border-radius:12px;background:#fff3e8;color:#8b4716}
+.verdict.win{background:var(--tint);color:var(--teal)}
+.verdict h3{font-size:23px;margin:5px 0}
+.verdict p{font-size:13px}
+.score{font-size:42px;font-weight:650;line-height:1}
+.score small{font-size:14px;font-weight:500}
+.review-buttons{margin-top:14px;flex-wrap:wrap}
+.review-evidence>div,.score-table>div{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--lite);font-size:13px;overflow-wrap:anywhere}
+.review-evidence small{display:block}
+.review-evidence+p,.score-table+p{font-size:12px;margin:11px 0}
+.score-table b{flex:none}
+.score-table b:last-child{margin-left:auto}
+.user-note{white-space:pre-wrap;overflow-wrap:anywhere}
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+.case-card{justify-content:flex-start;min-width:0}
+.case-card>.ic,.case-card>.pill{margin-left:auto}
+.case-card b{font-size:14px}
+.case-num{font:600 15px var(--mono);background:#eef4f6;padding:9px 7px;border-radius:7px;color:#2a5964}
+.cmd-input{display:flex;align-items:center;gap:10px;margin-top:16px}
+.cmd-input input{flex:1;padding:9px;font-size:13px;font-family:var(--mono)}
+.commands .list-btn{font-size:13px;min-height:36px;padding:9px 13px}
+.commands code{color:var(--teal)}
+#toast{position:fixed;z-index:30;bottom:22px;left:50%;transform:translate(-50%,4px);background:#142d40;color:#fff;padding:11px 16px;border-radius:9px;box-shadow:0 6px 26px #0c1c2820;font-size:13px;opacity:0;transition:opacity .16s,transform .16s;pointer-events:none;width:max-content;max-width:90vw;overflow-wrap:anywhere}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-height:1020px){.signals{padding:19px 24px 22px}.incident{padding:26px 0}.guide-art{min-height:155px}.notebook{padding:22px}.notebook section{margin-top:22px}}
+@media(max-width:1190px){
+  .max{padding-inline:24px}
+  .layout{gap:15px;grid-template-columns:minmax(0,1fr) 295px}
+  .topinner{gap:32px}
+  .header-extra{gap:14px}
+  .signals{padding-inline:18px}
+  .tabs{padding:0 10px}
+  .tabs button{font-size:13px;gap:4px;padding-inline:6px}
+  .metric-ref em{display:none}
+  .guide-copy{padding-inline:17px;max-width:82%}
+  .notebook{padding:17px}
+  #data-pane{padding-inline:16px}
+  .metric-value{font-size:25px}
+}
+@media(max-width:1040px){
+  .brand span{display:inline}
+  .topinner{gap:25px}
+  .header-extra .save-state span{display:none}
+  .tabs button{padding-inline:9px}
+  .tabs button .ic{display:none}
+  .tools-top{gap:6px}
+  .tools-top h2{font-size:15px}
+  .filters-top{gap:5px}
+  .clockline{gap:5px}
+  .subject h1{font-size:24px}
+  .guide-copy p{font-size:12px}
+  .metric{padding-left:11px}
+  .topology{padding:10px}
+  .event-filters{gap:6px}
+}
+@media(max-width:940px){
+  .layout{display:block}
+  .max{padding-inline:20px}
+  .header-extra{gap:10px}
+  .tabs button .ic{display:inline-block}
+  .tabs button{display:flex;flex:none}
+  aside{display:none}
+  .mobile-bar{position:fixed;display:flex;gap:10px;bottom:0;left:0;right:0;z-index:6;padding:10px 18px max(11px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 12px #12273409}
+  .mobile-bar button{flex:1;min-height:40px}
+  footer{margin-bottom:65px}
+  #toast{bottom:75px}
+  dialog #toast{bottom:25px}
+  .mobile-note .notebook{padding:16px}
+  .mobile-note .notebook h2{font-size:15px}
+  .metric-value{font-size:26px}
+  .mobile-note .guide-art{min-height:136px}
+}
+@media(max-width:760px){
+  .max{padding-inline:15px}
+  .topinner{height:auto;display:grid;grid-template-columns:1fr auto;gap:0;padding-top:9px}
+  .brand{gap:7px}
+  .brand svg{width:28px;height:28px}
+  .brand b{font-size:18px}
+  .brand span{display:inline}
+  nav{grid-row:2;grid-column:1/-1;height:44px;gap:25px}
+  nav button{font-size:13px}
+  .header-extra{grid-row:1;grid-column:2;gap:14px}
+  kbd,.save-state,.header-extra .save-state{display:none}
+  .cmd-btn{padding:5px 8px;font-size:12px}
+  .incident{flex-direction:column;align-items:stretch;gap:13px;padding:17px 0}
+  .subject h1{font-size:23px}
+  .incident p{font-size:13px}
+  .controls{flex-direction:row;justify-content:space-between;align-items:center}
+  .clockline{font-size:12px;gap:5px}
+  .clockline strong{font-size:15px}
+  .control-buttons{gap:6px}
+  .control-buttons button{padding:6px 10px;min-height:34px;font-size:12px}
+  .control-buttons .icon-btn{width:33px}
+  .tools-top{flex-wrap:wrap;row-gap:9px}
+  .metrics{margin-top:10px}
+  .metric{padding-inline:8px}
+  .metric-value{font-size:23px}
+  .metric-ref{font-size:11px}
+  .metric-name{font-size:12px}
+  .signals{padding:13px 14px 15px}
+  .tabs{gap:8px;padding:0 10px}
+  .tabs button{padding:13px 6px}
+  .tabs .ic{display:none!important}
+  .catalog{grid-template-columns:minmax(0,1fr)}
+  .guide-copy{max-width:79%}
+  .topology{grid-template-columns:minmax(0,1fr) 6% minmax(0,1fr) minmax(0,1.3fr)}
+  .topology .node{padding:6px 7px}
+  .topology .node .ic{display:none}
+  .node small{font-size:11px}
+}
+@media(max-width:570px){
+  .max{padding-inline:12px}
+  .brand span{font-size:10px}
+  .eyebrow{gap:6px;font-size:11px}
+  .controls{flex-wrap:wrap;gap:7px}
+  .clockline{width:100%}
+  .clockline .ic-battery{margin-left:auto}
+  .clockline i{display:none}
+  .control-buttons{width:100%}
+  .control-buttons button:not(.icon-btn){flex:1}
+  .control-buttons .icon-btn{width:37px}
+  .tools-top h2{font-size:15px}
+  .time-select{margin-left:auto;font-size:11px}
+  .filters-top{margin:0;width:100%;justify-content:space-between}
+  .filters-top label:first-child{flex:1}
+  .filters-top select{width:100%;font-size:12px;height:30px}
+  .metric{padding:5px 3px 9px 8px}
+  .metric-value,.compact .metric-value{font-size:clamp(17px,4.8vw,22px);display:flex;flex-direction:column;align-items:flex-start;gap:0}
+  .metric-value small{font-size:11px}
+  .metric-name{font-size:11px;gap:0}
+  .arrowmark{display:none}
+  .metric-ref{font-size:10px}
+  .metric-ref em{display:none}
+  #chart{margin-left:35px;height:112px}
+  .plot-legend{font-size:11px;gap:4px;margin-bottom:22px}
+  .plot-legend .right{gap:2px}
+  .plot-legend .mini{font-size:11px}
+  .plot-legend .mini .ic{display:none}
+  .legend-dash{margin-left:4px;width:12px}
+  .bare select{font-size:11px;padding-inline:5px 17px}
+  .bare .ic{right:4px}
+  .x-axis,.y-axis{font-size:10px}
+  .y-axis{right:calc(100% + 6px)}
+  #tooltip{max-width:130px;font-size:11px;white-space:normal}
+  .fact-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+  .workspace{gap:12px}
+  #data-pane{padding:13px 12px}
+  .tabs{gap:7px}
+  .tabs button{font-size:13px}
+  .log-meta{gap:5px}
+  .request-link{margin-left:0}
+  .trace-head{gap:7px}
+  .trace-head select{font-size:11px;padding-left:7px}
+  .log-meta code,.message{font-size:11px}
+  .span-row{gap:4px}
+  .span-select{gap:5px;padding:5px 0}
+  .span-name{width:42%;padding-left:0!important}
+  .span-name b{font-size:11px}
+  .span-cost{font-size:10px;width:53px}
+  .span-name small{font-size:10px}
+  .input-with-icon{flex-basis:100%}
+  .event-filters select{font-size:11px;padding-left:6px;padding-right:21px;height:30px}
+  .event-filters .ic-down{right:5px}
+  .event-filters .mini{font-size:11px}
+  .event-row{align-items:flex-start;font-size:12px;gap:8px}
+  .sub-head small{font-size:11px}
+  .topology{padding:9px 5px}
+  .topology .node{padding:5px 4px}
+  .node b{font-size:11px}
+  .node small{font-size:10px}
+  .mobile-bar{padding-inline:10px;gap:6px}
+  .mobile-bar button{padding:7px 5px;white-space:nowrap;font-size:12px;gap:4px}
+  footer{font-size:11px}
+  footer span{display:none}
+  .modal-body{padding:15px 14px 18px}
+  .modal-head{padding:12px 14px}
+  .modal-head h2{font-size:16px}
+  .modal-body p,.howto{font-size:13px}
+  .dialog-actions{gap:8px}
+  .dialog-actions button,.review-buttons button{padding:7px 10px}
+  .case-card,.list-btn{padding:11px 10px;gap:8px}
+  .case-card b{font-size:13px}
+  .action-meta{font-size:12px;gap:2px}
+  .action-list b{font-size:13px}
+  .condition{font-size:12px;gap:5px}
+  .score{font-size:30px}
+  .verdict{padding:12px;gap:5px}
+  .verdict h3{font-size:18px}
+  .review-buttons{gap:5px}
+  .gallery-summary{font-size:12px;flex-wrap:wrap}
+  .score-table>div{font-size:12px}
+  .score-table small{font-size:11px}
+  .case-num{font-size:13px}
+  .commands .list-btn code{font-size:11px}
+  .micro{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.compare-scroll{overflow-x:auto;margin-top:14px}
+.compare{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap;text-align:right}
+.compare th,.compare td{padding:8px;border-bottom:1px solid var(--line)}
+.compare th{font-weight:560}
+.compare th:first-child{text-align:left}
+.compare thead{background:#f2f6f8}
+.compare thead th{position:sticky;top:0}
+.compare td{font-family:var(--mono);font-size:12px}
+.compare tr:first-child td{color:var(--teal);font-weight:600}
+.compare .mini{padding-inline:0}
+@media(max-width:420px){.plot-legend .right{gap:0}.plot-legend .mini{padding-inline:2px}.plot-legend>small{display:none}.select.bare select{max-width:98px}}
+/* 为窄屏的固定工具栏及键盘滚动预留可见空间。 */
+.modal-body .guide-copy p{color:#e1f2f8;font-size:12px;line-height:1.6}
+@media(max-width:940px){html{scroll-padding-bottom:calc(77px + env(safe-area-inset-bottom))}}
+@media(max-width:570px){
+  .tabs{gap:3px;padding-inline:6px;justify-content:space-between}
+  .tabs button{font-size:12px;padding:13px 3px}
+  .mobile-note .guide-copy{max-width:80%;padding-right:4px}
+  .mobile-note .step-title{font-size:18px}
+  .mobile-note .guide-art{min-height:139px}
+  .mobile-note .notebook{padding:14px}
+}
+.inline-damage{font-weight:560;color:#354f5f;white-space:nowrap;font-size:13px}
+.inline-damage:before{content:"";display:inline-block;height:11px;border-left:1px solid #becdd6;margin:0 10px 0 6px}
+.branches.four:before{height:77%;top:11.5%}
+.branches.four .node:nth-child(2):before{width:17%}
+.branches.four:after{content:"";position:absolute;left:0;top:50%;width:12.5%;height:1px;background:#99afbc}
+.timing-sample{margin:10px 0 16px;padding:10px 14px 13px;border:1px solid #e1e9ee;border-radius:10px;color:var(--sub);font-size:12px}
+.timing-sample>div{display:flex;align-items:center;justify-content:space-between}
+.timing-sample span{display:inline-flex;align-items:center;gap:5px}
+.timing-sample .timing-bar{height:8px;border-radius:5px;overflow:hidden;background:#edf3f4;margin:6px 0 9px}
+.timing-bar i{height:100%;background:#7292b0}
+.timing-bar i+i{background:#087f72}
+.timing-bar i+i+i{background:#a16a34}
+.timing-legend span:before{content:"";background:#7292b0;display:inline-block;width:7px;height:7px;border-radius:2px}
+.timing-legend span:nth-child(2):before{background:#087f72}
+.timing-legend span:nth-child(3):before{background:#a16a34}
+@media(max-width:1130px){.inline-damage{display:block;margin-top:3px}.inline-damage:before{display:none}}
+@media(max-width:590px){.timing-sample{padding:9px;font-size:11px}.timing-sample .mini{font-size:11px}.timing-sample>div{gap:3px;flex-wrap:wrap}.timing-sample>.timing-bar{gap:0;flex-wrap:nowrap}.timing-sample span{gap:3px}.inline-damage{font-size:12px}}
+.missed{background:#f3f7fa;border-radius:10px;padding:12px 15px;margin-block:14px}
+.missed summary{cursor:pointer;font-size:13px;font-weight:600;color:#325169}
+.missed summary:focus-visible{outline:3px solid #279cdd;outline-offset:3px}
+.missed p{font-size:12px;margin-top:10px}
+.missed .review-evidence>div:last-child{border-bottom:0}
+@media(max-width:570px){.gallery-summary .right{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<dialog id="overlay" aria-labelledby="modal-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importer" accept=".json,application/json" hidden>
+<noscript>值班现场需要在浏览器中启用 JavaScript，所有代码和数据都在本文件内。</noscript>
+<script>
+(()=>{
+'use strict';
+// 所有业务名称、地址、时钟、读数与日志均属虚构。无 I/O 的模型层同时用于网页和测试。
+const TICK = 15, FIRST = -32, ONSET = -7, SAVE_VERSION = 3;
+const scopes = ['all','a','b','c'];
+const panels = {overview:'现场',logs:'日志',traces:'链路',jvm:'JVM',db:'数据库',cache:'缓存',mq:'队列',pods:'容器'};
+const modes = {guide:'新手引导',free:'自由排查',exam:'无提示考核'};
+const levels = ['基础','进阶','挑战'];
+const letters = 'ABCDEF';
+const cases = [], mechanisms = {};
+const round = (n,p=0)=>Math.round(n*10**p)/10**p;
+const clamp = (v,a=0,b=1)=>Math.min(Math.max(v,a),b);
+const pad = n=>String(n).padStart(2,'0');
+const num = n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const mmss = s=>pad(Math.floor(s/60))+':'+pad(s%60);
+function clockStr(ms,full=false){
+  const s = Math.floor(ms/1000);
+  return pad(Math.floor(s/3600)%24)+':'+mmss(s%3600)+(full?'.'+String(ms%1000).padStart(3,'0'):'');
+}
+function rnd(seed,t,salt=0){
+  // 每个采样点独立寻址。翻阅历史、切换实例都不改变后续轨迹。
+  let n = (Math.imul(seed,15731)+Math.imul(t+99,789221)+Math.imul(salt+1,1376312589))|0;
+  n ^= n<<13; n ^= n>>>17; n ^= n<<5;
+  return (n>>>0)/4294967296;
+}
+function shuffled(items,seed,salt){
+  const a = [...items];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd(seed,i,salt)*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+const codeOf = n=>'INC-'+pad(n);
+const byId = n=>cases[n-1];
+const timeOf = (c,t)=>c.start+t*TICK*1000;
+const stamp = (c,t)=>clockStr(timeOf(c,t));
+const scopeName = (c,s)=>s==='all'?'全部实例':c.svc+'-'+s;
+function action(key,name,steps,cost,risk,desc,effect){
+  return {key,name,steps,cost,risk,desc,effect};
+}
+const hold = (name,desc,effect='保护主流程，部分非核心请求会降级。')=>action('hold',name,1,1,1,desc,effect);
+const fix = (name,desc,effect,steps=2)=>action('fix',name,steps,2,2,desc,effect);
+const alt = (name,desc,effect,steps=3)=>action('alt',name,steps,2,2,desc,effect);
+const trap = (name,desc,effect,steps=2)=>action('trap',name,steps,2,3,desc,effect);
+const side = (name,desc,effect)=>action('side',name,2,1,2,desc,effect);
+const scale = (name='增加服务副本',desc='将工作副本由 3 组扩至 5 组，沿用当前配置。')=>action('scale',name,2,2,2,desc,'额外占用资源，连接与下游竞争可能增加。');
+function register(spec, mechanism){
+  const id=spec.id;
+  if(id!==cases.length+1) throw Error('事件序号不连续');
+  const c={start:((13+(id%7))*3600+(id*11%40+12)*60)*1000,
+    tier:0,base:1180,svc:'booking',route:'/v2/seats/confirm',unit:'请求',p95:168,
+    limit:48,budget:11,observe:3,answers:[0],severity:'P1',required:3,
+    ...spec};
+  c.tier=spec.tier??(id<=5?0:id<=13?1:2);
+  c.limit=spec.limit??[48,40,36][c.tier];
+  c.budget=spec.budget??[12,10,9][c.tier];
+  c.observe=spec.observe??(id<14?3:4);
+  c.actions.push(action('stop','暂停全部入口',1,2,3,'拒绝每个新请求，队列内已收消息保留。','用户无法使用服务。拒绝也计入损失，恢复前必须撤回。'));
+  cases.push(c);
+  mechanisms[id]=mechanism;
+}
+
+register({
+  id:1, title:'开票夜，选座页转个不停', start: (19*3600+32*60)*1000,topic:'计算与调度',
+  brief:'用户选好座位后迟迟收不到确认，部分请求超时。', change:'选座服务 v3.8 全量发布',
+  page:'选座确认', route:'/v2/seats/confirm',base:1240,
+  suspects:['新版在连座分配中反复遍历','开票流量激增压满服务','库存表写锁阻塞了确认','容器配额变小导致限速'],
+  proof:['cpu','stack','trace','log','release'],against:['traffic','locks','quota'],
+  hints:['看入口量和同一时段的处理成本，哪个先偏离正常值？','到 JVM 看线程与热点栈，再跟一条失败请求的慢段。','把版本时间线、连座路径的独占时间、线程采样串起来。用入口量作反证。先切换到基础选座，再回退版本。'],
+  actions:[
+    hold('关闭智能连座','保留基本选座，连座推荐改为顺序选择。','连座偏好暂时失效，部分用户需手动选座。'),
+    fix('回滚选座版本','将 v3.8 的选座逻辑切回 v3.7。','短时双版本运行，撤下本次体验改动。'),
+    alt('替换连座搜索器','切换到验过边界的有界搜索实现。','保留新版其他逻辑，搜索超过预算会降级。'),
+    scale(),trap('增加工作线程','线程上限从 48 提高到 96。','线程竞争会增加，可能挤占处理时间。'),
+    side('增加库存连接','将连接池上限从 32 提高到 48。','库存库需承担更多潜在并发。')
+  ],
+  why:'v3.8 在连续座位不足时反复扫描候选区。入口没有突增，单位请求计算成本却陡升。大量执行中的线程停在同一帧，串行分配段占据关键路径，库存查询很快。',
+  lesson:'对稀疏座位图做最坏输入基准，给搜索设置迭代预算。灰度比较每请求 CPU 和尾延迟，越过阈值自动切回基础路径。',
+  pitfall:'忙循环已经吃完计算预算。再开工作线程会增加抢占和调度，扩副本只能分摊压力。',refs:['J1','S1']
+},(m,x)=>{
+  const z=x.load;
+  m.work=round(1.4+z*3.3,1);
+  m.cpu=clamp(round(29+68*z+17*x.trap),7,100);
+  m.running=round(6+39*z+41*x.trap);
+  m.stack=z?'SeatGroup.nextBlock ← SeatGroup.search ← Confirm.run':'Confirm.run ← Booking.handle';
+  m.hot=round(9+77*z);
+  m.threadMax=x.trap?96:48;
+  m.connMax=x.side?48:32;
+  m.part='SeatGroup.search';
+  m.line='layout=sparse group=4 iterations='+round(32+z*87500)+' cpu_ms='+round(1.6+z*23,1)+' mean_cpu_ms='+m.work;
+  m.normal='layout=regular group=1 iterations=16';
+});
+
+register({
+  id:2,title:'每隔一会儿，票夹就卡住',topic:'JVM 与内存',page:'电子票夹',svc:'wallet',route:'/v3/passes/list',base:830,p95:145,err:9.4,lat:1130,
+  brief:'刷新时会整批超时，稍等数秒又能打开。过去两分钟告警越来越密。',change:'票夹开启批量预览',
+  suspects:['下游查询持续变慢','预览索引长期保留已完成对象','年轻代分配骤增但回收彻底','容器触发内存退出'],answers:[1],
+  proof:['heap','gc','retain','log','trace','release','mem'],against:['dbload','restart','traffic'],
+  hints:['切到老年代趋势，对比两轮停顿后内存回落的底部。','联合看存活对象、停顿日志和进程 RSS，检查容器有没有退出。','Full GC 后存活量仍逐轮上升。暂停预览止损，清理持有对象的索引并设置上限，再验证旧对象能被回收。'],
+  actions:[
+    hold('暂停预览生成','仅返回已有票面，关闭批量预览生成。','用户将看到默认缩略图，已保留的对象仍在。'),
+    fix('限制预览索引','清理已完成会话，启用带容量上限的预览索引。','已有缩略图将按需重建。'),
+    alt('回滚票夹版本','分批回退并排空旧实例的预览会话。','预览入口暂时失去批处理能力。'),
+    trap('强制周期回收','每个采样窗追加两次完整回收。','长停顿会冻结所有应用线程。',1),
+    side('增加回收工作线程','为回收阶段预留额外的工作线程。','业务计算可用时间下降。'),scale()
+  ],
+  why:'预览索引保留了已闭合会话的对象。分配率稳定，老年代和 GC 后存活集却不断增大，触发一连串昂贵的 Full GC。容器没有退出，数据库尾延迟也保持平稳。',
+  lesson:'为索引加容量、水位和生命周期测试。长期比较同负载下回收后的存活集与对象构成，告警附上堆与 RSS 的分项。',
+  pitfall:'仍可从索引到达的对象不能被正常回收。强制执行 Full GC 增加了整批停顿，单纯扩容只能减缓新对象累积。',refs:['J2','J4']
+},(m,x,p)=>{
+  if(x.live){
+    m.old=x.bad?Math.min(1456,(p?.old||380)+round((112+10*m.noise)*(x.hold?.1:1)*(x.scale?.62:1))):Math.max(m.old,(p?.old||380)-500);
+    m.heap=Math.min(1530,m.old+round(65+28*m.noise));
+    m.rss=m.heap+470;
+    const load=clamp((m.old-775)/615);
+    m.gc=Math.floor(load*3.9)+x.trap*2;
+    m.pause=round(9+load*(x.age%3===0?780:1060)*(x.side?.88:1)+x.trap*310);
+    m.pressure=load*(x.hold?.62:1)*(.86+(x.age%3)*.13);
+    m.healthyExtra=m.old<740&&!m.gc;
+    m.cpu=round(29+load*49+10*x.trap);
+    if(m.old>475)m.retained='PreviewIndex → ClosedSession · '+(m.old-380)+' MiB';
+  }
+  m.part=m.gc?'JVM.safepoint':'TicketView.read';
+  m.line='G1 pause='+(m.gc?'Full':'Young')+' before_mib='+m.heap+' after_mib='+m.old+' pause_ms='+m.pause+' window_count='+m.gc;
+  m.normal='ticket=view cache=warm';
+});
+register({
+  id:3,title:'权益核销排起了长队',topic:'连接与事务',page:'权益核销',svc:'benefit',route:'/v1/benefit/apply',base:610,p95:196,err:17.4,lat:1530,scaleFactor:.75,
+  brief:'前台核销断续报超时，座位仍然可查。合作方回执刚刚启用。',change:'新核销流程接入合作方回执',
+  suspects:['主库已没有余量','主键定位变成全表扫描','核销事务持有连接等待远程回执','执行器上限过小'],answers:[2],
+  proof:['connection','boundary','tx','log','trace','release'],against:['dbload','plan','locks'],
+  hints:['区别借连接的耗时和 SQL 本身的执行耗时。','在链路里找事务的开始与结束，看看哪些动作夹在其中。','连接在远端回执期间一直被持有，数据库本身很闲。先用待核销保护，移出远程调用并保证补偿。'],
+  actions:[
+    hold('隔离合作方通道','慢通道仅登记待核销状态，其他核销继续。','部分用户需要等异步确认。'),
+    fix('拆分核销事务','先写入待核销记录并提交，异步补齐远端回执。','引入短暂的待确认状态，失败时需要补偿。'),
+    alt('回滚新版核销','恢复旧版的事务外预校验和幂等补偿。','新合作方权益稍后才能显示。'),
+    trap('放大连接池','单组上限从 32 提高到 96。','并发连接可能占满共享库的会话预算。'),
+    side('提高 SQL 超时','放宽数据库执行超时上限。','慢请求可能占用连接更久。'),scale()
+  ],
+  why:'新流程在本地事务中同步等待合作方。少数慢回执占住所有连接，后来的请求在借用时超时。主库执行快、无锁链，长事务的时间消耗在事务里的远端调用。',
+  lesson:'为跨系统流程设计待处理状态、幂等键和补偿。持续监控借用等待、连接持有时间与数据库执行时间的差距。',
+  pitfall:'只增加池容量会让更多请求同时等待合作方，并把风险转移给共享数据库。SQL 超时并不限制远端调用时长。',refs:['J5','M2','T1']
+},(m,x)=>{
+  const z=x.load;
+  m.kind='tx';m.dep='partner';m.part='Partner.receipt';
+  m.connMax=x.trap?96:32;
+  m.conn=x.bad&&!x.hold?m.connMax:round(7+z*26);
+  m.connWait=round(z*(x.trap?20:78));m.borrow=round(2+z*(x.trap?420:980));
+  m.tx=round(18+z*1950);
+  m.txText=x.bad?'BEGIN → 写入 → partner → COMMIT':'写入后提交 · 外部回执独立';
+  m.stack=x.bad?'HikariPool.getConnection ← Redeem.apply':'Redeem.persist ← Redeem.apply';
+  m.hot=round(10+70*z);
+  m.threadBusy=Math.min(48,Math.round(12+42*z));
+  m.dbCPU+=x.trap*25;
+  m.pressure=z*(x.trap?.81:1);
+  m.line='connection=held remote=partner tx_age_ms='+m.tx+' pool_pending='+m.connWait;
+  m.normal='path=local partner=skip';
+});
+register({
+  id:4,title:'周末场次翻不到下一页',topic:'查询与索引',page:'场次列表',svc:'shows',route:'/v2/shows/filter',base:740,p95:128,err:8.6,lat:1760,scaleFactor:1.04,
+  brief:'按城市翻页明显变慢，场次详情依然秒开。运营刚导入了大批新场次。',change:'场次目录切换二期检索规则',
+  suspects:['同一记录被持续加锁','上游等待连接泄漏','城市目录冷启动导致大量未命中','索引前缀不匹配，过滤前扫描过多'],answers:[3],
+  proof:['plan','query','dbload','log','trace','release','connection'],against:['locks','hit','traffic'],
+  hints:['详情和列表是否使用相同的查询？比较同一请求的执行段。','检查计划中的估算检查行数、样本扫描行数与真实输出。','只取 20 条却扫过大量其他城市记录。短期限制深翻页，再切到按城市和时间定位的访问路径。'],
+  actions:[
+    hold('限制深翻页','深页请求转到已生成的静态目录。','尾部页面可能有一分钟延迟。'),
+    fix('切换复合索引计划','启用已验证的 city_id、start_at、id 复合索引路径。','计划重载期间缓存需要预热。'),
+    alt('回滚场次查询','恢复旧版按城市游标读取的目录实现。','暂时失去新排序选项。'),
+    trap('扩大分页上限','单次从 20 个场次增加到 100 个。','每次筛选需要读更多候选行。'),
+    side('增加连接池','允许每组 64 个连接并发读取。','并发读可能扩大磁盘压力。'),scale()
+  ],
+  why:'新查询沿时间索引扫描，城市条件只能在取出候选行后过滤。热门时段大量记录来自其他城市，估算严重偏小，取少量结果也会占用大量读预算。详情的主键查询正常，等待图为空。',
+  lesson:'用真实分布的脱敏合成样本验证访问路径，区分优化器估算和执行时的实际行数。上线前检查扫描放大率、排序和回表成本。',
+  pitfall:'放大分页上限与增加并发都会抬升总读量。选择复合索引还要检查写入成本和其他过滤条件。',refs:['M1','M4']
+},(m,x)=>{
+  m.kind='db';m.part='shows.range';m.query='SELECT id FROM shows WHERE city_id=? AND start_at>? ORDER BY start_at LIMIT ?';
+  m.rows=x.trap?100:20;m.key=x.bad?'idx_start':'idx_city_start_id';
+  m.scan=x.bad?round((69400+m.noise*5500)*(x.trap?2.6:1)):m.rows+3;
+  m.estimate=x.bad?310:24;
+  const z=x.load*(m.scan/71000)**.36;
+  m.pressure=z;m.dbCPU=clamp(round(18+z*76+x.side*13),10,100);
+  m.dbP95=round(14+z*1560);m.tx=m.dbP95+5;
+  m.connMax=x.side?64:32;m.conn=round(8+22*z);m.borrow=round(2+z*120);
+  m.line='key='+m.key+' rows_examined='+m.scan+' rows_sent='+m.rows+' filter=city';
+  m.normal='page=first key=PRIMARY rows_sent=1';
+});
+register({
+  id:5,title:'包厢最后一排卖不出去',topic:'连接与事务',page:'锁座提交',svc:'reservation',route:'/v4/seat/lock',base:490,p95:174,err:18.2,lat:1830,scaleFactor:1,
+  brief:'同一批次的包厢提交在等待，散座一直很快。客服看到最后几张余票仍可用。',change:'包厢对账任务切入晚间批次',
+  suspects:['批次事务长时间占用热点库存行','多个事务互相成环并频繁回滚','缓存满后不断驱逐座位信息','所有写请求同时激增'],
+  proof:['locks','tx','connection','boundary','log','trace','release'],against:['victim','evict','traffic'],
+  hints:['检查等待是否集中到同一行，哪一个事务最早开始？','比较等待图和冲突回放。单向等待链会很长，却不一定有死锁受害者。','确认批次 T41 的归属。先隔离包厢写入，再终止本批并切成短事务，核对锁队列消退。'],
+  actions:[
+    hold('隔离包厢请求','包厢转候补登记，保留散座入口。','包厢用户延后得到结果。'),
+    fix('终止并拆分对账批次','核对 T41 的业务归属后模拟回退该批，按小批次重新对账。','需要重做未提交的对账工作，回退期间仍会等待。',3),
+    alt('切换对账快照','有序结束当前批次，转入只读快照，差异另行修正。','报表将短暂落后于在线余票。'),
+    trap('延长锁等待','等待上限由 2 秒增至 12 秒。','更多工作线程和连接会等待同一资源。'),
+    side('增加写入并发','将提交并发从 24 提至 40。','热点行前会出现更多排队。'),scale()
+  ],
+  why:'对账批次 T41 在长事务中占住包厢库存记录。T57 等它，T63 又等 T57。最长持有时间持续增长，等待图没有闭环，也没有死锁回滚。散座访问不同记录。',
+  lesson:'减少事务内批量工作，按稳定顺序分片。为批任务设置可回退边界，监控最长持锁时间和等待图的扇入。',
+  pitfall:'延长等待不会释放锁，反而把更多连接困在等待图中。终止长事务也有回退代价，需要先确认归属与业务补偿。',refs:['M2','M3']
+},(m,x)=>{
+  const z=x.load;
+  m.kind='db';m.part='seat.update';m.query='UPDATE seat_group SET free=free-1 WHERE id=?';
+  m.lock=x.bad?round(4+z*(12+x.age*1.8)+x.trap*25+x.side*11):0;
+  m.waitTree=x.bad?'T63 → T57 → T41 · 包厢 B09':'无等待边';
+  m.txText=x.bad?'最老 T41 · '+(x.age*TICK+18)+' s · reconcile':'短批对账';
+  m.tx=round(21+z*1900);m.dbP95=round(14+z*1870);m.conn=round(8+m.lock*.77);
+  m.borrow=round(3+Math.max(0,m.lock-29)*17);m.connWait=Math.max(0,m.lock-24);
+  m.pressure=z*(.82+clamp(x.age/20)*.4);
+  m.line='group=B09 wait_for=T41 blocker_age_s='+(x.age*TICK+18)+' waiters='+m.lock;
+  m.normal='group=R26 updated=1';
+});
+register({
+  id:6,title:'换座订单偶发回到原位',topic:'连接与事务',page:'座位互换',svc:'exchange',route:'/v2/seat/exchange',base:560,p95:154,err:11.5,lat:910,scaleFactor:1.05,
+  brief:'互换座位有时显示已撤回，立刻再试又成功。入口请求数没有明显变化。',change:'双人换座入口面向全部场次',
+  suspects:['后台任务长期持有一行不提交','请求体上传太慢','相反加锁次序成环，立即重试放大冲突','容器内存不足重启'],answers:[2],
+  proof:['victim','query','log','trace','release','workpool'],against:['restart','traffic','locks'],
+  hints:['查看单位业务引发的数据库尝试数。事故期间当前等待图也可能为空。','对照受害事务回放和重试日志，区分历史环路与持续持有者。','A→B 和 B→A 的顺序冲突会被数据库选牺牲事务打断。先收紧重试，再统一资源获取顺序。'],
+  actions:[
+    hold('限制冲突重试','每个换座只允许一次带退避的重试。','部分用户会较早收到稍后再试。'),
+    fix('按座号统一加锁顺序','两条业务分支按相同座号顺序锁定，失败使用有限退避。','需要同步两种换座入口的执行规则。'),
+    alt('改为分区串行交换','对同场次互换操作按分区有序执行。','同一场次的并行吞吐上限降低。'),
+    trap('增加立即重试','每条分支最多立即重试五次。','冲突密集时数据库操作量会显著增加。',1),
+    side('延长锁超时','将锁等待阈值由 2 秒调整至 8 秒。','被阻塞的请求释放得更晚。'),scale()
+  ],
+  why:'互换的两条路径分别先拿 A 或 B，再等待另一资源。数据库发现环路后回滚牺牲事务，所以当前等待图可能已无边。立即重试把偶发冲突扩散成持续竞争。',
+  lesson:'所有写入方遵守一致的资源次序，缩短事务。按业务键保证幂等，重试整个事务并设置限额和退避。保留受害者回放。',
+  pitfall:'延长锁等待不会消除环路。立即重试次数越多，越容易与仍在进行的事务再次冲突。',refs:['M3','R1']
+},(m,x)=>{
+  const z=x.load*(.72+.48*m.noise);m.pressure=z;
+  m.kind='db';m.part='exchange.retry';m.query='UPDATE seats SET owner=? WHERE seat_id=?';
+  m.rows=m.scan=m.estimate=1;m.retries=x.bad?(x.trap?6:x.hold?2:4):1;
+  m.dead=round(z*21*m.retries);m.dbCPU=clamp(round(24+z*53+x.trap*13),10,100);
+  m.dbP95=round(17+z*60);m.tx=round(27+z*980);
+  if(x.bad)m.victim='T81 持 A 等 B，T82 持 B 等 A · T82 回退';
+  m.threadsQ=round(8+z*199);m.poolWait=round(z*215);
+  m.line='trx=82 previous=1213 rolled_back=true lock_order=B,A attempts='+m.retries;
+  m.normal='lock_order=A,B attempts=1';
+});
+
+register({
+  id:7,title:'只剩这场演出点不开',topic:'缓存与回源',page:'演出详情',svc:'catalog',route:'/v3/show/detail',base:1640,p95:116,err:19.5,lat:1630,scaleFactor:1.03,
+  brief:'首页能打开，最热场次却频繁空白。偶尔刷新成功后，同一场次又慢下来。',change:'焦点位换成巡演加场 F421',
+  suspects:['所有键在相同秒数过期','单场次失效后并发重建压住源站','查询流量翻倍','库内死锁频发'],answers:[1],
+  proof:['key','origin','hit','log','trace','dbload','query'],against:['ttl','traffic','victim','evict'],
+  hints:['命中率只能说明现象。未命中是否集中在某一个场次？','看 Top 1 占比、每窗不同键数、同键并发和自然过期总量。','F421 的多个请求同时加载，其他键平稳。短期提供旧快照，再合并同键加载。'],
+  actions:[
+    hold('启用短时旧快照','只给浏览页提供 30 秒内的旧快照，下单仍查实时库存。','用户看到的展示余量略有延迟。'),
+    fix('合并同键重建','按键合并并发加载，重建完成后唤醒等待者。','首个请求仍需访问源站，其他请求可能等待。'),
+    alt('提前刷新焦点场次','在到期前异步刷新热点且限制并发，保留上一版。','需要常驻刷新任务，极短时间可能展示旧数据。'),
+    trap('绕过缓存读取','详情请求直接访问库存源站。','全部请求都会占用源站预算。',1),
+    side('扩充缓存内存','临时增加 512 MiB 的键空间。','压缩了进程缓冲与系统的内存余量。'),scale()
+  ],
+  why:'焦点场次键到期时缺少并发重建保护，大批请求一起回源。重建超时又错过回填，失效持续。未命中高度集中于 F421，其他键分散过期，也没有明显淘汰。',
+  lesson:'同键请求合并的作用域要明确，多进程仍可能各自加载一次。给读模型设置可接受的陈旧窗口，库存扣减独立验证。',
+  pitfall:'直接绕过缓存会把全部读取交给已经紧张的源站。扩内存无法解决同键同时失效。',refs:['C1','C2','C3']
+},(m,x)=>{
+  const z=x.load*(.94+.12*Math.sin(x.age));
+  m.kind='cache';m.part='inventory.load';m.memMax+=x.side*512;
+  m.hit=round(clamp(98-z*43,0,100),1);
+  m.topKey=x.live?'show:F421':m.topKey;
+  m.share=x.bad?round(84+10*m.noise):5;
+  m.distinct=x.bad?round(19+5*m.noise):32;
+  m.origin=round(m.reads*(1-m.hit/100)*(x.fixed?.53:1));
+  if(x.trap){m.origin=m.reads;m.hit=0}
+  m.pressure=clamp((m.origin-42)/832,0,1.45);
+  m.originText='F421 同时加载 '+(x.bad?Math.max(2,round(z*412)):1)+' 个';
+  m.line='key=show:F421 hit=false inflight='+round(z*412)+' fill='+ (x.bad?'pending':'done');
+  m.normal='key=show:122 hit=true';
+  m.query='SELECT summary FROM inventory WHERE show_id=?';
+});
+register({
+  id:8,title:'城市页隔几分钟白屏',topic:'缓存与回源',page:'城市聚合',svc:'city',route:'/v1/city/discover',base:1420,p95:122,err:16.2,lat:1710,scaleFactor:1,
+  brief:'多个城市的热门推荐一起掉线，源站压力呈波浪状。未推广的城市也受影响。',change:'新一轮城市榜单生成完成',
+  suspects:['一场演出突然成为热点','消费者丢失确认','榜单整批设置相同有效期，集中回源','JVM 老年代压力过高'],answers:[2],
+  proof:['ttl','key','origin','dbload','trace','log','release'],against:['evict','gc','traffic','ack'],
+  hints:['查看未命中键的数量与集中度，多看几个相邻时间窗。','把回源曲线上的峰值和自然过期计数对齐。观察 Top 1 与内存淘汰。','同步写入的城市榜单在同一批到期。先保护回源预算，再分批预热并离散到期时间。'],
+  actions:[
+    hold('限制批量回源','源站加载采用并发闸门，溢出请求使用静态榜单。','部分城市榜单只显示昨日推荐。'),
+    fix('分批预热并离散 TTL','滚动刷新各城市，按键对到期时间加独立偏移。','预热会占用一段可控的源站读取预算。'),
+    alt('双代榜单交替更新','新一代按城市分片预热，完整后再替换旧代。','短期需保存两代榜单。'),
+    trap('所有城市立即刷新','同一刻刷新所有城市并写入相同有效期。','源站可能再次出现同步峰值。',1),
+    side('仅合并单键加载','各个键的重复加载在进程内共享一次结果。','不同键仍各自需要回源。'),scale()
+  ],
+  why:'同批榜单沿用了相同 TTL，许多城市键在相同时间段到期。Top 1 占比低且不同键很多，过期速率与源站延迟同向变化。没有容量淘汰的迹象。',
+  lesson:'给批任务和 TTL 引入独立偏移，分批预热并限制总回源并发。单键合并仍有价值，但无法消掉不同键同时重建的成本。',
+  pitfall:'所有城市一起刷新会在源站制造新峰值，再用相同 TTL 写回还会把下一波峰值同步。',refs:['C1','C2','R1']
+},(m,x)=>{
+  const phase=(x.age+1)%8;
+  const surge=x.bad?[1,.92,.58,.38,.32,.45,.68,.88][phase]:0;
+  const z=surge*(x.hold?.22:1)*(x.side?.91:1);
+  m.pressure=z;m.kind='cache';m.part='city.rebuild';
+  m.expired=x.bad?round(1850*surge+x.trap*780):4;
+  m.hit=round(98-z*54-x.trap*12,1);m.share=x.bad?1.1:3;
+  m.distinct=round(85+surge*8700);
+  m.topKey='rank:city:'+pad(12+(x.t+32)%24);
+  if(x.bad)m.ttlText='批次 W17 · 89% 的样本在同一 15 s 内到期';
+  m.originText='本窗不同城市 '+(x.bad?156:22)+' · 分散读取';
+  m.line='cache_miss batch=W17 city='+m.topKey.split(':').pop()+' expired_s='+m.expired+' distinct='+m.distinct;
+  m.normal='batch=W11 hit=true';
+  m.query='SELECT title FROM city_rank WHERE city_id=?';
+});
+register({
+  id:9,title:'每次回来都要重新加载',topic:'缓存与回源',page:'海报索引',svc:'poster',route:'/v2/poster/meta',base:1510,p95:105,err:10.3,lat:1270,scaleFactor:1.07,
+  brief:'用户来回切换页面也要等待，多个剧场都受影响。海报索引刚刚扩充字段。',change:'海报索引增加多语言描述',
+  suspects:['缓存工作集超出上限，常用键反复淘汰','大量海报自然到期','入口量突增且命中率不变','单一热点回填失速'],
+  proof:['evict','hit','origin','log','trace','dbload','release'],against:['traffic','ttl','key','locks'],
+  hints:['对照访问总量、命中率和源站压力，找到先发生的变化。','物理内存、可用键空间上限和进程实际使用并非一个数。检查每秒淘汰与自然过期。','新增字段挤满 maxmemory，反复写入带来持续淘汰。临时移走大对象，再缩小工作集或提高合理上限。'],
+  actions:[
+    hold('隔离大对象写入','多语言长描述转入冷存储，热缓存先只读核心字段。','长描述可能延后显示。'),
+    fix('压缩索引并重建热集','按需加载长字段，把常用对象留在缓存内。','首轮预热会发生少量额外读取。'),
+    alt('迁移至大容量分片','切换到预留的更大缓存分片并保留系统余量。','持续消耗额外内存配额。'),
+    trap('延长全量 TTL','把新写入对象的有效期扩大四倍。','大对象会占用更长的逻辑生命周期。'),
+    side('增加缓存客户端并发','扩大海报服务到缓存的并发连接。','会增加缓冲区内存和并发回填。'),scale()
+  ],
+  why:'海报对象变大，工作集越过缓存的内存上限。新键写入持续驱逐已有键，访问总量没有同幅增长，但命中率越走越低。自然过期少且未命中分布分散。',
+  lesson:'把有效工作集、每键字节数和回源成本一起纳入容量规划。为缓冲与系统保留余量，同时观察淘汰计数和命中率的窗口增量。',
+  pitfall:'在内存压力下，延长有效期并不阻止淘汰。提高客户端并发会加快竞争，也可能挤占缓冲区。',refs:['C1','C4']
+},(m,x)=>{
+  const z=x.load*clamp(.4+x.age*.082,.4,1.2);
+  m.kind='cache';m.part='poster.fetch';
+  if(x.a.alt){m.memMax=3328;m.physical=4608;m.memory=2480}
+  if(x.bad){
+    m.memory=x.hold?1820:2043+round(m.noise*4);m.evicted=round(z*(370+x.trap*220+x.side*80));
+    m.distinct=round(290+330*z);m.share=2.5;m.topKey='poster:803';
+  }
+  m.hit=round(98-35*z-x.trap*9-x.side*3,1);
+  m.pressure=clamp((98-m.hit)/35,0,1.3);
+  m.line='read=poster:803 hit=false recent_puts=5 evicted_per_s='+m.evicted+' used_mib='+m.memory;
+  m.normal='read=poster:101 hit=true';
+  m.query='SELECT meta FROM posters WHERE id=?';
+});
+
+register({
+  id:10,title:'付款后迟迟等不到票',topic:'异步交付',page:'出票回执',svc:'issue',route:'/v2/issue/receipt',base:465,p95:235,err:14.3,lat:1240,tail:3160,scaleFactor:.65,
+  brief:'支付已成功，出票回执越来越晚。值班群询问还能否按时入场。',change:'夜场启用高清票面渲染',
+  suspects:['确认帧丢失导致大量在途','投递渠道反复断开并重投','出票处理能力低于持续发布速率','缓存读请求大幅增加'],answers:[2],
+  proof:['ready','speed','trace','log','workpool','release','stack'],against:['ack','redelivery','hit','dbload'],
+  hints:['把已发布、已投递、已确认三个计数放在同一 15 秒窗口。','区分排队等待领取和已经领取等待确认。确认和投递接近，ready 却持续上涨吗？','高清渲染使单批处理变慢。临时切回基础票面，恢复并发消费，直到积压真正消退。'],
+  actions:[
+    hold('切到基础票面','将装饰渲染从首轮出票中剥离。','部分电子票暂时只有基础版式。'),
+    fix('调整消费并发与渲染分工','将渲染移至独立队列，恢复 8 个出票消费者。','旧任务排空前仍有延迟，需限制渲染资源。'),
+    alt('回滚票面渲染','恢复快速渲染器并启用受控追赶消费。','高清版式延后交付。'),
+    trap('提高预取数量','将单消费者预取窗口扩大四倍。','已领取消息可能停留在消费者内存中。',1),
+    side('增加发布并发','开启额外发布线程并放宽上游批量。','生产端与消费者的速率差可能扩大。'),scale('临时增加工作副本')
+  ],
+  why:'高清渲染占用了出票工作线程。持续发布速率高于投递与确认速率，增长主要在 ready。确认紧跟投递，重投很少，已领取的消息并没有大量滞留。',
+  lesson:'按最长可接受出票时延设置积压年龄告警，估计净排空速率。将可延迟的渲染与核心出票分离，并限制并发对数据库的冲击。',
+  pitfall:'增大预取只能把一部分消息从 ready 挪到 unacked。没有增加真正的处理能力，也无法追上持续发布。',refs:['Q1','Q2','Q3']
+},(m,x,p)=>{
+  m.kind='mq';m.part='issue.await';m.publish=round(m.q*.4)+x.side*32;
+  m.consumer=x.bad?(x.scale?9:5):8;
+  m.capacity=x.bad?(x.hold?252:x.scale?218:118+round(m.noise*8)):376;
+  m.ackCap=x.bad?m.capacity:402;m.credit=x.trap?8192:2048;
+  if(x.trap){m.capacity+=85;m.unconfirmedTarget=1550}
+  m.pressure=x.bad?clamp((p?.ready||0)/4500)*(.62+.33*m.noise)*(x.hold?.35:1):0;
+  m.threadBusy=x.bad&&!x.hold?47:24;m.threadsQ=x.bad?round(60+223*m.pressure):6;
+  m.poolWait=round(24+465*m.pressure);
+  m.stack=x.bad&&!x.hold?'TicketRaster.paint ← Delivery.handle':'Delivery.ack ← Delivery.handle';
+  m.hot=x.bad?68:17;
+  m.ackMs=x.bad?round(290+m.pressure*130):145;
+  m.line='stage=await_ticket publish_s='+m.publish+' render_capacity_s='+m.ackCap+' queue_before='+(p?.ready||0);
+  m.normal='stage=issued format=basic';
+});
+register({
+  id:11,title:'通知显示发送中',topic:'异步交付',page:'到场提醒',svc:'notice',route:'/v3/notices/status',base:360,p95:184,err:12.5,lat:1430,tail:2850,
+  brief:'大量用户已看到提醒，状态页却一直显示发送中。消息看板的首个数字并不大。',change:'提醒服务开启批次回调',
+  suspects:['发送进程没有领取消息','消费结束后的确认回调卡住','缓存自然过期导致通知查询超时','入口新请求持续翻倍'],answers:[1],
+  proof:['ack','speed','contract','log','trace','stack','workpool'],against:['ready','traffic','redelivery','ttl'],
+  hints:['已经发到用户端，状态却未完成。除 ready 外，你还会看哪个数量？','比较投递和确认速率，再看看消费者回调线程的工作位置。','确认事件堵在批次回调，信用耗尽后才轮到 ready 增长。先限制新领取，修复确认派发并受控消化在途。'],
+  actions:[
+    hold('收紧投递窗口','压低新批次登记速率，为旧回调保留处理线程。','新提醒会延后发送，积压可能转到待投递。'),
+    fix('恢复确认派发','修复回调执行器，按已提交的投递标签补发确认。','恢复期会突发处理旧回调，须观察在途量。'),
+    alt('回滚批次确认','恢复逐条确认并有序处理未完成回执。','增加确认帧数量，短时网络预算升高。'),
+    trap('同时重启消费者','关闭全部现有消费通道后重新建连。','尚未确认的消息会重入队，可能产生大量重投。',1),
+    side('提高预取信用','允许消费者持有更多未确认消息。','消费者和代理都将占用更多内存。'),scale()
+  ],
+  why:'消费者已领取并处理大部分提醒，确认派发线程却在等批次回调，导致投递快、确认慢。最初 ready 很低，unacked 正在爬升。信用用尽后才会看到 ready 也增加。',
+  lesson:'分开监控投递速率、确认速率、在途水位与回调年龄。按通道管理投递标签，恢复时先核对业务提交，保留幂等保护。',
+  pitfall:'同时关闭全部通道会让未确认消息重新入队。扩大预取只会推迟信用耗尽，不能代替成功确认。',refs:['Q1','Q2','Q3','Q4']
+},(m,x,p)=>{
+  m.kind='mq';m.part='notice.receipt';m.publish=round(m.q*.22);m.capacity=x.hold?34:304;
+  m.ackCap=x.bad?(x.hold?39:12):460;m.credit=x.side?32768:16384;
+  m.returnN=x.since('trap')===1?(p?.unacked||0):0;
+  m.ackMs=x.bad?round(500+1000*(p?.unacked||0)/Math.max(1,m.publish)):122;
+  m.pressure=x.bad?clamp((p?.unacked||0)/6400)*(x.hold?.3:1):0;
+  m.ackText=x.bad?'处理完成 → 批次回调等待 · 确认受阻':'已处理事件逐条确认';
+  m.stack=x.bad?'ReceiptBatch.await ← AckRunner.flush':'AckRunner.flush';
+  m.threadsQ=x.bad?round(100+m.pressure*345):1;
+  m.poolWait=x.bad?round(810*m.pressure):0;m.hot=x.bad?73:12;
+  m.line='sent=true callback=pending oldest_ms='+m.ackMs+' ack_capacity_s='+m.ackCap;
+  m.normal='sent=true receipt=ok';
+});
+register({
+  id:12,title:'一张票出现两次入场通知',topic:'异步交付',page:'入场通知',svc:'dispatch',route:'/v1/admit/notify',base:540,p95:158,err:7.5,lat:720,tail:1660,
+  brief:'客服收到重复通知投诉。订单系统显示每个业务号只支付一次。',change:'入场消息迁移到新发送器',
+  suspects:['只增加了队列等待时间','支付服务为同一业务号发布两次','数据库死锁重试了全部写入','提交后丢失确认，重投没有业务去重'],answers:[3],
+  proof:['redelivery','contract','trace','log','query','tx','release'],against:['victim','locks','traffic','ready'],
+  hints:['区分重复投递和重复效果。对比同一业务号的写入、通道和投递标签。','找出先提交还是先断开。重投前原写入是否已经完成？','按业务号对已提交记录去重，再恢复确认。只调整确认时机会留下漏发或重复的风险。'],
+  actions:[
+    hold('隔离重复发送','疑似重投进入人工核对缓冲，保留原始业务号。','需要稍后核对缓冲中的通知。'),
+    fix('启用业务幂等并修复确认','对业务号做原子去重，复核历史提交后恢复确认。','短期增加去重记录和查询开销。',3),
+    alt('回滚至幂等发送器','恢复旧版已发送账本、提交后确认和补偿任务。','需要同步新旧账本中的已完成事件。'),
+    trap('断开并重新投递','批量断开通道，重投未确认任务。','若原业务已经提交，用户可能再次收到通知。',1),
+    side('增加发送端并发','增加发送处理器，不改变确认及业务键策略。','更多并发可能放大重复效果。'),scale()
+  ],
+  why:'同一业务号首次插入已提交，确认到达代理前通道中断。新通道重投时发送器缺少业务幂等保护，又写入一次。订单只支付一次，重复发生在消费侧。',
+  lesson:'将去重键和业务效果放进同一个原子边界。先完成可靠写入再确认，依旧要容忍重复投递。历史重复通知还需离线核查。',
+  pitfall:'重连和再投递可能重放已经成功的写入。提前确认又会留下丢失业务效果的窗口，单靠传输语义不能保证业务只生效一次。',refs:['Q1','Q4','M3']
+},(m,x,p)=>{
+  m.kind='mq';m.part='notice.redelivery';m.status='409';
+  m.publish=round(m.q*.25);m.capacity=x.side?442:335;
+  m.returnN=x.bad?round((x.trap?210:105)+m.noise*24+x.side*21):0;
+  m.unconfirmedTarget=x.bad?260:48;m.idempotent=!x.bad||!!x.hold;
+  m.dupe=m.idempotent?0:1;m.pressure=x.load*.69;
+  m.deliveryInfo=x.bad?'原通道中断 · 已有提交':'按业务号幂等';
+  m.ackText=x.bad?'提交 → 通道断开 → 未收到确认':'业务号核对 → 提交 → 确认';
+  m.query='SELECT effect_id FROM dispatch WHERE biz_id = ?';
+  m.key='idx_biz';m.rows=m.scan=m.estimate=x.bad&&!x.hold?2:1;
+  m.txText=x.bad?'E-69 · 已提交 '+m.rows+' 条发送记录':'E-69 · 已有结果可复用';
+  m.line='biz=E-69 publish=1 prior_commit=true channel=ch4→ch9 redelivered=true effects='+m.rows;
+  m.normal='biz=E-70 publish=1 redelivered=false effects=1';
+});
+
+register({
+  id:13,title:'优惠试算赶不上倒计时',topic:'计算与调度',page:'优惠试算',svc:'pricing',route:'/v2/quote/estimate',base:980,p95:190,err:13.8,lat:1520,tail:2690,
+  brief:'用户还没看到最终价格，保留名额的倒计时就已经结束。后台正在生成促销报表。',change:'促销报表迁移到统一执行器',
+  suspects:['慢报表占满共享线程，在线任务排队','数据库扫描放大','缓存内存不足','客户端请求体传输变慢'],
+  proof:['workpool','stack','threads','trace','log','release'],against:['dbload','evict','traffic','quota'],
+  hints:['比较提交时间、开始执行时间和执行本身用时。','对照活跃线程、队列长度和栈摘要。在线任务在等哪个共享资源？','等候比执行久得多，报表任务占据工作线程。先暂停报表，再隔离执行器并限制排队。'],
+  actions:[
+    hold('暂停促销报表','停止接收非实时的报表任务，保留在线试算。','分析报表会晚一个周期更新。'),
+    fix('隔离执行器并限制排队','为在线试算保留独立的工作线程和有界短队列。','过载时后台任务会延后，部分请求需要快速失败。'),
+    alt('回滚报表调度','恢复报表的独立调度通道，按剩余时间跳过过期工作。','历史报表需要重新排期。'),
+    trap('只加大等待队列','队列容量由 512 调至 2048，线程数不变。','队尾任务可能在开始执行前就已超时。',1),
+    side('提高请求超时','把内部超时延长到 5 秒。','超过用户倒计时的任务仍会执行。'),scale()
+  ],
+  why:'后台报表与在线试算共享执行器，大量慢任务占住线程。试算进入工作线程后很快结束，绝大部分时间耗在队列里。CPU、资源限速与数据库负载不足以解释这段等待。',
+  lesson:'拆分前台和后台执行器，为排队设置独立预算。监控排队分位数、拒绝数和队头年龄，过期任务及时取消。',
+  pitfall:'队列扩大可以减少当下拒绝，却没有提升服务速率。更多过期任务被接纳，真实用户等待反而增加。',refs:['J3','J1','S1']
+},(m,x,p)=>{
+  m.queueMax=x.trap?2048:x.fixed?96:512;
+  const net=x.bad&&!x.hold?(x.scale?12:68)+x.side*18:-305;
+  m.threadsQ=clamp((p?.threadsQ||3)+net,2,m.queueMax);
+  m.poolWait=round(m.threadsQ*(x.bad?2.85:.85));
+  m.pressure=clamp(m.poolWait/1490,0,1.42);
+  m.threadBusy=x.bad&&!x.hold?48:round(16+m.pressure*26);
+  m.stack=x.bad&&!x.hold?'ReportFile.await ← SharedPool.run':'LiveQuote.run ← PricingPool';
+  m.hot=x.bad?79:16;m.part='executor.queue';
+  m.healthyExtra=m.threadsQ<30;
+  m.line='queue_wait_p95_ms='+m.poolWait+' run_ms=21 active='+m.threadBusy+' queue='+m.threadsQ+'/'+m.queueMax;
+  m.normal='fast_path=true run_ms=19';
+});
+register({
+  id:14,title:'一处变慢，全站都在等',topic:'依赖与网关',page:'结算报价',svc:'checkout',route:'/v4/checkout/price',base:730,p95:208,err:21.5,lat:1930,tail:3370,scaleFactor:1.09,
+  brief:'最初只有联票报价偶发超时，一分钟后普通结算也开始变慢。',change:'联票通道切换结算策略',
+  suspects:['缓存满引起持续淘汰','用户刷新量上涨九倍','主库写锁阻塞结算','慢报价依赖被两层立即重试放大'],answers:[3],
+  proof:['trace','log','workpool','stack','tail'],against:['traffic','locks','evict','dbload'],
+  hints:['从第一条超时开始，按时间看哪个下游最先变慢。','把链路中同一依赖的连续尝试次数和日志里的外层次数相乘，与入口量对比。','quote-hub 首次尝试就慢，网关和结算都在重试。先收紧总尝试预算，再隔离慢分区并只保留单层有限退避。'],
+  actions:[
+    hold('收紧入口重试预算','关闭入口的自动补试，慢通道快速返回暂不可用。','部分联票暂时只能稍后再试。'),
+    fix('切走慢分区并统一重试','报价改走健康分区，只保留结算层有限退避和截止时间。','备用容量有限，切换时需要观察尾延迟。'),
+    alt('降级并回滚报价路由','恢复可用的旧报价路径，熔断失败分区并限制尝试次数。','新联票定价策略延迟上线。'),
+    trap('增加网关重试次数','入口最多尝试五轮，每轮继续触发内部重试。','一次失败可能转化为更多下游调用。',1),
+    side('提高联票超时上限','放宽单次报价的等待上限。','挤占整个请求剩余的时间预算。'),scale()
+  ],
+  why:'quote-hub 的一个分区先变慢。结算层每轮最多三次尝试，外层再执行三轮，一次请求最多形成九次调用，压满共享工作线程。外部流量并没有九倍增长。',
+  lesson:'在一层设置总重试预算，使用有上限的退避和抖动。传递端到端截止时间，区分原始错误、首次调用与重试负载。',
+  pitfall:'同时增加多层重试会乘法放大请求。只延长超时还会占用连接与线程，拖慢正常通道。',refs:['R1','T1']
+},(m,x)=>{
+  const outer=x.bad?(x.hold?1:x.trap?5:x.age<3?1:3):1;
+  m.retries=x.bad?3:1;
+  const factor=outer*m.retries;
+  m.kind='retry';m.dep='quote-hub';m.part='quote-hub.price';
+  m.pressure=x.bad?(.1+factor*.1)*(.84+.2*m.noise):0;
+  m.outer=outer;m.attemptLimit=factor;
+  m.stack=x.bad?'QuoteClient.await ← RetryLoop.execute':'Checkout.price';
+  m.threadBusy=clamp(10+factor*4,0,48);
+  m.threadsQ=round(250*m.pressure);m.poolWait=round(740*m.pressure);m.hot=x.bad?74:11;
+  m.line='peer=quote-hub group=east first_timeout=true edge_rounds='+outer+' inner_attempts='+m.retries+' total_cap='+factor;
+  m.normal='peer=quote-hub group=west attempts=1';
+});
+register({
+  id:15,title:'换机后高峰更早到了',topic:'容器资源',page:'入场码校验',svc:'gate',route:'/v2/gate/verify',base:878,p95:126,err:12.8,lat:870,tail:1780,
+  brief:'场馆入口扫描变慢，集群看板却显示节点还有大量空闲。',change:'校验服务应用轻量资源模板',
+  suspects:['单次校验出现计算热循环','容器 CPU 上限过低，周期性被限速','宿主机处理器已饱和','执行器等待数据库行锁'],answers:[1],
+  proof:['quota','cpu','trace','log','release','workpool'],against:['locks','traffic','stack','gc'],
+  hints:['注意 CPU 百分比的分母，宿主与容器看到的是同一份预算吗？','比较单位请求 CPU 用时、容器核数上限和被限速周期占比。','降配后容器提前用完预算。暂时隔离非核心计算，再把 CPU 上限恢复到验证过的范围。'],
+  actions:[
+    hold('暂停辅助校验','保留必需票码校验，延后场馆统计与非实时汇总。','场馆统计展示将有延迟。'),
+    fix('恢复 CPU 资源上限','恢复每个副本 2 核的运行预算。','资源请求增大，更新前需确认节点余量。'),
+    alt('回滚资源模板','恢复旧版的资源请求和 CPU 上限。','需要逐组滚动替换工作负载。'),
+    trap('增加校验并行线程','工作线程从 48 增至 96，资源预算不变。','更多就绪线程竞争相同的 CPU 时间。'),
+    side('只提高调度请求','仅提高工作负载 request，保持 limit 不变。','占用更多调度余量，存在调度延迟。'),scale()
+  ],
+  why:'容器模板把 CPU 上限降到每副本 0.4 核。宿主机有空闲，容器却频繁用尽周期预算。单次校验的 CPU 用时没有同步增长，墙钟时间被限速等待拉长。',
+  lesson:'结合容器配额、被限速周期占比、宿主负载和单位工作成本评估资源。按峰值验证容量，逐步发布资源模板。',
+  pitfall:'增加线程会加剧调度竞争。只提高 request 并不会自动提高容器 limit。限速周期占比也不等于损失的 CPU 时间比例。',refs:['K1','J1']
+},(m,x)=>{
+  const z=x.load*(.9+.17*m.noise);
+  m.limitCPU=x.bad?.4:2;m.work=1.55;m.host=round(26+8*m.noise);
+  m.throttle=round(clamp(1+z*72+x.trap*14,0,99),1);
+  m.cpu=clamp(round(23+z*80),10,100);
+  m.part='verify.wall';m.threadMax=x.trap?96:48;m.running=round(6+z*28+x.trap*29);
+  m.stack='GateCheck.verify ← Entry.run';m.hot=19;
+  m.threadsQ=round(z*218);m.poolWait=round(670*z);
+  m.pressure=clamp(m.throttle/74-.014,0,1.2);
+  m.line='quota_mcpu='+round(m.limitCPU*1000)+' cpu_ms=1.55 throttled_period_pct='+m.throttle+' worker=gate';
+  m.normal='cpu_ms=1.55 fast=true';
+  if(x.side)m.sched='调度 request 0.4 核 · 上限未随之增加';
+});
+register({
+  id:16,title:'票面合成偶尔从头开始',topic:'JVM 与内存',page:'票面合成',svc:'render',route:'/v1/render/card',base:370,p95:242,err:15.2,lat:1330,tail:2760,
+  brief:'合成大尺寸票面时连接偶尔断开，重试后进度丢失。堆监控还没有到红线。',change:'合成器启用高分辨率图层',
+  suspects:['老年代泄漏触发连续 Full GC','入口 CPU 限速','图层缓冲推高进程内存，超过容器上限','启动探针始终未通过'],answers:[2],
+  proof:['mem','restart','heap','log','trace','release','retain'],against:['gc','quota','traffic','probe'],
+  hints:['把上一次退出原因与当前进程读数分开看。重启后内存可能已经下降。','对比堆使用、进程 RSS 和容器上限。图层缓冲是否都计入 Java 堆？','上一轮接近上限后发生 OOMKilled，老年代却平稳。限制图层并发，给堆外和系统保留空间。'],
+  actions:[
+    hold('切到低分辨率','大图改为低分辨率首屏预览，减少并发缓冲。','用户暂时无法获取高清预览。'),
+    fix('约束堆外图层缓冲','限制并发、复用直接缓冲并校准堆内外预算。','大图合成吞吐会略有下降。'),
+    alt('回滚图层合成器','恢复低内存分块渲染版本，排空旧工作负载。','高清叠层能力暂停。'),
+    trap('扩大 Java 堆','将堆上限增加到 2048 MiB，容器上限保持不变。','可留给缓冲和线程栈的空间更少。'),
+    side('增加回收频次','每个窗口增加一次堆回收。','增加停顿，外部图层分配器不一定释放。'),scale()
+  ],
+  why:'图层缓冲和其他非堆分配推高进程驻留内存。之前的容器因内存限制遭到 OOM 终止，重启后 RSS 又从较低位置增长。Java 堆和老年代并未接近自身上限。',
+  lesson:'同时监控 cgroup 内存、RSS、堆、线程栈和直接缓冲。NMT 并不覆盖全部本地分配。为图层管线设置并发和字节预算。',
+  pitfall:'盲目增大堆上限可能挤压非堆内存余量。仅依据退出码 137 也不能断定 OOM，这里需结合退出原因和峰值记录。',refs:['K1','J4','J2']
+},(m,x,p)=>{
+  m.heapMax=x.trap?2048:1376;m.memLimit=2048;
+  m.heap=round(635+65*m.noise+x.trap*185);
+  const cycle=(x.age-1)%3,kill=x.bad&&!x.hold&&(cycle===2||x.trap&&cycle===1);
+  m.native=x.bad&&!x.hold?round(545+cycle*225):335;
+  m.rss=m.heap+m.native+138+(x.bad&&!x.hold?round(220+cycle*77):0);
+  m.restarts=(p?.restarts||0)+(kill?1:0);
+  if(kill){m.rss=1090;m.native=246;m.readyPods=m.pods-1}
+  m.rss=Math.min(2040,m.rss);
+  if(m.restarts)m.lastExit='OOMKilled · 137 · 上次 cgroup 峰值 2,068 MiB';
+  m.pressure=x.load*(kill?1.28:cycle===0?.59:.91);
+  m.gc=x.side;
+  m.part='render.buffer';m.status='502';
+  m.line='buffer=direct layers=8 prior_exit='+(m.restarts?'137':'none')+' rss_mib='+m.rss+' heap_mib='+m.heap;
+  m.normal='layers=1 preset=thumb';
+});
+register({
+  id:17,title:'新场馆迟迟接不上流量',topic:'容器资源',page:'场馆导航',svc:'venue',route:'/v1/maps/section',base:650,p95:147,err:16.4,lat:1060,tail:2180,
+  brief:'新场馆地图刚发布，部分分区反复显示暂不可用。旧版实例仍能响应。',change:'地图服务换用新的离线索引',
+  suspects:['冷启动长于存活检查容忍时间','就绪失败本身直接重启进程','宿主机内存不足杀死容器','启动后发生数据库死锁'],
+  proof:['probe','restart','replica','log','trace','release'],against:['mem','victim','quota','gc'],
+  hints:['检查副本从被调度到退出的时间。是否有任何一次完成索引加载？','注意 startup、liveness、readiness 的职责差异。把重启周期同实际预热用时对照。','存活检查在 30 秒杀死需要 55 秒预热的实例。先把入口留给旧实例，用启动探针保护预热，等新副本真正就绪。'],
+  actions:[
+    hold('隔离未预热分区','暂将可兼容的场馆请求留给健康的旧实例。','旧实例余量下降，新地图更新暂缓。'),
+    fix('增加启动保护','启用 75 秒启动探针预算，通过后才启用存活和就绪检查。','故障启动的识别可能延后，需要等待新实例预热。'),
+    alt('回滚地图索引','恢复 12 秒内可加载的旧索引，逐组验证就绪。','新场馆部分路标延迟出现。'),
+    trap('只放宽就绪检查','把 readiness 的容忍时间改为 90 秒，维持原存活检查。','未预热实例仍可能被存活检查重启。'),
+    side('提高内存上限','增加 512 MiB 容器预算，保持探针配置。','额外占用节点余量。'),scale()
+  ],
+  why:'索引需要约 55 秒才能加载。缺少启动保护时，存活探针在 30 秒判定失败并触发重启，预热总被打断。就绪检查负责是否分流，单独放宽它不会阻止存活重启。',
+  lesson:'根据慢启动分位数设计 startupProbe 窗口，区分启动、存活、就绪三种条件。验证真实预热完成信号和滚动更新容量。',
+  pitfall:'若复制同一错误模板，新副本仍过不了预热。只调整就绪检查无法改变存活检查的重启行为。',refs:['K2','K1']
+},(m,x,p)=>{
+  const warming=!!x.a.fix&&x.since('fix')<=4;
+  m.restarts=(p?.restarts||0)+(x.bad&&x.age%2===0?1:0);
+  if(m.restarts)m.lastExit='Liveness failed · 运行 30 s · 非 OOM';
+  m.memLimit+=512*x.side;
+  if(x.bad||warming){
+    const elapsed=warming?Math.min(54,(x.since('fix')-1)*15+5):(x.age%2?15:0);
+    m.readyPods=2;
+    m.probe=(warming?'startup 校验中':'liveness 3 × 10 s')+' · 未就绪';
+    m.probeText='已加载 '+elapsed+' s / 预计 55 s · '+(warming?'启动预算 75 s':'startup 未配置');
+    m.sched='已调度 · 新分区等待地图索引';
+    m.versionText='A/B 旧版在线 · 新版尚未就绪';
+  }
+  m.pressure=warming?(x.hold?.16:.48):x.shock*(x.hold?.21:1);
+  m.healthyExtra=!warming;
+  m.part='route.wait';m.status='503';
+  m.line='partition=new endpoint_ready=false warmup_est_s=55 restarts='+m.restarts+' probe='+ (warming?'startup':'live');
+  m.normal='partition=legacy endpoint_ready=true';
+});
+
+register({
+  id:18,title:'零星家庭票无法提交',topic:'版本与流量',page:'家庭套票',svc:'bundle',route:'/v4/bundle/submit',base:1240,p95:176,err:42.3,lat:1240,tail:2630,severity:'P2',
+  brief:'大盘延迟接近平时，客服却连续收到带儿童票的订单失败截图。',change:'套票服务开启一小组体验流量',
+  suspects:['所有路由组都有相同数据库慢查询','旧版所有家庭票均失败','入口流量导致全局饱和','新版处理儿童票可选字段时不兼容'],answers:[3],
+  proof:['split','version','log','trace','tail','release'],against:['routine','traffic','dbload','quota','locks'],
+  hints:['总览可能混合了不同人群。看失败率和 P99，再切换 A、B、C 实例。','对比相同输入在两个版本的表现，并保留新版本成功的正常请求。','C 组只有 6% 流量。异常集中在新版缺少可选年龄字段的儿童票。隔离体验流量后回滚或兼容字段。'],
+  actions:[
+    hold('隔离体验组','将特定家庭票输入临时路由到旧版实例。','旧版余量减少，体验功能暂停。'),
+    fix('回滚套票体验组','将 C 组切回与 A、B 一致的已验证版本。','体验版促销展示暂停。'),
+    alt('修复字段兼容性','在新版保留缺省字段的兼容分支，再验收两类输入。','需要重新验证成人票和儿童票的定价路径。'),
+    trap('扩大体验流量','把 C 组流量比例由 6% 提至 30%。','异常输入会暴露给更多用户。',1),
+    side('放宽客户端超时','延长所有套票请求的等待上限。','提交失败时用户等待时间增加。'),scale()
+  ],
+  why:'C 组只承接 6% 的流量，它的新版本只在儿童票缺少可选年龄字段时失败。旧版本能处理相同输入，新版普通输入也可成功。全局 P95 和均值很难呈现这个小群体的问题。',
+  lesson:'灰度门槛按版本、输入形态与用户群体分组，校验兼容性和失败率的绝对差。对小样本保留明确的止损阈值。',
+  pitfall:'在没有验证分组差异前扩大体验比例，会让同一个输入缺陷影响更多用户。延迟预算解决不了字段契约问题。',refs:['K3','T1','S1']
+},(m,x)=>{
+  m.canary=true;m.weight=x.trap?30:6;
+  m.version=x.bad||x.t===ONSET-1?'v3.8':x.a.alt?'v3.8.1':'v3.7';
+  m.versionText='A/B v3.7 · C '+m.version+' · C 分流 '+m.weight+'%';
+  m.part='FamilyFare.decode';m.status='422';m.pressure=x.shock*(x.hold?.04:1);m.risk=x.side*.04;
+  m.line='type=child age_band=absent parser=V38 validation=failed';
+  m.normal='type=adult age_band=absent validation=ok';
+});
+register({
+  id:19,title:'回执生成了，用户却拿不到',topic:'依赖与网关',page:'下载票据',svc:'invoice',route:'/v3/invoice/download',base:390,p95:218,err:16,lat:2170,tail:3440,
+  brief:'订单页显示票据生成成功，下载界面却提示超时。小票据受影响较少。',change:'下载入口启用新版带宽模板',
+  suspects:['生成器进行多层重试','网关向客户端写回时受速率策略限制','数据库在等待锁','上传请求体花掉了大部分时间'],answers:[1],
+  proof:['trace','log','tail','release'],against:['dbload','locks','gc','traffic','connection'],
+  hints:['服务端日志中的完成时间和用户等待的总时间，分别从哪里开始与结束？','在一条失败下载上比较读取请求体、上游处理与写回阶段，避免相加并行调用。','瓶颈在写回端。先隔离大票据，再回滚带宽模板，核对下载总时长和上游耗时的差距是否收敛。'],
+  actions:[
+    hold('隔离大票据','大票据改走延迟领取通道，优先小票据。','大文件暂时不能直接下载。'),
+    fix('回滚下载带宽模板','恢复原写回限额，并校对各内容类型的匹配规则。','短期出口带宽使用会上升。'),
+    alt('按文件类型修复限速','将误用的低速规则限定于归档通道，重新验证前台下载。','可能需要单独给大票据分配带宽。'),
+    trap('重试票据生成','下载超时后再次调用已完成的票据生成器。','重复生成会挤占其他业务的处理预算。'),
+    side('延长上游读取超时','只调整等待生成器返回的时间预算。','不能保证客户端仍愿意等待。'),scale()
+  ],
+  why:'同一请求的票据生成器很快返回，入口读取请求体也很短，耗时集中在网关向客户端写入响应。新版模板把小流量归档规则误用在前台，下载超出客户端预算。',
+  lesson:'分别记录接入、请求体读取、等待上游、首字节和写回完成时间。总时间减上游时间还包含其他阶段，需要逐段佐证。',
+  pitfall:'重复生成只会加重上游压力。仅看上游耗时无法判断客户端何时收到最后一个字节。',refs:['N1','N2','T1']
+},(m,x)=>{
+  m.kind='send';m.part='Invoice.generate';m.status='499';
+  m.pressure=x.shock*(x.hold?.19:1)*(.87+.26*m.noise);
+  m.normal='bytes=8192 upstream_status=200';
+  m.line='bytes=524288 upstream_status=200 write_policy=archive';
+  m.poolWait=x.trap?140:1;m.threadBusy=x.trap?39:14;
+});
+register({
+  id:20,title:'终场前的两封告警',topic:'综合响应',page:'联票激活',svc:'activate',route:'/v5/pass/activate',base:920,p95:220,err:17.2,lat:1740,tail:3290,limit:52,budget:11,observe:6,answers:[1,3],
+  brief:'联票详情变慢，激活回执又在积压。两条告警错开约一分钟，单独处理一条后仍需核对全链路。',change:'联票规则迁移 · 同窗调整回执批处理',
+  suspects:['主库长事务持有热点写锁','规则读写键前缀不一致，缓存持续未命中','共享容器高频 Full GC 拖慢查询','回执批次缩小，消费能力落后于发布','全站入口流量翻倍','队列重复投递已经产生重复效果'],
+  proof:['origin','key','hit','speed','ready','ack','dbload','log','trace'],against:['traffic','locks','gc','redelivery'],
+  hints:['先确认两条时间线。有没有一个现象在另一个出现之前就已开始？','把缓存读写键、源站 QPS、共享库负载，与发布速率、每批条数、确认速率对照。至少各留一条直接证据。','先隔离共享库读写预算。对齐规则键前缀，并把回执批量恢复到验证值。两项都完成后撤回隔离，等积压排空再观察 90 秒。'],
+  actions:[
+    hold('隔离共享库读写预算','读侧启用保底快照，给回执写入保留并发。开启变更保护窗口。','非关键规则显示稍有延迟。两项修复完成前要维持隔离。'),
+    fix('对齐规则键前缀','将规则读取端切换到与写入相同的键空间，分批加热。','恢复初期需要读取一小批旧规则。'),
+    alt('恢复回执批量消费','把每批 4 条恢复至 32 条，按写入预算受控追赶。','批次变大会使短时写入量增加。',2),
+    trap('加倍消费连接数','在现有批大小下把回执并发增加一倍。','与回源请求竞争同一个数据库，可能拖慢双方。'),
+    side('仅延长规则有效期','将现有规则键的过期时间延长一倍。','旧数据可能被保留更长时间。'),scale()
+  ],
+  why:'新读端访问 rule:v4，写端仍在填充 rule:v3，持续未命中让共享库承受高读压。随后回执每批从 32 条降到 4 条，独立导致消费落后。读写争用又进一步压低确认能力。只修一侧，另一侧仍不达标。',
+  lesson:'分别验收键空间契约与批处理容量。共享存储给读写留出独立预算，避免同窗上线，联合观察积压斜率、命中率和用户完成率。',
+  pitfall:'盲目增加连接使小批量写与高频读争抢同一资源。隔离只是安全变更的前提，两侧修复后还要撤回保护、消化存量并验证连续稳定。',refs:['C1','Q2','Q3','S1']
+},(m,x,p)=>{
+  const read=x.bad,write=x.other&&x.age>=5;
+  const over=read&&write&&!x.hold;
+  m.hit=read?round(43+4*m.noise,1):98;
+  m.topKey=read?'rule:v4:*':'rule:v3:*';
+  m.share=3;m.distinct=read?628:29;
+  m.origin=round(m.reads*(1-m.hit/100)*(x.hold?.16:1));
+  m.originText=read?'读取 rule:v4 · 写入 rule:v3':'读写均为 rule:v3';
+  m.dbCPU=clamp(round(15+m.origin/11+(write?13:2)+(over?14:0)+x.trap*20),0,100);
+  m.dbP95=round(12+Math.max(0,m.dbCPU-45)**1.7);m.originP95=m.dbP95+12;
+  m.query='SELECT policy FROM pass_rules WHERE zone=?';
+  m.publish=round(m.q*.2);m.batch=write?4:32;
+  m.capacity=write?(over?74:128):(read&&!x.hold?222:396);
+  m.consumer=x.trap?12:6;
+  if(x.trap)m.capacity=round(m.capacity*.76);
+  m.ackCap=m.capacity;m.ackMs=round(170+m.dbP95*(write?1.1:.7));
+  m.pressure=(read?.53:0)+(write?.39:0)+(over?.33:0);
+  if(x.hold)m.pressure*=.22;
+  m.kind=read?'cache':'mq';m.part=read?'rule.load':'activation.receipt';
+  m.line=read?'key_read=rule:v4 key_write=rule:v3 hit=false db_p95_ms='+m.dbP95:
+    'receipt_batch='+m.batch+' backlog_before='+(p?.ready||0);
+  m.normal='activation=local receipt=ok';
+});
+
+function game(id=1,mode='guide',seed=1932){
+  return {id,seed,mode,t:0,ops:[],pins:[],guess:[],hints:0,note:'',confirmed:null,closed:null};
+}
+const costOf = g=>g.ops.reduce((n,o)=>n+(o.undo?0:byId(g.id).actions.find(a=>a.key===o.key).cost),0);
+function activeAt(g,t){
+  const a={};
+  for(const o of g.ops){
+    if(o.end>t)break;
+    if(o.undo)delete a[o.key];
+    else if(!o.blocked)a[o.key]=o.end;
+  }
+  return a;
+}
+function context(g,t,a){
+  const c=byId(g.id), live=t>=ONSET, age=Math.max(0,t-ONSET+1), dual=g.id===20;
+  const on=k=>Number(a[k]!=null), fixed=!!(on('fix')||(!dual&&on('alt')));
+  const bad=live&&!fixed, other=dual&&live&&!on('alt');
+  const hold=on('hold'),scale=on('scale'),trap=on('trap'),side=on('side'),stop=on('stop');
+  const wave=clamp(age/4,0,1)*(0.85+rnd(g.seed,t,41)*0.15);
+  const shock=bad?wave:0;
+  const load=shock*(hold?0.18:1)*(scale?(c.scaleFactor??0.64):1);
+  return {c,g,t,a,live,age,bad,fixed,other,hold,scale,trap,side,stop,wave,shock,load,
+    since:k=>on(k)?t-a[k]+1:0};
+}
+function newMetrics(x){
+  const {g,c,t,live,scale}=x;
+  const q=Math.round(c.base*(0.978+0.042*rnd(g.seed,t,1)+0.009*Math.sin(t*1.9)));
+  const u=rnd(g.seed,t,2);
+  const m={q,baseQ:c.base,noise:u,pressure:x.load,risk:x.trap*0.42+x.side*0.06,
+    cpu:round(24+u*9+15*x.load),work:round(1.2+0.45*u,1),running:round(5+u*4),blocked:1,
+    threadMax:48,stack:'TaskQueue.take ← Worker.run',hot:round(8+u*6),poolWait:0,
+    heap:round(620+u*110),heapMax:1536,old:round(370+u*18),gc:0,pause:round(4+u*5),
+    retained:'Session · 18 MiB',allocated:round(32+9*u),threadsQ:round(1+u*4),threadBusy:round(13+u*4),
+    conn:round(5+u*3),connMax:32,tx:round(16+u*6),borrow:round(1+u*2),
+    dbCPU:round(17+u*8),dbP95:round(12+u*7),lock:0,dead:0,waitTree:'无等待边',query:'SELECT state FROM seats WHERE id = ?',
+    key:'PRIMARY',scan:1,rows:1,estimate:1,txText:'仅含本地读写',retries:1,
+    hit:round(97.6+u*1.2,1),reads:round(q*1.2),memory:round(1398+u*48),memMax:2048,physical:3072,
+    expired:round(2+u*5),evicted:0,topKey:'show:082',share:4,distinct:26,origin:null,originP95:24,
+    publish:Math.round(q*0.14),capacity:320,ackCap:360,credit:4096,returnN:0,unconfirmedTarget:48,
+    consumer:6,batch:32,ackMs:220,ackText:'事务提交后确认',dupe:0,idempotent:true,deliveryInfo:'按业务号幂等',
+    pods:scale?5:3,readyPods:scale?5:3,memLimit:2304,rss:round(1100+u*82),native:258,
+    throttle:round(u*1.2,1),host:round(29+u*9),limitCPU:2,restarts:0,lastExit:'无',probe:'启动通过 · 存活正常 · 就绪正常',
+    sched:'分区均衡 · 无 Pending',version:t>=ONSET-1?'v3.8':'v3.7',canary:false,
+    part:'规则校验',line:'phase=validate',normal:'phase=validate ok=true',
+    dep:'inventory',kind:'app',healthyExtra:true};
+  if(c.actions.some(a=>x.a[a.key]&&a.name.includes('回滚'))) m.version='v3.7';
+  return m;
+}
+function flow(m,previous,x){
+  // 消息是整数。重入队属于队内转移，不能再次计入发布。
+  const p=previous||{ready:60,unacked:48,retryReady:0};
+  const incoming=x.stop?0:m.publish*TICK;
+  const returned=Math.min(p.unacked,Math.round(m.returnN));
+  const available=p.ready+incoming+returned, outstanding=p.unacked-returned;
+  const ackCapacity=Math.round(m.ackCap*TICK);
+  const delivered=Math.max(0,Math.min(available,Math.round(m.capacity*TICK),m.credit+ackCapacity-outstanding));
+  const acked=Math.max(0,Math.min(ackCapacity,outstanding+delivered-(x.stop?0:m.unconfirmedTarget)));
+  const redeliver=Math.min(p.retryReady+returned,delivered);
+  const ready=available-delivered,unacked=outstanding+delivered-acked;
+  Object.assign(m,{ready,unacked,returned,redeliver,incoming,delivered,acked,retryReady:p.retryReady+returned-redeliver,
+    duplicate:Math.round(redeliver*m.dupe),ackRate:round(acked/TICK,1),publish:incoming/TICK,sendRate:round(delivered/TICK,1)});
+}
+function business(m,x,previous){
+  const {g,c,t,scale,hold,stop}=x;
+  m.origin=m.origin??round(m.reads*(1-m.hit/100));
+  if(x.c.topic==='缓存与回源'){
+    m.dbCPU=clamp(round(15+m.origin/11),10,99);
+    m.dbP95=round(12+m.origin**1.4/13);
+    m.originP95=m.dbP95+7;
+  }
+  if(stop){
+    m.reads=m.origin=m.distinct=m.evicted=m.connWait=m.borrow=0;
+    m.hit=null;m.topKey='无访问';m.share=0;m.conn=0;
+    if(![2,10,11,12,20].includes(c.id)){m.running=2;m.threadBusy=2;m.threadsQ=0;m.poolWait=0}
+  }
+  m.heap=Math.min(m.heapMax,m.heap);
+  m.rss=Math.max(m.rss,m.heap+m.native+98);
+  m.conn=Math.min(m.connMax,m.conn);
+  m.running=clamp(m.running,1,m.threadMax);
+  m.blocked=clamp(m.blocked,0,m.threadMax-m.running);
+  m.waiting=m.threadMax-m.running-m.blocked;
+  m.threadBusy=clamp(Math.max(m.threadBusy,m.running),0,m.threadMax);
+  m.cpu=clamp(round(m.cpu/(scale?1.13:1)+Math.min(8,m.risk*10)),2,100);
+  flow(m,previous,x);
+  if([10,11,12,20].includes(c.id)){
+    const backlog=clamp((m.ready+Math.max(0,m.unacked-60))/3200);
+    m.pressure=Math.max(m.pressure,backlog*(hold?0.43:0.84),clamp(m.duplicate/120));
+    m.healthyExtra=m.ready<100&&m.unacked<=80&&!m.duplicate;
+  }
+  const jitter=m.noise;
+  const normE=round(.12+jitter*.1,2), normP=round(c.p95*(0.95+0.095*jitter));
+  const z=clamp(m.pressure+m.risk,0,2);
+  const e=round(Math.min(75,normE+z*(c.err??13.2)),2);
+  const p95=round(normP+z*(c.lat??1360)), p50=round(normP*.38+z*196);
+  const p99=round(1.6*normP+z*(c.tail??2460));
+  const miss=stop?100:hold?(c.shed??3.5):0;
+  const shares=m.canary?[(100-m.weight)/2,(100-m.weight)/2,m.weight]:[35,34,31], a=round(m.q*shares[0]/100), b=round(m.q*shares[1]/100);
+  const rates=[a,b,m.q-a-b], views={};
+  m.shares=shares;
+  let failed=0,admitted=0;
+  for(const [i,s] of ['a','b','c'].entries()){
+    const share=rates[i], badCanary=m.canary&&s==='c', normalCanary=m.canary&&!badCanary;
+    const accepted=round(share*(1-miss/100));
+    // A/B/C 是路由采样组。小幅实例偏差叠加在同一压力曲线上，灰度组另算。
+    const delta=(rnd(g.seed,t,80+i)-.5)*.10;
+    const err=stop?100:round((normalCanary?normE:e)*(1+delta),2);
+    const jitterMs=n=>Math.max(1,round(n*(1+delta*.82)));
+    const data={s,q:share,accepted,err,p50:jitterMs(normalCanary?normP*.38:p50),
+      p95:jitterMs(normalCanary?normP:p95),p99:jitterMs(normalCanary?normP*1.6:p99),
+      cpu:clamp(round((normalCanary?28:m.cpu)*(1+delta)),1,100),
+      version:normalCanary?'v3.7':m.version};
+    if(c.id===17&&m.readyPods<m.pods)data.version=i===2?'v3.8 预热':'v3.7';
+    if(!accepted) Object.assign(data,{p50:null,p95:null,p99:null,cpu:3});
+    data.failed=round(accepted*err/100,3); data.good=round(accepted-data.failed,2);
+    data.loss=round(share-data.good,2);
+    views[s]=data; failed+=data.failed; admitted+=accepted;
+  }
+  const err=admitted?round(100*failed/admitted,2):100;
+  views.all={s:'all',q:m.q,accepted:admitted,err,p50:!admitted?null:m.canary?round(normP*.4):p50,
+    p95:!admitted?null:m.canary&&m.weight===6?round(normP*(x.bad?1.12:1)):p95,p99:!admitted?null:p99,
+    cpu:!admitted?3:m.canary?round(28*(1-m.weight/100)+m.cpu*m.weight/100):m.cpu,
+    failed:round(failed,3),good:round(admitted-failed,2),loss:round(m.q-admitted+failed,2),version:m.canary&&m.version!=='v3.7'?'v3.7 / '+m.version:m.version};
+  if(c.id===17&&m.readyPods<m.pods)views.all.version='v3.7 / v3.8 预热';
+  m.views=views;
+  m.affected=Math.round(views.all.loss*TICK);
+  return m;
+}
+function matchingFix(c,active){
+  return c.id===20?!!(active.fix&&active.alt):!!(active.fix||active.alt);
+}
+function simulate(g){
+  const c=byId(g.id), frames=[], map=new Map();
+  let previous=null, impact=0, streak=0, incident=0;
+  for(let t=FIRST;t<=g.t;t++){
+    const active=activeAt(g,t), x=context(g,t,active), m=newMetrics(x);
+    mechanisms[c.id](m,x,previous);
+    business(m,x,previous);
+    if(t>=ONSET) impact+=m.affected;
+    if(t>0) incident+=m.affected;
+    const v=m.views.all;
+    const restored=matchingFix(c,active);
+    const clean=!['hold','trap','scale','side','stop'].some(k=>active[k]);
+    const health=!!(restored&&clean&&v.err<1&&v.p95<=c.p95*1.3&&v.accepted>=c.base*.92&&m.healthyExtra);
+    const change=g.ops.some(o=>o.end===t);
+    streak=health&&!change?streak+1:0;
+    const frame={t,m,active,impact,incident,streak,health,restored,clean};
+    frames.push(frame);map.set(t,frame);previous=m;
+  }
+  return {c,frames,last:frames[frames.length-1],at:t=>map.get(t)};
+}
+function advance(g,steps){
+  const c=byId(g.id);
+  if(g.closed||!Number.isInteger(steps)||steps<1)return false;
+  g.t=Math.min(g.t+steps,c.limit);
+  if(g.t>=c.limit)g.closed='timeout';
+  return true;
+}
+function execute(g,key,undo=false){
+  const c=byId(g.id),a=c.actions.find(a=>a.key===key), active=activeAt(g,g.t);
+  if(!a||g.closed)return '当前不能执行此操作。';
+  if(!!active[key]!==undo)return undo?'措施已经撤回。':'该措施已经生效，请勿重复。';
+  if(!undo&&costOf(g)+a.cost>c.budget)return '操作点不足。可撤回现有措施，或结束本轮复盘。';
+  if(!undo&&c.id!==20&&((key==='alt'&&active.fix)||(key==='fix'&&active.alt)))return '已有互斥的持久变更。如需改用另一种方案，请先撤回。';
+  const steps=undo?1:a.steps;
+  if(g.t+steps>c.limit)return '剩余时间不足以完成。可结束本轮查看复盘。';
+  const blocked=!!(c.id===20&&!undo&&['fix','alt'].includes(key)&&!active.hold);
+  const o={start:g.t,end:g.t+steps,key,undo,blocked};
+  g.ops.push(o);g.confirmed=null;advance(g,steps);
+  return '';
+}
+function verifyRecovery(g,sim=simulate(g)){
+  if(g.closed)return '本轮已结束。';
+  if(sim.last.streak<sim.c.observe)return '尚未满足连续观察窗口，请核对业务指标、积压和临时措施。';
+  g.confirmed=g.t;
+  return '';
+}
+function choose(g,i){
+  if(g.closed||!Number.isInteger(i)||i<0||i>=byId(g.id).suspects.length)return;
+  const at=g.guess.indexOf(i);
+  if(at>=0)g.guess.splice(at,1);
+  else {if(g.guess.length>=byId(g.id).answers.length)g.guess.shift();g.guess.push(i)}
+}
+function hint(g){
+  if(g.closed||g.mode==='exam'||g.hints>=3)return false;
+  g.hints++;return true;
+}
+
+// 一个请求只有一份 span 树。日志是 span 结束事件的投影，时间和耗时不再二次生成。
+function traceAt(g,frame,scope,sample){
+  const c=byId(g.id),{t,m}=frame, v=m.views[scope];
+  if(!v||scope==='all'||!v.accepted)return null;
+  const special=sample===1&&v.err>.6;
+  const secondary=special&&frame.restored&&m.risk>0;
+  const kind=secondary?'app':m.kind;
+  const seedPart=(g.seed%65536).toString(16).padStart(4,'0');
+  const rid=('r'+pad(c.id)+seedPart+(t+40).toString(16).padStart(2,'0')+scope+sample);
+  const elapsed=special?Math.max(144,Math.round(v.p99*.96)):Math.max(72,Math.round(v.p50*(sample?1.12:.84)));
+  const end=timeOf(c,t)-180-(scope.charCodeAt(0)-97)*460-(sample?0:5440);
+  const begin=end-elapsed;
+  const spans=[];
+  const span=(name,svc,start,dur,parent,note='',critical=false)=>{
+    const item={name,svc,start,dur,parent,note,critical,i:spans.length};
+    spans.push(item);return item.i;
+  };
+  const status=special?(secondary?'503':m.status||'504'):'200';
+  const root=span('POST '+c.route,'edge',0,elapsed,-1,'status='+status+' elapsed_ms='+elapsed);
+  const recv=round(elapsed*(special&&kind==='body'?.76:.035));
+  const send=special&&kind==='send'?Math.max(8,elapsed-recv-142):round(elapsed*.03);
+  span('读取请求体','edge',0,recv,root,'read_ms='+recv,special&&kind==='body');
+  const appTime=elapsed-recv-send;
+  const routing=c.id===17&&m.readyPods<m.pods;
+  const app=span(c.page,routing&&special?'router':c.svc,recv,appTime,root,
+    'version='+(routing?(special?'waiting-for-ready':'v3.7'):v.version)+' group='+scopeName(c,scope)+' handler_ms='+appTime);
+  const fan=recv+Math.floor(appTime*.05);
+  const warm=Math.max(2,Math.min(24+scope.charCodeAt(0)%7,round(appTime*(special?.075:.21))));
+  span('session.get','redis',fan,Math.max(1,round(warm*.6)),app,'hit=true');
+  const fallback=!special&&sample===0&&(t+scope.charCodeAt(0))%4===0;
+  const sideSpan=span('profile.read','member',fan,warm,app,fallback?'optional_avatar=absent fallback=default rows=1':'rows=1');
+  const p=fan+warm+1, remain=recv+appTime-p;
+  const part=secondary?'resource.queue':m.part, svc=routing&&special?'router':kind==='db'?'mysql':kind==='cache'?'inventory':kind==='mq'?'delivery':kind==='dependency'?m.dep:c.svc;
+  const slow=round(remain*(special?.94:.7));
+  if(special&&kind==='retry'){
+    const batch=span('调用尝试组',c.svc,p,slow,app,'edge_rounds='+m.outer+' attempts='+m.retries+' total_cap='+m.attemptLimit);
+    const width=Math.floor(slow/3);
+    for(let k=0;k<3;k++)span(part+' #'+(k+1),m.dep,p+k*width,width-(k?8:1),batch,k?'attempt='+(k+1):m.line,k===0);
+  }else if(special&&kind==='tx'){
+    const tx=span('JDBC transaction',c.svc,p,slow,app,'connection=borrowed');
+    span('UPDATE seat','mysql',p,6,tx,'rows=1');
+    span(part,m.dep,p+7,Math.max(1,slow-12),tx,m.line,true);
+  }else if(special&&kind==='mq'&&c.id===12&&m.duplicate){
+    const write=round(slow*.21);
+    span('dispatch.commit','mysql',p,write,app,'biz=E-69 channel=ch4 tag=27 commit=ok');
+    span('channel.closed','broker',p+write,1,app,'biz=E-69 ack=missing');
+    span(part,'delivery',p+write+1,slow-write-1,app,m.line+' tag=3',true);
+  }else if(special&&kind==='mq'){
+    const wait=round(slow*.72);
+    span(part,'broker',p,wait,app,m.line,true);
+    span('consumer.handle','delivery',p+wait,slow-wait,app,'ack_ms='+m.ackMs);
+  }else{
+    let note=secondary?'phase=secondary capacity=constrained':special?m.line:m.normal;
+    if(c.id===18&&!special&&scope!=='c'&&sample===1)note='type=child age_band=absent parser=V37 validation=ok';
+    span(part,svc,p,slow,app,note,special&&!['send','body'].includes(kind));
+  }
+  span('写回响应','edge',elapsed-send,send,root,'write_ms='+send+' upstream_ms='+appTime+(special&&kind==='send'?' '+m.line:''),special&&kind==='send');
+  const main=spans.find(s=>s.critical)||spans.find(s=>s.name===m.part)||spans[2];
+  for(const s of spans){
+    s.at=begin+s.start+s.dur;
+    s.level=special?(s.i===0?'ERROR':s.critical?'WARN':'INFO'):fallback&&s.i===sideSpan?'WARN':'INFO';
+    s.msg=s.name+' · '+s.note+' duration_ms='+s.dur;
+  }
+  return {rid,scope,t,begin,end,elapsed,status,special,spans,main:main.i,sample,version:v.version};
+}
+function sampleWindow(g,sim,from,to,scope){
+  const requests=[];
+  for(let t=to;t>=from;t--){
+    const frame=sim.at(t);
+    if(!frame)continue;
+    for(const s of scope==='all'?scopes.slice(1):[scope]){
+      for(const i of [1,0]){
+        const r=traceAt(g,frame,s,i);
+        if(r)requests.push(r);
+      }
+    }
+  }
+  return requests.sort((a,b)=>b.end-a.end);
+}
+const seriesInfo={
+  err:['业务失败率','%',2],p95:['P95 延迟','ms',0],q:['入口流量','次/s',0],good:['成功吞吐','次/s',0],
+  p50:['P50 延迟','ms',0],p99:['P99 延迟','ms',0],cpu:['CPU 使用率','%',0],threadsQ:['任务排队','项',0],
+  ready:['Ready','条',0],unacked:['Unacked','条',0],old:['老年代','MiB',0],dbCPU:['数据库 CPU','%',0],
+  hit:['缓存命中率','%',1],origin:['回源','次/s',0],throttle:['限速周期占比','%',1],rss:['进程 RSS','MiB',0],
+  ackRate:['确认速率','条/s',1],loss:['受影响','次/s',1],pause:['GC 停顿','ms',0],work:['请求 CPU','ms',1]
+};
+function point(f,s,k){
+  const v=f.m.views[s];
+  if(k in v)return v[k];
+  return f.m[k];
+}
+const labels={
+  traffic:'入口与基线',release:'近期变更',tail:'用户耗时',load:'服务吞吐',split:'分组对照',
+  log:'异常日志',routine:'正常请求',noise:'附属日志',trace:'关键路径',branch:'普通调用段',
+  cpu:'CPU 与请求成本',stack:'热点栈',heap:'JVM 堆',gc:'回收节奏',retain:'存活对象',
+  threads:'线程状态',workpool:'执行器',connection:'连接池',boundary:'事务边界',
+  query:'热点查询',plan:'执行计划',dbload:'数据库负载',locks:'等待关系',tx:'活动事务',victim:'冲突回放',
+  hit:'访问与命中',evict:'内存与淘汰',key:'缺失分布',origin:'回源压力',ttl:'过期节奏',
+  ready:'待投递',ack:'在途与确认',redelivery:'重投与效果',speed:'消费能力',contract:'投递约定',
+  quota:'CPU 限额',mem:'容器内存',restart:'退出记录',probe:'健康检查',replica:'副本与调度',version:'运行版本'
+};
+const panelKeys={
+  overview:['traffic','release','tail','load','split'],logs:['log','routine','noise'],traces:['trace','branch'],
+  jvm:['cpu','stack','threads','workpool','connection','boundary','heap','gc','retain'],
+  db:['dbload','query','plan','tx','locks','victim'],
+  cache:['hit','key','ttl','evict','origin'],mq:['ready','ack','speed','redelivery','contract'],
+  pods:['replica','quota','mem','restart','probe','version']
+};
+const panelOf=k=>Object.keys(panelKeys).find(p=>panelKeys[p].includes(k));
+function facts(c,f,s){
+  const {m,t,active:a}=f, v=m.views[s], pre=t<ONSET-1;
+  const ref=round(c.base*(s==='all'?1:(m.canary?[.47,.47,.06]:[.35,.34,.31])[scopes.indexOf(s)-1]));
+  const distribution=['a','b','c'].map(k=>k.toUpperCase()+' '+m.views[k].err+'%').join('  /  ');
+  const lat=v.p50===null?'无受理样本':'P50 '+v.p50+' · P95 '+v.p95+' · P99 '+v.p99+' ms';
+  return {
+    traffic:[num(v.q)+' 次/s','同组基线 '+num(ref)+' 次/s · '+(v.q>=ref?'+':'')+round(100*(v.q/ref-1),1)+'%'],
+    release:[pre?'上一轮例行巡检':c.change,pre?'暂无新变更':stamp(c,ONSET-1)+' · '+(a.fix||a.alt?'已执行后续变更':'变更记录')],
+    tail:[lat,'受理失败 '+v.err+'% · P95 基线 '+c.p95+' ms'],
+    load:[num(round(v.good,1))+' 次/s 成功','受理 '+num(v.accepted)+' · 受影响 '+num(v.loss)+' 次/s'],
+    split:[distribution,'按路由组统计失败率 · '+m.shares.join(' / ')+'% 分流'],
+    cpu:[v.cpu+'% · '+m.work+' ms/次','进程 CPU 占配额比 · 请求 CPU 均值'],
+    stack:[m.stack,'热点帧占运行采样 '+m.hot+'% · 15 s 样本'],
+    threads:['RUNNABLE '+m.running+' · BLOCKED '+m.blocked,'WAITING 类 '+m.waiting+' · 工作线程 '+m.threadMax],
+    workpool:[m.threadBusy+' / '+m.threadMax+' 活跃 · '+m.threadsQ+' 排队','任务等待 P95 '+m.poolWait+' ms · 容量 '+(m.queueMax||512)],
+    connection:[m.conn+' / '+m.connMax+' 已借出','借用 P95 '+m.borrow+' ms · 等待 '+(m.connWait||0)+' 个'],
+    boundary:[m.txText,'持有连接 P95 '+m.tx+' ms'],
+    heap:[m.heap+' / '+m.heapMax+' MiB','老年代 '+m.old+' MiB · 分配 '+m.allocated+' MiB/s'],
+    gc:['Full GC '+m.gc+' 次/15 s','最长停顿 '+m.pause+' ms · G1 · 含年轻代'],
+    retain:[m.retained,'存活集首位 · 老年代 '+m.old+' MiB'],
+    dbload:['CPU '+m.dbCPU+'% · P95 '+m.dbP95+' ms','主库 · 活跃 SQL '+Math.max(1,round(m.dbCPU/5))+' 条'],
+    query:[m.query,'样本耗时 '+m.dbP95+' ms · 返回/影响 '+m.rows+' 行'],
+    plan:[m.key+' · 扫描 '+num(m.scan)+' 行','估算检查 '+num(m.estimate)+' · 实际输出 '+m.rows+' 行'],
+    tx:[m.tx+' ms · '+m.txText,'请求内事务 P95 · 数据库执行 P95 '+m.dbP95+' ms'],
+    locks:[m.waitTree,'当前锁等待 '+m.lock+' 个 · 箭头从等待方指向持有方'],
+    victim:[m.dead+' 次回滚/15 s',m.victim||'无环路受害者 · 无内部重试'],
+    hit:[(m.hit===null?'无访问':m.hit+'%')+' · '+num(m.reads)+' 次/s','同窗命中 / (命中 + 未命中) · 基线 98%'],
+    key:[m.topKey+' · '+m.share+'%','未命中中 Top 1 占比 · '+num(m.distinct)+' 个不同键/15 s'],
+    ttl:[num(m.expired)+' 个/s 自然过期',m.ttlText||'到期时间分散 · 过去 15 s'],
+    evict:[num(m.memory)+' / '+num(m.memMax)+' MiB','物理 '+num(m.physical)+' MiB · 淘汰 '+num(m.evicted)+' 个/s'],
+    origin:[num(m.origin)+' 次/s · P95 '+m.originP95+' ms',m.originText||'源站 inventory · 独立回源请求'],
+    ready:[num(m.ready)+' 条 ready','发布 '+num(m.publish)+' · 投递 '+num(m.sendRate)+' 条/s'],
+    ack:[num(m.unacked)+' 条 unacked','确认 '+num(m.ackRate)+' 条/s · 总信用 '+num(m.credit)+' 条'],
+    redelivery:[num(m.redeliver)+' 条重投 · '+num(m.duplicate)+' 次重复效果','重入队 '+num(m.returned)+' 条/15 s · '+m.deliveryInfo],
+    speed:[m.consumer+' 消费者 · 每批 '+m.batch,'投递能力 '+num(m.capacity)+' 条/s · 确认延迟 '+m.ackMs+' ms'],
+    contract:[m.ackText,m.idempotent?'业务号去重已开':'未启用业务号去重'],
+    quota:[m.limitCPU+' 核 · 限速周期 '+m.throttle+'%','宿主 CPU '+m.host+'% · 容器已用 '+v.cpu+'% 配额'],
+    mem:['RSS '+num(m.rss)+' / '+num(m.memLimit)+' MiB','堆 '+m.heap+' MiB · 已追踪原生区 '+m.native+' MiB'],
+    restart:[m.restarts+' 次重启',m.lastExit],
+    probe:[m.probe,m.probeText||'startup → liveness / readiness'],
+    replica:[m.readyPods+' / '+m.pods+' 就绪',m.sched],
+    version:[v.version+' · '+scopeName(c,s),m.versionText||('组别失败率 '+distribution)]
+  };
+}
+function pinData(g,sim,pin){
+  const f=sim.at(pin.t),c=sim.c, {s,k}=pin;
+  if(!f||!scopes.includes(s)||!Object.hasOwn(labels,k))return null;
+  const panel=panelOf(k);
+  if(panel==='logs'||panel==='traces'){
+    const r=traceAt(g,f,s,pin.sample);
+    if(!r||![0,1].includes(pin.sample)||!Number.isInteger(pin.i))return null;
+    const sp=r.spans[pin.i];
+    if(!sp)return null;
+    const expected=panel==='logs'?logKey(r,sp):traceKey(r,sp);
+    if(k!==expected)return null;
+    return {title:sp.name,value:sp.msg,detail:r.rid+' · '+clockStr(sp.at,true)+' · '+sp.svc,panel};
+  }
+  const [value,detail]=facts(c,f,s)[k];
+  return {title:labels[k],value,detail,panel};
+}
+function logKey(r,sp){return sp.critical?'log':!r.special&&(sp.i===r.main||sp.i===0)?'routine':'noise'}
+function traceKey(r,sp){return sp.critical?'trace':'branch'}
+function mark(g,sim,pin){
+  if(g.closed)return '本轮已结束。';
+  const i=g.pins.findIndex(p=>p.k===pin.k);
+  const info=pinData(g,sim,pin);
+  if(!info)return '无此样本。';
+  if(i>=0){
+    const old=g.pins[i];
+    if(old.s===pin.s&&old.t===pin.t&&old.i===pin.i&&old.sample===pin.sample)g.pins.splice(i,1);
+    else g.pins[i]=pin;
+  }else{
+    if(g.pins.length>=6)return '笔记已有 6 条。请先移除弱线索。';
+    g.pins.push(pin);
+  }
+  return '';
+}
+
+// 只供交班复盘和离线解答调用。取告警窗口内的一条可查记录。
+function reviewSample(g,sim,k){
+  const p={s:'all',k,t:0};
+  if(['logs','traces'].includes(panelOf(k))){
+    const s=g.id===18&&k!=='routine'?'c':'a',sample=k==='routine'&&g.id!==18?0:1;
+    const r=traceAt(g,sim.at(0),s,sample);
+    if(!r)return null;
+    Object.assign(p,{s,sample,i:r.main});
+  }
+  return pinData(g,sim,p);
+}
+function pinRole(g,sim,pin){
+  const c=sim.c,f=sim.at(pin.t);
+  if(!pinData(g,sim,pin)||pin.t<ONSET||f.active.stop||f.restored)return 'weak';
+  if(c.id===18&&!['all','c'].includes(pin.s)&&!['routine','version','split'].includes(pin.k))return 'weak';
+  if(c.id===20&&((f.active.fix&&['key','origin','hit'].includes(pin.k))||((f.active.alt||pin.t<ONSET+4)&&['speed','ready','ack'].includes(pin.k))))return 'weak';
+  if(c.id===11&&pin.k==='ready'&&f.m.ready>100)return 'weak';
+  if(c.id===2&&pin.k==='gc'&&!f.m.gc)return 'weak';
+  if(c.id===16&&pin.k==='restart'&&!f.m.restarts)return 'weak';
+  if(c.proof.includes(pin.k))return 'proof';
+  if(c.against.includes(pin.k))return 'against';
+  return 'weak';
+}
+function requirements(g,sim=simulate(g)){
+  const n=new Set(g.pins.map(p=>panelOf(p.k))).size, missing=[];
+  if(g.guess.length!==sim.c.answers.length)missing.push('选择 '+sim.c.answers.length+' 项待验证假设');
+  if(g.pins.length<4||n<3)missing.push('从至少 3 个面板收集 4 条记录，包含反证');
+  if(!sim.last.restored)missing.push('处理仍在影响服务的原因');
+  if(!sim.last.clean)missing.push('撤回临时措施，恢复正常容量和入口');
+  if(sim.last.streak<sim.c.observe)missing.push('连续稳定观察 '+sim.c.observe*TICK+' 秒');
+  if(g.confirmed===null)missing.push('手动确认业务恢复');
+  if(g.note.trim().replace(/\s/g,'').length<8)missing.push('填写至少 8 个非空白字符的复盘');
+  return missing;
+}
+function grade(g,sim=simulate(g)){
+  const {c,last}=sim,roles=g.pins.map(p=>pinRole(g,sim,p));
+  const sources=new Set(g.pins.filter((p,i)=>roles[i]==='proof').map(p=>panelOf(p.k)));
+  const correct=c.answers.filter(i=>g.guess.includes(i)).length;
+  const against=roles.includes('against');
+  const dualEvidence=c.id!==20||[['key','origin','hit'],['ready','speed','ack']].every(set=>g.pins.some((p,i)=>roles[i]==='proof'&&set.includes(p.k)));
+  const strong=Math.min(dualEvidence?3:2,sources.size);
+  const impact=Math.max(0,20-Math.floor(last.incident/(c.base*6))-Math.floor(g.t/8));
+  const risks=g.ops.filter(o=>!o.undo&&(o.blocked||['stop','trap','side'].includes(o.key)));
+  const debt=risks.reduce((n,o)=>n+(o.key==='stop'?7:o.key==='side'?2:4)-(g.ops.some(a=>a.undo&&a.key===o.key&&a.start>=o.end)&&!o.blocked?1:0),0);
+  const stable=last.streak>=c.observe,confirmed=g.confirmed!==null&&stable;
+  const parts=[
+    ['用户保护',impact,20,'20 − ⌊接班后损失 '+num(last.incident)+' / '+num(c.base*6)+'⌋ − ⌊'+g.t+' / 8⌋'],
+    ['根因判断',Math.floor(20*correct/c.answers.length),20,'命中 '+correct+' / '+c.answers.length+' 个独立原因'],
+    ['证据链',strong*6+(against?4:0),22,strong+' 个关键来源 × 6，反证 '+(against?'4':'0')],
+    ['操作与回退',Math.max(0,12-debt),12,'起始 12，风险净扣 '+debt+'（含回退减免）'],
+    ['修复效果',(last.restored?10:0)+(last.health?6:0),16,'原因消除 '+(last.restored?10:0)+'，业务健康 '+(last.health?6:0)],
+    ['稳定验证',(stable?6:0)+(confirmed?4:0),10,'观察 '+(stable?6:0)+'，确认 '+(confirmed?4:0)],
+  ];
+  const win=!['timeout','giveup'].includes(g.closed)&&!requirements(g,sim).length&&correct===c.answers.length&&strong===3&&against;
+  const raw=parts.reduce((n,p)=>n+p[1],0)-g.hints*3;
+  return {parts,roles,correct,strong,dualEvidence,against,win,raw,risks,debt,score:clamp(raw,0,win?100:69)};
+}
+function finish(g,giveup=false){
+  if(g.closed)return '本轮已结束。';
+  const need=requirements(g);
+  if(!giveup&&need.length)return need.join(' · ');
+  g.closed=giveup?'giveup':'submit';
+  return '';
+}
+function solution(c){
+  const actions=c.id===20?['hold','fix','alt','-hold']:['fix'];
+  return actions.map(k=>(k.startsWith('-')?'撤回「':'「')+c.actions.find(a=>a.key===k.replace('-','')).name+'」').join(' → ');
+}
+function opText(c,o){
+  const a=c.actions.find(a=>a.key===o.key);
+  return (o.undo?'撤回 · ':'')+a.name+(o.blocked?'（变更被保护规则拦下）':'');
+}
+function parseQuery(input,reqs=[]){
+  if(typeof input!=='string'||input.length>70)return null;
+  const parts=input.toLowerCase().trim().split(/\s+/),cmd=parts[0],arg=parts[1];
+  if(parts.length>2||!Object.hasOwn(queries,cmd))return null;
+  if(cmd==='trace'&&arg){
+    const r=reqs.find(a=>a.rid===arg);
+    if(!r)return null;
+  }else if(cmd==='logs'&&arg){
+    if(!['info','warn','error'].includes(arg)&&!reqs.some(a=>a.rid===arg))return null;
+  }else if(arg)return null;
+  return {cmd,arg,panel:queries[cmd][1]};
+}
+const queries={
+  metrics:['业务指标','overview'],logs:['结构化日志','logs','[级别或请求 ID]'],trace:['链路瀑布','traces','[请求 ID]'],
+  threads:['线程与堆栈','jvm'],pool:['连接与执行器','jvm'],db:['事务与计划','db'],cache:['命中与回源','cache'],
+  queue:['消息积压','mq'],pods:['资源与探针','pods'],help:['指令帮助','help'],history:['查询历史','history']
+};
+function validateGame(raw){
+  const fail=()=>{throw Error('存档校验失败')};
+  if(!raw||!Number.isInteger(raw.id)||!byId(raw.id)||!Object.hasOwn(modes,raw.mode)||typeof raw.mode!=='string'||
+    !Number.isInteger(raw.seed)||raw.seed<1||raw.seed>999999||!Number.isInteger(raw.t)||raw.t<0||raw.t>byId(raw.id).limit||
+    typeof raw.note!=='string'||raw.note.length>500||!Number.isInteger(raw.hints)||raw.hints<0||raw.hints>3||(raw.mode==='exam'&&raw.hints)||
+    ![raw.pins,raw.guess,raw.ops].every(Array.isArray)||raw.pins.length>6||raw.ops.length>30||raw.guess.length>byId(raw.id).answers.length||
+    ![null,'submit','giveup','timeout'].includes(raw.closed))fail();
+  const g=game(raw.id,raw.mode,raw.seed);
+  for(const o of raw.ops){
+    if(!o||!Number.isInteger(o.start)||o.start<g.t||o.start>=raw.t||typeof o.undo!=='boolean')fail();
+    g.t=o.start;
+    if(execute(g,o.key,o.undo)||g.t!==o.end||g.ops[g.ops.length-1].blocked!==o.blocked)fail();
+  }
+  if(g.t>raw.t)fail();
+  g.t=raw.t;g.closed=null;g.hints=raw.hints;g.note=raw.note;
+  for(const i of raw.guess){
+    choose(g,i);
+  }
+  if(g.guess.length!==raw.guess.length)fail();
+  const sim=simulate(g);
+  for(const p of raw.pins){
+    const pin={k:p.k,t:p.t,s:p.s};
+    if(typeof p.k!=='string'||!Number.isInteger(p.t)||p.t<FIRST||p.t>g.t||!scopes.includes(p.s))fail();
+    if(p.i!==undefined){pin.i=p.i;pin.sample=p.sample}
+    if(!pinData(g,sim,pin))fail();
+    g.pins.push(pin);
+  }
+  if(new Set(g.pins.map(p=>p.k)).size!==g.pins.length)fail();
+  if(raw.confirmed!==null){
+    if(!Number.isInteger(raw.confirmed)||raw.confirmed>g.t||!sim.at(raw.confirmed)||sim.at(raw.confirmed).streak<sim.c.observe||g.ops.some(o=>o.end>raw.confirmed))fail();
+    g.confirmed=raw.confirmed;
+  }
+  if((raw.closed==='timeout')!==(raw.t===sim.c.limit)||raw.closed==='submit'&&requirements(g,sim).length)fail();
+  g.closed=raw.closed;
+  return g;
+}
+function decode(raw){
+  if(typeof raw!=='string'||raw.length>2e6)throw Error('存档过大');
+  const d=JSON.parse(raw);
+  if(!d||d.v!==SAVE_VERSION||!Number.isInteger(d.current)||!byId(d.current)||!Array.isArray(d.games)||d.games.length>cases.length||!Array.isArray(d.records)||d.records.length>80)throw Error('存档版本不匹配');
+  const games=d.games.map(validateGame),records=d.records.map(validateGame);
+  if(new Set(games.map(g=>g.id)).size!==games.length||!games.some(g=>g.id===d.current)||records.some(g=>!g.closed))throw Error('缺少本局');
+  return {v:SAVE_VERSION,current:d.current,games,records};
+}
+
+const paths={
+  desk:'M3 4h18v13H3z M7 21h10 M12 17v4 M6 11h3l2-4 2 7 2-3h3',
+  grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  stats:'M4 20V10h4v10z M10 20V4h4v16z M16 20v-7h4v7z',
+  prompt:'M3 4h18v16H3z M7 9l3 3-3 3 M13 15h4',
+  help:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M9 9a3 3 0 1 1 4.6 2.5C12.4 12.2 12 13 12 14 M12 17h.01',
+  cloud:'M7 18H6a4 4 0 0 1-1-7.9A7 7 0 0 1 18.5 9a4.6 4.6 0 0 1 .6 9h-1 M9 15l2 2 4-5',
+  play:'M6 4l13 8-13 8z',pause:'M7 5v14 M17 5v14',fast:'M3 5l8 7-8 7z M13 5l8 7-8 7z',
+  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l3 2',
+  rewind:'M3 11a9 9 0 1 1 3 7 M3 5v6h6 M12 7v5l3 2',
+  battery:'M2 6h17v12H2z M22 10v4 M6 10v4 M10 10v4 M14 10v4',
+  more:'M5 12h.01 M12 12h.01 M19 12h.01',
+  down:'M6 9l6 6 6-6',up:'M6 15l6-6 6 6',right:'M9 6l6 6-6 6',
+  arrow:'M4 12h16 M14 6l6 6-6 6',back:'M20 12H4 M10 6l-6 6 6 6',
+  pulse:'M2 12h5l3-8 4 16 3-8h5',info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 11v5 M12 7h.01',
+  overview:'M9 3h6v5H9z M2 16h6v5H2z M16 16h6v5h-6z M12 8v4 M5 16v-4h14v4',
+  logs:'M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h5',
+  traces:'M4 3v13q0 2 2 2h3 M4 7h5 M9 4h9v6H9z M9 15h12v6H9z',
+  jvm:'M5 5h14v14H5z M9 9h6v6H9z M9 2v3 M15 2v3 M9 19v3 M15 19v3 M2 9h3 M2 15h3 M19 9h3 M19 15h3',
+  db:'M4 6a8 3 0 1 1 16 0 8 3 0 1 1-16 0 M4 6v12c0 4 16 4 16 0V6 M4 12c0 4 16 4 16 0',
+  cache:'M13 2L4 14h7l-1 8 10-13h-8z',
+  mq:'M4 4h14v4H4z M6 10h14v4H6z M4 16h14v4H4z',
+  pods:'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7 5l10 5',
+  note:'M6 3h14v18H6z M3 7h5 M3 12h5 M3 17h5 M11 8h5 M11 12h5',
+  pin:'M9 3h6l-1 2v5l4 4v1H6v-1l4-4V5z M12 15v6',
+  check:'M4 12l5 5L20 6',verified:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8 11l3 3 5-5',
+  plus:'M5 12h14 M12 5v14',close:'M6 6l12 12 M6 18L18 6',
+  bulb:'M9 17q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4z M10 21h4',
+  tools:'M14 6a5 5 0 0 0-5 6l-6 6 3 3 6-6a5 5 0 0 0 6-6l-3 3-3-3z M4 3l4 4 M16 16l5 5',
+  alert:'M12 3L2 21h20z M12 10v4 M12 17h.01',bell:'M5 9a7 7 0 1 1 14 0v5l2 3H3l2-3z M10 21h4',
+  target:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M12 12l8-8',
+  search:'M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0 M15 15l6 6',
+  link:'M10 8l2-2c6-6 12 0 6 6l-2 2 M8 10l-2 2c-6 6 0 12 6 6l2-2 M8 16l8-8',
+  download:'M12 3v12 M7 10l5 5 5-5 M4 15v6h16v-6',
+  upload:'M12 15V3 M7 8l5-5 5 5 M4 15v6h16v-6',
+  server:'M3 4h18v6H3z M3 14h18v6H3z M7 7h.1 M7 17h.1',
+  eye:'M2 12q10-15 20 0-10 15-20 0 M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  flag:'M5 22V4q4-3 8-1t7 0v10q-3 2-7 0t-8 1',
+  bolt:'M4 7h16 M4 17h16 M8 4v6 M16 14v6',
+  user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21q0-7 8-7t8 7'
+};
+function icon(name,size=17){
+  return '<svg class="ic ic-'+name+'" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true" fill="'+(['play'].includes(name)?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(name==='more'?4:1.8)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[name]||paths.info)+'"/></svg>';
+}
+const brandArt='<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><g fill="#63e5c4"><path d="M1 7l11 3v3L1 16zm34 0-11 3v3l11 3zM18 1l6 6H12z"/><path d="M13 15h10l1 6-12 3zm-2 12 14-4 1 7H10z"/><path d="M6 32h24v2H6z"/></g><path fill="#fff" d="M15 9h6v4h-6z"/></svg>';
+// 原创的夜航信标。全部为内联矢量几何，不加载字体、图片或远端资源。
+function beaconArt(){
+  return `<svg class="beacon" viewBox="0 0 360 152" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x2="1" y2=".7"><stop stop-color="#112c40"/><stop offset=".62" stop-color="#17445b"/><stop offset="1" stop-color="#24657a"/></linearGradient>
+      <linearGradient id="ray"><stop stop-color="#78fbe8" stop-opacity="0"/><stop offset="1" stop-color="#a0fff1" stop-opacity=".68"/></linearGradient>
+      <linearGradient id="sea" x2=".1" y2="1"><stop stop-color="#23818a"/><stop offset="1" stop-color="#123b52"/></linearGradient>
+    </defs>
+    <path fill="url(#sky)" d="M0 0h360v152H0z"/>
+    <circle cx="311" cy="55" r="33" fill="#a3edd9" opacity=".075"/>
+    <circle cx="311" cy="55" r="22" fill="#a3edd9" opacity=".09"/>
+    <g fill="#b2f2ef"><circle cx="251" cy="20" r="1.1"/><circle cx="282" cy="66" r="1.2"/><circle cx="341" cy="24" r=".9"/><circle cx="198" cy="33" r="1"/><circle cx="222" cy="81" r=".8"/><circle cx="265" cy="43" r=".7"/></g>
+    <path fill="url(#ray)" d="M167 20l141 33v5L167 70z"/>
+    <path fill="#247080" d="M152 116l72-16 15 4 39-15 12 4 52-18 18 3v74H130z"/>
+    <path fill="#174b61" d="M180 117l40-14 11 5 25-5 7 2 28-8 41 4 28-9v53H174z"/>
+    <path fill="url(#sea)" d="M0 115h360v37H0z"/>
+    <g fill="none" stroke-linecap="round"><path stroke="#53b8bb" opacity=".52" d="M172 118h105m-44 3h42m-8 3h22m-67 7h36m14 5h12m-43 5h25"/><path stroke="#8ce9d7" d="M283 117h14m-19 4h9m-38 7h16m72-9h23"/></g>
+    <path fill="#112f42" d="M310 101l18-1 12 7 20 3v19l-42-1-24-7-18-3 19-9z"/>
+    <path fill="#0d293d" d="M254 150l20-12 30-6 12-9 20-5 24 4v30z"/>
+    <path fill="#ecf5e8" d="M305 66h12l6 40h-24z"/>
+    <path fill="#338797" d="M304 74h14l1 8h-16zm-2 16h18l2 8h-21z"/>
+    <path fill="#1b465d" opacity=".56" d="M312 65h5l6 41h-10z"/>
+    <path fill="#0c2a3c" d="M302 49l9-7 9 7zm0 13h18v5h-18zm2-12h14v11h-14z M310 38h2v6h-2zM297 105h28v4h-28z"/>
+    <path fill="#feebb4" d="M306 51h9v8h-9z"/>
+    <path fill="none" stroke="#102e43" stroke-width="1.4" d="M301 62v-4h20v4m-10-11v10"/>
+    <g fill="none" stroke="#9fe3de" opacity=".85" stroke-width="1.2" stroke-linecap="round"><path d="M250 76q4-2 7 1 1-4 5-5m-29-4q3-1 6 1 2-3 5-3"/></g>
+    <path fill="#122e43" d="M0 125l70 8 70-7 55 14 47 12H0z"/>
+  </svg>`;
+}
+
+const el=id=>document.getElementById(id), root=el('root'), overlay=el('overlay');
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const link=(action,content,cls='',extra='')=>`<button type="button" data-act="${action}" class="${cls}" ${extra}>${content}</button>`;
+const opt=(v,text,selected)=>`<option value="${esc(v)}" ${selected===v?'selected':''}>${esc(text)}</option>`;
+const select=(id,title,options,cls='')=>`<label class="select ${cls}"><select id="${id}" aria-label="${title}" title="${title}">${options}</select>${icon('down',14)}</label>`;
+const ib=(act,name,title,cls='',size=17,extra='')=>link(act,icon(name,size),'icon-btn '+cls,`aria-label="${esc(title)}" title="${esc(title)}" ${extra}`);
+const pill=(label,cls='')=>`<span class="pill ${cls}">${label}</span>`;
+const row=(k,v)=>`<div class="row"><span>${k}</span><strong>${v}</strong></div>`;
+const empty=(msg,more='')=>`<div class="empty">${icon('search',24)}<b>${msg}</b>${more}</div>`;
+const keyName='tide.oncall.v3';
+function initStore(){return {v:SAVE_VERSION,current:1,games:[game()],records:[]}}
+let saved=true, storageWarning='', store=initStore();
+try{
+  const last=localStorage.getItem(keyName);
+  if(last)store=decode(last);
+}catch(e){saved=false;storageWarning='存档无法读取，已用新练习启动。可在更多菜单导入备份。'}
+let g=store.games.find(item=>item.id===store.current);
+const blankFilters=()=>({q:'',level:'',service:'',rid:'',period:'',page:0});
+function freshUI(){
+  return {panel:'overview',span:20,scope:'all',metric:'err',spot:null,filters:blankFilters(),rid:null,expanded:true,
+    selected:null,modal:'',gallery:'all',pop:'',cmd:'',speed:1,focusSpan:null,showHint:0};
+}
+let ui=freshUI(),sim,c,f,requests=[],timer=null,toastHandle,previousFocus=null,commandHistory=[],historyIndex=0;
+function persist(){
+  try{localStorage.setItem(keyName,JSON.stringify(store));saved=true}catch(e){saved=false}
+}
+function refreshData(){
+  sim=simulate(g);c=sim.c;
+  if(ui.spot!=null)ui.spot=clamp(ui.spot,FIRST,g.t);
+  f=sim.at(ui.spot??g.t);
+  requests=sampleWindow(g,sim,windowStart(),f.t,ui.scope);
+}
+function windowStart(){return Math.max(FIRST,f.t-ui.span+1)}
+function toast(msg){
+  clearTimeout(toastHandle);
+  let bar=el('toast');
+  (overlay.open?overlay:document.body).appendChild(bar);
+  bar.textContent=msg;bar.className='show';
+  toastHandle=setTimeout(()=>bar.className='',3400);
+}
+function pause(){clearInterval(timer);timer=null}
+function statusText(){
+  if(g.closed)return '已交班';
+  if(sim.last.health)return g.confirmed!=null?'已恢复':'观察中';
+  return g.ops.length?'处置中':'告警中';
+}
+function header(){
+  return `<header class="top"><div class="max topinner">
+    <div class="brand">${brandArt}<b>值班现场</b><span>本地演练</span></div>
+    <nav aria-label="主导航">${link('home',icon('desk',18)+'排障台','selected')}${link('gallery',icon('grid',17)+'事件库')}${link('records',icon('stats',17)+'训练记录')}</nav>
+    <div class="right header-extra">
+      ${link('storage',icon(saved?'cloud':'alert')+'<span>'+(saved?'进度已保存':'仅本次保留')+'</span>','save-state', 'title="本地存档与备份"')}
+      ${link('query',icon('prompt',17)+'<span>查询</span><kbd>⌘ K</kbd>','cmd-btn','aria-label="打开查询面板"')}
+      ${ib('help','help','演练帮助与快捷键','top-help',21)}
+    </div></div></header>`;
+}
+function incident(){
+  const cur=sim.last;
+  return `<div class="incident">
+    <div class="subject">
+      <div class="eyebrow">${pill(c.severity+' · '+statusText(),cur.health?'ok':'bad')}<span class="mono">${codeOf(c.id)}</span><i></i>潮汐票务<span class="divider">/</span>${c.page}<i></i>${levels[c.tier]}</div>
+      <h1>${c.title}</h1>
+      <p>${c.brief}<strong class="inline-damage">当前每秒约 ${num(round(cur.m.views.all.loss))} 次受影响</strong></p>
+    </div>
+    <div class="controls">
+      <div class="clockline">${icon('clock',16)} 剩余 <strong class="mono">${mmss((c.limit-g.t)*TICK)}</strong><i></i>${icon('battery',18)} 操作点 <b>${c.budget-costOf(g)}<span> / ${c.budget}</span></b></div>
+      <div class="control-buttons">${g.closed?link('review',icon('note')+'本局复盘','')+link('restart',icon('rewind')+'重练',''):`
+        ${link('play',icon(timer?'pause':'play',15)+(timer?'暂停':'运行'),timer?'pause':'','title="空格切换运行和暂停"')}
+        ${link('advance:1',icon('right',15)+'15s','','title="推进一个采样点"')}
+        ${link('advance:2',icon('fast',15)+'30s','','title="快进 30 秒"')}
+        `}${ib('more','more','更多操作、速度与重开','',19)}
+      </div>
+    </div>
+  </div>`;
+}
+function clockTools(){
+  const pos=ui.spot==null;
+  return `<div class="tools-top">
+    <h2>${icon('pulse',20)}业务影响</h2>
+    ${link('time',`<span class="live ${pos?'':'past'}"></span>${pos?timer?'运行':'暂停':'回看'} <span class="mono">${stamp(c,f.t)}</span>`,'time-select','title="回看时间点"')}
+    <div class="right filters-top">
+      ${select('scope','选择实例',scopes.map(s=>opt(s,scopeName(c,s),ui.scope)).join(''))}
+      ${select('span','选择时间窗',[[4,'近 1 分钟'],[12,'近 3 分钟'],[20,'近 5 分钟'],[40,'近 10 分钟'],[100,'全程']].map(([n,label])=>opt(n,label,ui.span)).join(''))}
+      ${ib('expand',ui.expanded?'up':'down',ui.expanded?'收起趋势图':'展开趋势图')}
+    </div>
+  </div>`;
+}
+function reference(k){
+  let sum=0,n=0;
+  for(const frame of sim.frames){
+    if(frame.t>=ONSET-1)break;
+    const val=point(frame,ui.scope,k);
+    if(val!=null){sum+=val;n++}
+  }
+  return round(sum/Math.max(n,1),seriesInfo[k][2]);
+}
+function metricText(n,k){
+  return n===null?'—':num(round(n,seriesInfo[k][2]));
+}
+function metricCard(k){
+  const [name,unit]=seriesInfo[k], n=point(f,ui.scope,k), ref=reference(k), diff=n-ref;
+  const warn=n!=null&&(k==='q'?Math.abs(diff)>ref*.12:k==='good'?diff< -ref*.06:diff>Math.max(.2,ref*.25));
+  const change=k==='err'?round(diff,2)+' pp':(diff>0?'+':'')+round(diff*100/Math.max(ref,1),1)+'%';
+  return link('metric:'+k,`<span class="metric-name">${name}${warn?'<span class="arrowmark" title="偏离基线">'+(diff>0?'↗':'↘')+'</span>':''}</span>
+    <span class="metric-value">${metricText(n,k)} <small>${unit}</small></span>
+    <span class="metric-ref">基线 ${metricText(ref,k)}${unit==='%'?'%':''}${warn&&k==='err'?'<em>+'+change+'</em>':''}</span>`,
+    'metric '+(ui.metric===k?'active ':'')+(warn?'warn':''),`aria-label="查看${name}趋势" aria-pressed="${ui.metric===k}"`);
+}
+function chartGeometry(){
+  const k=ui.metric, samples=sim.frames.filter(r=>r.t>=windowStart()&&r.t<=f.t);
+  const values=samples.map(r=>point(r,ui.scope,k));
+  const ref=reference(k);
+  const high=Math.max(...values.filter(n=>n!=null),ref,.01);
+  let step=Math.pow(10,Math.floor(Math.log10(high/3)));
+  const ratio=high/3/step;
+  step*=[1,1.25,1.5,2,2.5,3,4,5,6,8,10,12,15].find(x=>ratio*1.07<=x)||15;
+  const top=step*3, W=800,H=128;
+  const x=i=>round(W*(samples.length===1?1:i/(samples.length-1)),2);
+  const y=n=>round(H-H*n/top,2);
+  return {samples,values,step,ref,top,W,H,x,y};
+}
+function plot(){
+  const k=ui.metric,[name,unit]=seriesInfo[k],{samples,values,step,ref,top,W,H,x,y}=chartGeometry();
+  const color=k==='err'?'#e65343':'#07887d';
+  let segments=[],current=[];
+  for(let i=0;i<samples.length;i++){
+    if(values[i]==null){if(current.length)segments.push(current);current=[]}
+    else current.push([x(i),y(values[i])]);
+  }
+  if(current.length)segments.push(current);
+  const last=samples.length-1;
+  let markers=[{t:ONSET-1,name:'变更',cls:'change'},{t:0,name:'告警',cls:'alarm'},...g.ops.map(o=>({t:o.end,name:o.undo?'撤回':o.blocked?'拦截':'处置',cls:'action'}))];
+  const marks=[];
+  for(const event of markers.reverse()){
+    const index=samples.findIndex(s=>s.t===event.t);
+    if(index<0)continue;
+    const left=x(index)/W*100;
+    if(marks.some(m=>Math.abs(m.left-left)<(window.innerWidth<600?21:12)))continue;
+    marks.push({...event,left});
+  }
+  const metricOptions=Object.entries(seriesInfo).map(([v,[label]])=>opt(v,label,ui.metric)).join('');
+  return `<div class="plot">
+    <div class="plot-legend">${select('series','趋势指标',metricOptions,'bare')} <small>${unit}</small><span class="legend-dash"></span>基线 ${metricText(ref,k)} ${unit}
+    <span class="right">${link('compare',icon('stats',14)+'对照','mini')}${link('time',icon('rewind',14)+'回看','mini')}${ib('sampling','info','采样与统计口径','',15)}</span></div>
+    <div id="chart" role="slider" tabindex="0" aria-label="${name}，用左右方向键检查采样，回车回看" aria-valuemin="0" aria-valuemax="${last}" aria-valuenow="${last}">
+    ${[0,1,2,3].map(i=>`<span class="y-axis" style="bottom:${i/3*100}%">${num(round(i*step,3))}</span><i class="gridline" style="bottom:${i/3*100}%"></i>`).join('')}
+    ${marks.map(event=>`<div class="marker ${event.cls}" style="left:${event.left}%"><span style="transform:translateX(${event.left>93?'-100':event.left<7?'0':'-50'}%)">${event.name}</span></div>`).join('')}
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${color}" stop-opacity=".19"/><stop offset="1" stop-color="${color}" stop-opacity=".018"/></linearGradient></defs>
+    <path d="M0 ${y(ref)}H${W}" stroke="#83929f" stroke-dasharray="5 4" fill="none" vector-effect="non-scaling-stroke"/>
+    ${segments.map(seg=>{
+      const line='M'+seg.map(a=>a.join(',')).join(' L');
+      return `<path d="${line} L${seg[seg.length-1][0]},${H} L${seg[0][0]},${H}Z" fill="url(#fill)"/><path d="${line}" stroke="${color}" stroke-width="2.4" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>`
+    }).join('')}</svg>
+    ${values[last]!=null?`<span class="plot-dot" style="background:${color};top:${y(values[last])/H*100}%"></span>`:''}
+    ${values.every(a=>a===null)?'<span class="no-data">无受理样本 · 本窗空缺</span>':''}
+    ${[...new Set((window.innerWidth<600?[0,.5,1]:[0,.25,.5,.75,1]).map(p=>Math.round(last*p)))].map(i=>`<span class="x-axis" style="left:${x(i)/W*100}%;transform:translateX(${i===last?-100:i===0?0:-50}%)">${stamp(c,samples[i].t)}</span>`).join('')}
+    <div id="cross" hidden><div id="tooltip"></div></div>
+    </div>
+  </div>`;
+}
+function pointHover(i){
+  const chart=el('chart');if(!chart)return;
+  const {samples,values,x,W}=chartGeometry();
+  i=clamp(i,0,samples.length-1);
+  chart.setAttribute('aria-valuenow',i);
+  const bar=el('cross'),tip=el('tooltip'),left=x(i)/W*100;
+  bar.hidden=false;bar.style.left=left+'%';tip.className=left>55?'left':'';
+  const k=ui.metric;
+  const text=stamp(c,samples[i].t)+'  '+seriesInfo[k][0]+' '+metricText(values[i],k)+' '+seriesInfo[k][1];
+  chart.setAttribute('aria-valuetext',text);
+  tip.textContent=text;
+}
+function metrics(){
+  const pane=ui.expanded;
+  return `<section class="card signals ${pane?'':'compact'}">
+    ${clockTools()}
+    <div class="metrics">${['err','p95','q','good'].map(metricCard).join('')}</div>
+    ${pane?plot():''}
+    ${ui.spot!=null?`<div class="history-bar">${icon('rewind')}回看 ${stamp(c,f.t)} · 处置已锁定 ${link('live','返回当前','mini')}</div>`:''}
+  </section>`;
+}
+function pinBtn(pin,name){
+  const sel=g.pins.find(p=>p.k===pin.k);
+  const picked=sel&&sel.t===pin.t&&sel.s===pin.s&&sel.i===pin.i&&sel.sample===pin.sample;
+  const label=g.closed?'已交班 · 只读':(picked?'移除':sel?'替换':'标记')+'证据 · '+name;
+  return ib(['pin',pin.k,pin.t,pin.s,pin.sample??'',pin.i??''].join(':'),'pin',label,'pin '+(picked?'pinned':''),17,'aria-pressed="'+!!picked+'"'+(g.closed?' disabled':''));
+}
+function observation(k,customCls=''){
+  const [value,detail]=facts(c,f,ui.scope)[k];
+  return `<div class="fact ${customCls}" data-fact="${k}">
+    <div class="fact-main"><span>${labels[k]}</span><b>${esc(value)}</b><small>${esc(detail)}</small></div>${pinBtn({k,t:f.t,s:ui.scope},labels[k])}</div>`;
+}
+function guideTitle(){
+  if(g.closed)return ['复查现场','本局已交班，可回看采样与处置。'];
+  if(g.confirmed!==null)return ['提交复盘','写下影响、处置和验证依据，再交班。'];
+  if(sim.last.health)return ['观察恢复','让所有关键指标保持稳定，再确认恢复。'];
+  if(g.ops.length)return ['核对处置效果','对比当前与告警，撤回临时措施。'];
+  if(g.pins.length>=4&&new Set(g.pins.map(p=>panelOf(p.k))).size>=3&&g.guess.length)return ['选择处置措施','看清耗时和副作用，优先保护用户。'];
+  if(g.pins.length>=4&&new Set(g.pins.map(p=>panelOf(p.k))).size<3)return ['扩大取证范围','从三个不同面板寻找能相互印证的记录。'];
+  if(g.pins.length>=2&&!g.guess.length)return ['提出假设','选择可能的原因，再主动寻找反证。'];
+  return ['收集现场证据','从不同面板标记线索，也要找反证。'];
+}
+function notebook(mobile=false){
+  const [title,desc]=guideTitle(),cur=sim.last;
+  const collected=g.pins.length,selected=g.guess.length,channels=new Set(g.pins.map(p=>panelOf(p.k))).size;
+  const list=g.pins.map((p,i)=>{
+    const d=pinData(g,sim,p);
+    return `<div class="pinned-item">${link('inspect:'+i,icon(d.panel,16)+'<span>'+esc(d.title)+'</span>','','title="'+esc(d.value)+'"')}${g.closed?'':ib('unpin:'+i,'close','移除 '+d.title,'',14)}</div>`;
+  }).join('');
+  return `<div class="rail-content ${mobile?'mobile-note':''}">
+    <div class="card rail-card">
+      <div class="guide-art">${beaconArt()}
+       <div class="guide-copy">${link('mode',modes[g.mode]+icon('down',14),'mode-btn')}<div class="step-title">${g.closed||g.mode==='guide'?title:'当班任务'}</div>
+        <p>${g.closed||g.mode==='guide'?desc:'定位原因，恢复服务并交班。'}</p></div>
+      </div>
+      <div class="notebook">
+        <div class="rail-head"><h2>${icon('note',19)}调查笔记</h2>${g.closed?pill('只读'):g.mode==='exam'?pill('无提示'):link('hint',icon('bulb',15)+'提示 '+g.hints+'/3','hint-btn')}</div>
+        <section><div class="rail-label">待验证假设 <span>${selected}/${c.answers.length}</span>${selected&&!g.closed?link('guess','修改','right mini'):''}</div>
+          ${selected?link('guess',g.guess.map(i=>'<span>'+icon('target',15)+esc(c.suspects[i])+'</span>').join(''),'choices pinned-choice'):link('guess',icon('plus',16)+'选择假设','choices')}
+        </section>
+        <section><div class="rail-label">已标记证据 <span>${collected}/6${collected?' · '+channels+' 个面板':''}</span>${collected?link('pins','展开','mini right'):''}</div>
+          ${list||`<div class="pin-help">${icon('pin',18)}<span>点击观测项旁的图钉，记录至少 3 个来源的证据和 1 条反证。</span></div>`}
+        </section>
+        <div class="action-stack">${g.closed?link('review',icon('note')+'本局复盘','primary full')+link('restart','重新演练','secondary full'):`
+         ${link('actions',icon('tools',18)+'处置台'+icon('arrow',18),'primary full','title="选择并执行模拟措施"')}
+         ${link('restore',icon('verified',17)+(g.confirmed===null?'验证恢复与复盘':'完成复盘'),'secondary full')}`}
+        </div>
+        ${g.ops.length?`<div class="health-note">稳定观察 ${Math.min(c.observe,cur.streak)*TICK} / ${c.observe*TICK}s <progress value="${cur.streak}" max="${c.observe}"></progress></div>`:''}
+      </div>
+    </div>
+    <div class="card loss-card">
+      <div class="rail-head"><h3>用户影响</h3>${link('events','时间线'+icon('right',14),'mini')}</div>
+      <strong>${num(cur.impact)} <small>次</small></strong><p>告警前后累计受影响 · 接班后 +${num(cur.incident)}</p>
+    </div>
+    ${g.closed?link('review','重访复盘','muted-link'):link('quit','提前交班','muted-link')}
+  </div>`;
+}
+function panelBar(){
+  return `<div class="tabs" role="navigation" aria-label="观测面板">${Object.entries(panels).map(([key,title])=>link('tab:'+key,icon(key,16)+title,ui.panel===key?'active':'',`aria-pressed="${ui.panel===key}"`)).join('')}</div>`;
+}
+function render(save=false){
+  const prev=document.activeElement,focusKey=prev?.dataset.act,focusedId=prev?.id;
+  const shown=overlay.open;
+  refreshData();
+  if(save)persist();
+  root.innerHTML=header()+`<main class="max">${incident()}<div class="layout">
+    <div class="workspace">${metrics()}<section id="observations" class="card observations">${panelBar()}<div id="data-pane">${panelBody()}</div></section></div>
+    <aside>${notebook()}</aside>
+    </div>
+    <div class="mobile-bar">${link('notebook',icon('note')+'调查笔记 · '+g.pins.length,'secondary')}${g.closed?link('review',icon('note')+'复盘','primary')+link('restart','重练','secondary'):link('actions',icon('tools')+'处置台','primary')+link('restore','验证恢复','secondary')}</div>
+    <footer>${icon('verified',15)}虚构数据 · 本地演练 · 每 15 秒采样一次 <span>潮汐票务 / 游戏内操作仅改变本局</span></footer>
+    </main>`;
+  if(!shown){
+    if(focusKey)root.querySelector('[data-act="'+CSS.escape(focusKey)+'"]')?.focus({preventScroll:true});
+    else if(focusedId&&root.contains(el(focusedId)))el(focusedId)?.focus({preventScroll:true});
+  }
+}
+
+
+function topology(){
+  const {m}=f,v=m.views[ui.scope];
+  const node=(name,target,key,detail,hot=false)=>link('tab:'+target,icon(key,18)+'<span><b>'+name+'</b><small>'+detail+'</small></span>','node '+(hot?'hot':''));
+  const liveSamples=requests.filter(r=>r.t===f.t), r=liveSamples.find(r=>r.special)||liveSamples[0];
+  const remote=m.kind==='tx'||m.kind==='retry'||m.kind==='cache';
+  const peer=m.kind==='cache'?'inventory':m.dep;
+  const call=r?.spans.find(sp=>sp.svc===peer);
+  const downstream=remote?link('peer:'+peer,icon('traces',18)+`<span><b>${peer}</b><small>${call?'采样 '+num(call.dur)+' ms':'本点未采到'}</small></span>`,'node '+(call?.dur>300?'hot':'')):'';
+  const samples=r?`<div class="timing-sample">
+   <div><span>${icon('traces',15)}${link('trace:'+r.rid,'请求 '+r.rid+icon('right',13),'mini')}</span><b>总耗时 ${num(r.elapsed)} ms</b></div>
+   <div class="timing-bar" role="img" aria-label="读取请求、应用处理与写回响应的耗时比例">${[r.spans[1],r.spans[2],r.spans.at(-1)].map(sp=>`<i style="width:${100*sp.dur/r.elapsed}%"></i>`).join('')}</div>
+   <div class="timing-legend">${[r.spans[1],r.spans[2],r.spans.at(-1)].map((sp,i)=>`<span>${['读取','应用','写回'][i]} ${num(sp.dur)} ms</span>`).join('')}</div></div>`:'';
+  return `<div class="sub-head"><h3>服务拓扑</h3><small>箭头指向下游 · 点击节点检查</small></div>
+    <div class="topology">
+      ${node('edge','traces','server',num(v.q)+' 次/s')}
+      <span class="pipe"></span>
+      ${node(c.svc,'jvm','jvm',v.err+'% 失败',v.err>1)}
+      <div class="branches ${remote?'four':''}">
+        ${node('redis','cache','cache',m.hit===null?'无访问':m.hit+'% 命中',m.hit!=null&&m.hit<90)}
+        ${node('mysql','db','db','P95 '+m.dbP95+' ms',m.dbP95>100)}
+        ${node('broker','mq','mq',num(m.ready+m.unacked)+' 条在队',m.ready+m.unacked>200)}
+        ${downstream}
+      </div>
+    </div>
+    ${samples}
+    <div class="sub-head"><h3>值班交接</h3>${link('daily','前一日简报'+icon('right',14),'mini')}</div>
+    <div class="event-row"><span class="event-time">${stamp(c,ONSET-1)}</span><span class="event-type">变更</span>${esc(c.change)}</div>
+    ${c.id===20?`<div class="event-row"><span class="event-time">${stamp(c,ONSET)}</span><span class="event-type danger-text">预警</span>规则读取 P95 越过基线</div><div class="event-row"><span class="event-time">${stamp(c,ONSET+4)}</span><span class="event-type danger-text">预警</span>激活回执等待量开始持续上升</div>`:''}
+    <div class="event-row"><span class="event-time">${stamp(c,0)}</span><span class="event-type danger-text">告警</span>${c.brief}</div>`;
+}
+function panelIntro(text,more=''){
+  return `<div class="sub-head"><h3>${text}</h3><small>${more||stamp(c,f.t)+' · '+scopeName(c,ui.scope)}</small></div>`;
+}
+function panelBody(){
+  const p=ui.panel,{m}=f;
+  if(p==='overview')return `<div class="fact-grid first-facts">${['traffic','release'].map(k=>observation(k)).join('')}</div>${topology()}
+    <div class="fact-grid">${['tail','load','split'].map(k=>observation(k)).join('')}</div>`;
+  if(['logs','traces'].includes(p))return eventFilters()+`<div id="results">${resultPane()}</div>`;
+  const t={jvm:'运行时 · JDK 21',db:'主库 · InnoDB',cache:'缓存 · Redis',mq:'消息流 · RabbitMQ',pods:'工作负载 · 容器'};
+  const charts={jvm:['cpu','old','pause','threadsQ'],db:['dbCPU'],cache:['hit','origin'],mq:['ready','unacked','ackRate'],pods:['throttle','rss']};
+  const extra=p==='mq'?`<div class="flow"><span>发布 <b>${m.incoming}</b></span> → <span>投递 <b>${m.delivered}</b></span> → <span>确认 <b>${m.acked}</b></span><span>↩ 重入队 <b>${m.returned}</b></span></div><p class="micro">最近 15 秒内的消息条数。重入队会从 unacked 转回 ready，未新增发布。</p>`:
+    p==='db'?`<div class="plan"><small>教学执行计划 · 防止把估算当作实测</small><code>${esc(m.query)}<br>└─ ${m.scan>100?'Index range scan':'Index lookup'} · ${esc(m.key)} / 估算检查 ${num(m.estimate)} 行<br>　 └─ 样本扫描 ${num(m.scan)} 行 → 输出 ${m.rows} 行 · ${m.dbP95} ms</code></div>`:
+    p==='jvm'?`<div class="bar-group">${[['堆使用',m.heap,m.heapMax],['连接',m.conn,m.connMax],['活跃线程',m.threadBusy,m.threadMax]].map(([name,n,cap])=>`<div><span>${name} ${round(100*n/cap)}%</span><progress max="${cap}" value="${n}"></progress></div>`).join('')}</div>`:
+    p==='pods'?`<div class="groups">${scopes.slice(1).map(s=>link('scope:'+s,`<b>${scopeName(c,s)}</b> ${m.views[s].version}<small>${num(m.views[s].q)} 次/s · ${m.views[s].err}% 失败</small>`,s===ui.scope?'chosen':'')).join('')}</div>`:
+    `<div class="bar-group">${[['命中',m.hit,100],['内存',m.memory,m.memMax],['Top 1',m.share,100]].map(([name,n,cap])=>`<div><span>${name} ${round(100*n/cap,1)}%</span><progress max="${cap}" value="${n}"></progress></div>`).join('')}</div>`;
+  return `${panelIntro(t[p])}<div class="quick-metrics">查看趋势 ${charts[p].map(k=>link('metric:'+k,seriesInfo[k][0]+icon('pulse',14),'chip')).join('')}</div>
+    ${extra}<div class="fact-grid">${panelKeys[p].map(k=>observation(k)).join('')}</div>
+    <p class="micro">${p==='jvm'?'线程按采样瞬间的状态归组，RUNNABLE 需要结合 CPU 与热点栈判断。':'共享组件展示全服务读数，业务曲线按路由实例筛选。'} ${link('sampling','统计说明','mini')}</p>`;
+}
+function eventFilters(){
+  const fl=ui.filters;
+  const services=[...new Set([fl.service,...requests.flatMap(r=>r.spans.map(sp=>sp.svc))].filter(Boolean))];
+  return `<div class="event-filters">
+    <label class="input-with-icon">${icon('search',16)}<input id="word" value="${esc(fl.q)}" placeholder="关键词或请求 ID" aria-label="搜索日志或链路" maxlength="96"></label>
+    ${select('level','严重级别',['','ERROR','WARN','INFO'].map(v=>opt(v,v||'全部级别',fl.level)).join(''))}
+    ${select('service','日志服务',['',...services].map(v=>opt(v,v||'全部服务',fl.service)).join(''))}
+    ${select('period','故障阶段',[['','全部阶段'],['pre','故障前'],['hit','故障中'],['after','操作后']].map(([v,title])=>opt(v,title,fl.period)).join(''))}
+    ${link('resetFilters','重置','mini')}
+    </div>`;
+}
+function filterSpans(r){
+  const fl=ui.filters;
+  if(fl.rid&&r.rid!==fl.rid)return [];
+  if(fl.period){
+    const p=r.t<ONSET?'pre':g.ops.length&&r.t>=g.ops[0].end?'after':'hit';
+    if(p!==fl.period)return [];
+  }
+  return r.spans.filter(sp=>(!fl.service||fl.service===sp.svc)&&(!fl.level||fl.level===sp.level)&&
+    (!fl.q||[r.rid,r.version,sp.svc,sp.msg,sp.level,scopeName(c,r.scope),clockStr(sp.at,true)].join(' ').toLowerCase().includes(fl.q.toLowerCase().trim())));
+}
+function resultPane(){
+  const list=requests.map(r=>[r,filterSpans(r)]).filter(a=>a[1].length), fl=ui.filters;
+  const context=fl.rid?`<div class="filter-tag">同一请求 <code>${fl.rid}</code>${link('resetFilters',icon('close',14)+'取消限定','mini')}</div>`:'';
+  if(!list.length)return context+empty('当前窗口没有匹配样本','检查实例、级别和时间条件，或'+link('resetFilters','清空筛选','mini'));
+  if(ui.panel==='traces')return context+waterfall(list);
+  const logs=list.flatMap(([r,ss])=>ss.map(s=>[r,s])).sort((a,b)=>b[1].at-a[1].at);
+  const size=12,total=Math.ceil(logs.length/size),page=clamp(fl.page,0,total-1);
+  return context+`<div class="sub-head log-head"><span>${logs.length} 条采样记录 · 最新在前</span><div class="right">
+    ${ib('page:prev','back','上一页','',15,page===0?'disabled':'')}${page+1} / ${total}${ib('page:next','arrow','下一页','',15,page+1===total?'disabled':'')}</div></div>
+    <div class="log-list">${logs.slice(page*size,(page+1)*size).map(([r,sp])=>{
+      const pin={s:r.scope,t:r.t,k:logKey(r,sp),sample:r.sample,i:sp.i};
+      const selected=fl.rid&&ui.focusSpan===sp.i;
+      return `<div class="log ${selected?'highlight':''}" data-rid="${r.rid}" data-index="${sp.i}">
+       <div class="log-body"><div class="log-meta"><code>${clockStr(sp.at,true)}</code>${pill(sp.level,sp.level.toLowerCase())}<b>${sp.svc}</b><span>${scopeName(c,r.scope)}</span>
+         ${link('trace:'+r.rid,icon('traces',14)+r.rid+icon('right',12),'request-link','title="查看该请求的完整调用链"')}</div>
+         <code class="message">${esc(sp.msg)}</code></div>
+       ${pinBtn(pin,'日志 '+sp.name)}</div>`;
+    }).join('')}</div>`;
+}
+function waterfall(list){
+  const r=list.find(([r])=>r.rid===ui.rid)?.[0]||list[0][0];
+  const spanChoices=list.map(([a])=>opt(a.rid,clockStr(a.begin)+' · '+a.rid+' · '+a.status+' · '+a.elapsed+' ms',r.rid)).join('');
+  return `<div class="trace-head">
+    ${select('tracePicker','选择链路',spanChoices)}
+    ${link('log:'+r.rid,icon('logs',16)+'同请求日志','mini')}
+    </div>
+    <div class="trace-info">${pill(r.status,r.status==='200'?'ok':'bad')}<b>${c.route}</b><span>${scopeName(c,r.scope)} · ${r.version}</span><strong>${num(r.elapsed)} ms</strong></div>
+    <div class="waterfall">${r.spans.map(sp=>{
+      const k=traceKey(r,sp),p={k,s:r.scope,t:r.t,sample:r.sample,i:sp.i};
+      const depth=sp.parent<0?0:sp.parent===0?1:r.spans[sp.parent].parent===0?2:3;
+      return `<div class="span-row">
+        ${link('log:'+r.rid+':'+sp.i,`<span class="span-name" style="padding-left:${depth*10}px"><small>${sp.svc} · +${sp.start} ms</small><b>${esc(sp.name)}</b></span>
+        <span class="track"><i class="d${depth} ${sp.critical?'critical':''}" style="left:${sp.start/r.elapsed*100}%;width:${sp.dur/r.elapsed*100}%"></i></span>
+        <span class="span-cost">${num(sp.dur)} ms</span>`,'span-select','title="查看本段日志"')}
+        ${pinBtn(p,'链路 '+sp.name)}</div>`;
+    }).join('')}</div>
+    <div class="micro">条形为相对起点与耗时。父段包含子段，重叠的子段并行执行。点击任意一行回查同一请求。</div>`;
+}
+
+function modal(key,title,body,size=''){
+  const old=overlay.open,focused=document.activeElement;
+  const act=old?focused?.dataset.act:null;
+  if(!old)previousFocus=focused;
+  if(timer){pause();render()}
+  ui.modal=key;
+  document.body.appendChild(el('toast'));
+  overlay.className=size;
+  overlay.innerHTML=`<div class="modal-head"><h2 id="modal-title">${title}</h2>
+    ${ib('close','close','关闭','',20)}</div><div class="modal-body">${body}</div>`;
+  if(!old)overlay.showModal();
+  const next=(act&&overlay.querySelector('[data-act="'+CSS.escape(act)+'"]'))||overlay.querySelector('[autofocus]')||overlay.querySelector('button');
+  next?.focus({preventScroll:true});
+  overlay.scrollTop=0;
+}
+function closeModal(){
+  if(!overlay.open)return;
+  document.body.appendChild(el('toast'));
+  ui.modal='';overlay.close();overlay.innerHTML='';
+  if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});
+  else if(previousFocus?.dataset.act)root.querySelector('[data-act="'+CSS.escape(previousFocus.dataset.act)+'"]')?.focus({preventScroll:true});
+  previousFocus=null;
+}
+function dialogActions(mainLabel,act,cancelLabel='返回',cancel='close',cls=''){
+  return `<div class="dialog-actions">${link(cancel,cancelLabel,'secondary')}${link(act,mainLabel,'primary '+cls)}</div>`;
+}
+function showModes(){
+  modal('mode','选择训练模式',`<p>当前练习为 <b>${modes[g.mode]}</b>。新模式会从告警重新开始，保留已交班记录。</p>
+    <div class="dialog-list">${Object.entries(modes).map(([key,label],i)=>link('switchMode:'+key,`<span><b>${label}</b><small>${['随调查进度给出步骤，按需使用三级提示。','自己规划排查顺序，可按需开启提示。','不提供提示，交班后才显示解答。'][i]}</small></span>`+(key===g.mode?icon('check'):icon('right')),'list-btn')).join('')}</div>`);
+}
+function showGuess(){
+  const suspects=shuffled(c.suspects.map((_,i)=>i),g.seed,87);
+  modal('guess','选择待验证假设',`<p>需要 ${c.answers.length} 项。可以随证据调整，提交后才判定。${c.id===20?'请为两个原因分别保留来自对应组件的直接证据。':''}</p>
+    <div class="dialog-list">${suspects.map((i,j)=>link('choose:'+i,`<span class="letter">${letters[j]}</span><span>${esc(c.suspects[i])}</span>${g.guess.includes(i)?icon('check'):''}`,'list-btn guess-btn '+(g.guess.includes(i)?'chosen':''),'aria-pressed="'+g.guess.includes(i)+'"')).join('')}</div>
+    <div class="dialog-actions">${link('close','回到现场','primary')}</div>`);
+}
+function showPins(){
+  modal('pins','调查笔记 · '+g.pins.length+'/6',`<p>选择证据可回看标记时的现场。故障中的关键证据需覆盖 3 个不同面板，另记 1 条反证。同一项再次标记会替换记录。</p>
+    <div class="dialog-list">${g.pins.map((p,i)=>{
+      const d=pinData(g,sim,p);
+      return `<div class="pin-detail">${link('inspect:'+i,`<small>${panels[d.panel]} · ${stamp(c,p.t)} · ${scopeName(c,p.s)}</small><b>${esc(d.title)} · ${esc(d.value)}</b><small>${esc(d.detail)}</small>`,'list-btn')}${ib('unpin:'+i,'close','删除证据')}</div>`;
+    }).join('')||empty('还没有标记证据')}</div>`);
+}
+function showHints(){
+  if(g.mode==='exam')return;
+  modal('hint','分层提示',`<p>每打开一层扣 3 分。再次阅读已经打开的提示不扣分。</p>
+    ${c.hints.slice(0,g.hints).map((text,i)=>`<div class="hint-box"><b>${['观察方向','交叉验证','处置思路'][i]}</b><p>${esc(text)}</p></div>`).join('')}
+    ${g.hints<3?dialogActions('解锁第 '+(g.hints+1)+' 层 · −3 分','getHint'):link('close','回到现场','secondary full')}`);
+}
+function showActions(){
+  if(ui.spot!=null)return modal('actions','正在回看历史',`<p>历史样本只能查阅和标记。回到 ${stamp(c,g.t)} 后再执行处置。</p>${dialogActions('返回当前','live')}`);
+  const a=sim.last.active;
+  const ordered=shuffled(c.actions.filter(o=>o.key!=='stop'),g.seed,127).concat(c.actions.find(o=>o.key==='stop'));
+  ordered.sort((u,v)=>Number(!!a[v.key])-Number(!!a[u.key]));
+  modal('actions','处置台',`<div class="action-summary">${icon('clock')}剩余 ${mmss((c.limit-g.t)*TICK)}<i></i>${icon('battery')}可用 ${c.budget-costOf(g)} 点</div>
+    <p>选择操作查看预计副作用。确认后直接推进到生效时刻，撤回耗时 15 秒，不退还已用点数。</p>
+    ${c.id===20?'<p class="notice amber">本次变更受保护，必须先进入隔离模式并保持到两项改动完成。被拦截也会消耗资源。</p>':''}
+    <div class="action-list">${ordered.map(o=>{
+      const on=!!a[o.key];
+      return link('action:'+o.key,`<span><b>${on?pill('生效中','ok')+' ':''}${o.name}</b>
+        <small>${on?'查看撤回影响':o.desc}</small></span><span class="action-meta">${on?'撤回 · 15s':o.steps*TICK+'s · '+o.cost+' 点'}${icon('right',16)}</span>`,'list-btn '+(on?'chosen':''));
+    }).join('')}</div>`,'medium');
+}
+function actionDetail(key){
+  const o=c.actions.find(a=>a.key===key),undo=!!sim.last.active[key];
+  if(!o)return;
+  const text=undo?'撤回「'+o.name+'」':o.name;
+  const cost=undo?0:o.cost, time=(undo?1:o.steps)*TICK;
+  modal('detail',text,`<p>${undo?'恢复此项变更前的配置，其他已执行措施继续生效。':o.desc}</p>
+    ${row('模拟时间',stamp(c,g.t)+' → '+clockStr(timeOf(c,g.t)+time*1000))}
+    ${row('消耗',time+' 秒 · '+cost+' 点')}
+    ${row('操作后余额',Math.max(0,c.budget-costOf(g)-cost)+' 点')}
+    <div class="notice amber">${icon('alert')}<div><b>预计副作用</b><p>${undo?(['hold','side','scale','trap','stop'].includes(key)?'入口与负载可能重新变化，请复查业务指标。':'持久修复被移除，原先的问题可能再次出现。'):o.effect}</p></div></div>
+    ${g.t+time/TICK>=c.limit?'<p class="danger-text">此操作将触及交班时限。</p>':''}
+    ${dialogActions((undo?'确认撤回':'执行处置')+' · +'+time+'s','run:'+key+':'+Number(undo),'返回处置台','actions',!undo&&o.risk===3?'danger':'')}`);
+}
+function showRestore(){
+  const now=sim.last, v=now.m.views.all;
+  if(ui.spot!=null)return modal('restore','正在回看历史','<p>回到当前时刻再核对恢复状态。</p>'+dialogActions('回到当前','live'));
+  const need=requirements(g,sim);
+  const status=(ok,text,extra)=>`<div class="condition ${ok?'met':''}">${icon(ok?'check':'clock',16)}<span>${text}</span><b>${extra}</b></div>`;
+  modal('restore','验证恢复与复盘',`<p>核对全部实例的当前状态。变更完成之后，每个完整的 15 秒采样点都计入连续观察。</p>
+    <div class="checklist">
+      ${status(v.err<1,'失败率 < 1%',v.err+'%')}
+      ${status(v.p95!=null&&v.p95<=c.p95*1.3,'P95 ≤ '+round(c.p95*1.3)+' ms',v.p95==null?'空窗':v.p95+' ms')}
+      ${status(v.accepted>=c.base*.92,'受理量 ≥ 基线的 92%',num(v.accepted)+' 次/s')}
+      ${[10,11,12,20].includes(c.id)?status(now.m.healthyExtra,'Ready < 100 · 在途 ≤ 80 · 无重复效果',now.m.ready+' / '+now.m.unacked+' / '+now.m.duplicate):''}
+      ${status(now.restored&&now.clean,'持久处置生效，临时措施已撤回',now.restored&&now.clean?'已满足':'待处理')}
+      ${status(now.streak>=c.observe,'连续稳定',Math.min(now.streak,c.observe)*TICK+' / '+c.observe*TICK+' s')}
+    </div>
+    <div class="inline-actions">
+      ${link('watch','观察 15s','secondary')}${link('confirm',icon('verified')+(g.confirmed!==null?'已确认恢复':'确认恢复'),'primary',g.confirmed!==null?'disabled':'')}
+    </div>
+    <label for="note" class="note-title">当班小结 <span>至少 8 字 · 仅本地保存</span></label>
+    <textarea id="note" maxlength="500" rows="3" placeholder="记录影响范围、判断依据和恢复验证方法…">${esc(g.note)}</textarea>
+    <div class="micro" id="remaining">${esc(need.length?'尚需完成 · '+need.join('，'):'可以提交。交班时将判定假设、证据链与反证。')}</div>
+    ${dialogActions('提交复盘并评分','finish','继续排查')}`,'medium');
+}
+function eventList(){
+  return `<ol class="timeline">
+    <li><time>${stamp(c,ONSET-1)}</time><div>${c.change}</div></li>
+    <li><time>${stamp(c,0)}</time><div>收到告警 · ${c.page}失败率 ${sim.at(0).m.views.all.err}%</div></li>
+    ${g.ops.map(o=>`<li><time>${stamp(c,o.end)}</time><div><b>${opText(c,o)}</b><small>耗时 ${(o.end-o.start)*TICK} s · 失败率 ${sim.at(o.end).m.views.all.err}% · 接班后损失 ${num(sim.at(o.end).incident)} 次</small></div></li>`).join('')}
+    ${g.confirmed===null?'':'<li><time>'+stamp(c,g.confirmed)+'</time><div>已验证连续恢复</div></li>'}
+    <li><time>${stamp(c,g.t)}</time><div>${g.closed?'交班':'当前'} · 累计影响 ${num(sim.last.impact)} 次</div></li>
+  </ol>`;
+}
+function timePicker(){
+  const opts=sim.frames.slice().reverse().map(fr=>opt(fr.t,stamp(c,fr.t)+' · '+fr.m.views.all.err+'% 失败率',f.t)).join('');
+  modal('time','回看现场',`<p>选定历史采样，趋势、日志、调用链和资源面板会一起回到这个时刻。仍可标记历史证据。</p>
+    <div class="inline-actions">${link('jump:'+(ONSET-2),'故障前','secondary')}${link('jump:0','告警时','secondary')}${link('live','当前','secondary')}</div>
+    <div class="inline-actions">${select('jumpTime','历史采样点',opts)}${link('jumpPick','前往','primary')}</div>
+    ${eventList()}`);
+}
+function reviewBody(){
+  const r=grade(g,sim),missing=requirements(g,sim);
+  const unmarked=[...c.proof,...c.against].filter(k=>!g.pins.some((p,i)=>p.k===k&&r.roles[i]!=='weak'));
+  const weak=missing.concat(r.correct<c.answers.length?['重新判断独立原因']:[],r.strong<3?['补齐来自不同面板的有效证据']:[],!r.against?['补充可排除其他假设的反证']:[],!r.dualEvidence?['复合事故需要分别保留缓存和队列的直接记录']:[]);
+  return `<div class="verdict ${r.win?'win':''}"><div><small>${codeOf(c.id)} / ${c.title}</small>
+    <h3>${r.win?'交班成功':g.closed==='timeout'?'时间用尽':g.closed==='giveup'?'提前交班':'证据或判断不足'}</h3>
+    <p>用时 ${mmss(g.t*TICK)} · 受影响 ${num(sim.last.incident)} 次 · 使用 ${costOf(g)} 点</p></div>
+    <div class="score">${r.score}<small>/100</small></div></div>
+    ${weak.length?'<div class="notice amber">'+weak.join('，')+'。</div>':''}
+    <div class="review-buttons">${link('restart','重练本关','secondary')}${link('gallery','事件库','secondary')}${link('next','下一关'+icon('arrow'),'primary')}</div>
+    <h3>事故还原</h3><p>${c.why}</p>
+    <h3>本轮判断</h3><p>${g.guess.map(i=>(c.answers.includes(i)?'✓ ':'× ')+c.suspects[i]).join('、')||'未选择假设'}</p>
+    <p>关键原因 · ${c.answers.map(i=>c.suspects[i]).join('、')}</p>
+    <h3>现场证据</h3><div class="review-evidence">
+    ${g.pins.map((p,i)=>{
+      const d=pinData(g,sim,p);
+      return `<div>${pill(({proof:'关键',against:'反证',weak:'不足'})[r.roles[i]],r.roles[i]==='weak'?'':'ok')}<span>${stamp(c,p.t)} · ${panels[d.panel]} · ${esc(d.title)}<small>${esc(d.value)} · ${esc(d.detail)}</small></span></div>`;
+    }).join('')||'<p>本轮未标记证据。</p>'}</div>
+    ${unmarked.length?`<details class="missed"><summary>未标记的线索 · ${unmarked.length} 条</summary><p>以下取自告警窗口 ${stamp(c,0)}，可在工作台回看核对。</p>
+    <div class="review-evidence">${unmarked.map(k=>{
+      const info=reviewSample(g,sim,k);
+      if(!info)return '';
+      return `<div>${pill(c.against.includes(k)?'反证':'关键','blue')}<span>${panels[info.panel]} · ${labels[k]}<small>${esc(info.value)}<br>${esc(info.detail)}</small></span></div>`;
+    }).join('')}</div></details>`:'<p>本轮已覆盖全部建议线索。</p>'}
+    <h3>得分明细</h3><div class="score-table">${r.parts.map(([name,n,cap,detail])=>`<div><b>${name}</b><small>${detail}</small><b>${n} / ${cap}</b></div>`).join('')}</div>
+    <p>提示扣 ${g.hints*3} 分，合计 ${r.raw} 分。${r.win?'':'未通关最高 69 分。'}每项最低 0 分。暂停入口扣 7，次要变更扣 2，错误或拦截扣 4，有效回退每次减免 1。</p>
+    <h3>处置时间线</h3>${eventList()}
+    <h3>副作用与误区</h3><p>${c.pitfall}</p>
+    ${g.ops.filter(o=>!o.undo).map(o=>`<p>· ${opText(c,o)} · ${o.blocked?'变更未生效，损失操作点和时间。':c.actions.find(a=>a.key===o.key).effect}</p>`).join('')}
+    <h3>建议短路径</h3><p>${solution(c)} → 指标达标后稳定 ${c.observe*TICK} 秒 → 确认。${c.id!==20?'如需先止损，可使用「'+c.actions.find(a=>a.key==='hold').name+'」，修复后撤回。':''}</p>
+    <h3>长期改进</h3><p>${c.lesson}</p>
+    <h3>我的交班记录</h3><p class="user-note">${esc(g.note||'未填写')}</p>
+    <div class="micro">原理索引 · ${c.refs.join(' / ')}（见随附原理与简化说明）。所有参数均为教学合成数据。</div>`;
+}
+function showReview(){
+  if(!g.closed)return;
+  modal('review','值班复盘',reviewBody(),'wide');
+}
+function recordResult(){
+  pause();store.records.unshift(JSON.parse(JSON.stringify(g)));store.records.length=Math.min(80,store.records.length);
+  render(true);showReview();
+}
+function compare(){
+  const available=[ONSET-2,0,...g.ops.map(o=>o.end),g.t].filter((t,i,a)=>a.indexOf(t)===i);
+  const times=available.length>4?[available[0],0,...available.slice(-2)]:available;
+  const keys=[...new Set([ui.metric,'err','good','p95','p99','q','cpu','threadsQ','dbCPU','hit','ready','unacked','ackRate'])];
+  const heads=times.map(t=>t===ONSET-2?'故障前':t===0?'告警时':t===g.t?'当前':'上次变更');
+  modal('compare','同组对照 · '+scopeName(c,ui.scope),`<p>每列是一个完整采样点。点击时间回到对应现场，完整操作可在时间线查看。</p>
+    <div class="compare-scroll"><table class="compare"><thead><tr><th>指标</th>${times.map((t,i)=>`<th>${heads[i]}<br>${link('jump:'+t,stamp(c,t),'mini mono')}</th>`).join('')}</tr></thead>
+    <tbody>${keys.map(k=>`<tr><th>${seriesInfo[k][0]} <small>${seriesInfo[k][1]}</small></th>
+      ${times.map(t=>`<td>${metricText(point(sim.at(t),ui.scope,k),k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="micro">“—” 表示没有受理或采样，不能作为零延迟。共享资源按全服务口径。</div>
+    ${dialogActions('返回现场','close','时间线','events')}`,'medium');
+}
+
+function startGame(id,mode,seed,replace=false){
+  if(!byId(id))return;
+  pause();closeModal();
+  let item=store.games.find(v=>v.id===id);
+  if(!item||replace){
+    item=game(id,mode||g.mode,seed||((1932+id*293)%10000));
+    store.games=store.games.filter(v=>v.id!==id);
+    store.games.push(item);
+  }
+  store.current=id;g=item;ui=freshUI();commandHistory=[];render(true);
+  window.scrollTo(0,0);
+  if(g.closed)showReview();
+}
+function confirmRestart(mode=g.mode,seed=g.seed){
+  if(!g.closed&&(g.t||g.pins.length||g.guess.length||g.note||g.hints)){
+    modal('restart','重新接班',`<p>将重新开始当前事件，未交班的现场笔记会被替换。已完成的记录会保留。</p>
+      ${row('模式',modes[mode])}${row('种子',seed)}${dialogActions('确认重开','restartNow:'+mode+':'+seed)}`);
+  }else startGame(c.id,mode,seed,true);
+}
+function gallery(){
+  const stats=new Map();
+  for(const record of store.records)if(!stats.has(record.id))stats.set(record.id,grade(record));
+  const filter=ui.gallery,won=[...stats.values()].filter(s=>s.win).length;
+  const entries=cases.filter(v=>filter==='all'||String(v.tier)===filter||filter==='weak'&&stats.get(v.id)&&(!stats.get(v.id).win||stats.get(v.id).score<85));
+  modal('gallery','事件库',`<div class="gallery-summary">${icon('grid')}最近成绩中已通过 <b>${won} / ${cases.length}</b> 关 <span class="right">${link('mode',modes[g.mode]+icon('down',14),'mini')}</span></div>
+    <div class="quick-metrics">${[['all','全部'],...levels.map((a,i)=>[String(i),a]),['weak','待重练']].map(([v,n])=>link('filter:'+v,n,'chip '+(v===filter?'chosen':''))).join('')}</div>
+    <p>新事件沿用当前模式。已有进度的事件会从上次离开的时刻继续。</p>
+    <div class="catalog">${entries.map(v=>{
+      const s=stats.get(v.id),item=store.games.find(gg=>gg.id===v.id);
+      const current=item&&!item.closed;
+      return link('open:'+v.id,`<span class="case-num">${pad(v.id)}</span><span><b>${v.title}</b><small>${levels[v.tier]} · ${v.page} · ${mmss(v.limit*TICK)}</small></span>
+        ${current?pill(v.id===c.id?'当前':'继续','blue'):s?pill(s.score+' 分',s.win?'ok':'bad'):icon('right',15)}`,'case-card '+(v.id===c.id?'current':''));
+    }).join('')||empty('暂无待重练事件','未通过或低于 85 分时会自动归入这里。')}</div>`,'wide');
+}
+function records(){
+  const results=store.records.map(r=>({g:r,c:byId(r.id),r:grade(r)}));
+  const themes={};
+  const latest=new Set();
+  for(const item of results){
+    if(latest.has(item.c.id))continue;
+    latest.add(item.c.id);
+    if(item.r.score>=85&&item.r.win)continue;
+    (themes[item.c.topic]??=[]).push(item);
+  }
+  modal('records','训练记录',`<div class="gallery-summary">本机最近 ${results.length} 局 <span>·</span> ${results.filter(a=>a.r.win).length} 次通过
+      <span class="right">${link('csv',icon('download',16)+'成绩 CSV','mini')}${link('export','完整备份','mini')}</span></div>
+    <h3>按薄弱主题重练</h3>
+    <p>按每关最近成绩归类。未通过或低于 85 分会留在这里。</p>
+    <div class="dialog-list">${Object.entries(themes).map(([name,items])=>link('drill:'+items[0].c.id,`<span><b>${name} · ${items.length} 关</b><small>从 ${items[0].c.title} 开始</small></span>${icon('right')}`,'list-btn')).join('')||'<div class="micro">暂无薄弱主题。</div>'}</div>
+    <h3>交班记录</h3><div class="dialog-list">${results.map(({g:item,c:v,r},i)=>link('archive:'+i,`<span><b>${codeOf(v.id)} · ${v.title}</b><small>${modes[item.mode]} · ${mmss(item.t*TICK)} · 种子 ${item.seed}</small></span>${pill((r.win?'通过 · ':'重练 · ')+r.score,r.win?'ok':'bad')}`,'list-btn')).join('')||empty('本机还没有交班记录','完成一次演练后在这里重访复盘。')}</div>`,'medium');
+}
+function archive(i){
+  const old=g;
+  g=store.records[i];refreshData();
+  const detail=reviewBody().replace(/<div class="review-buttons">.*?<\/div>/,'');
+  g=old;refreshData();
+  modal('archive','历史复盘',link('records',icon('back',16)+'训练记录','mini')+detail,'wide');
+}
+function storage(){
+  modal('storage','本地存档与备份',`<p>${saved?'当前浏览器已保存本局。':'当前浏览器无法持久保存。本次练习仍可继续，请导出备份。'}本文件不联网。保存每关最新进度与最多 80 次交班记录，包含个人填写的复盘。</p>
+    <div class="dialog-list">
+    ${link('export',icon('download')+'导出进度与记录 · JSON','list-btn')}
+    ${link('csv',icon('stats')+'导出成绩表 · CSV（不含小结）','list-btn')}
+    ${link('import',icon('upload')+'从本地文件恢复','list-btn')}</div>
+    <p>移动 HTML、换浏览器或使用隐私窗口前建议先导出。导入会校验结构和操作顺序，确认后才替换当前进度。</p>`);
+}
+function downloadProgress(csv=false){
+  let content=JSON.stringify(store,null,2);
+  if(csv){
+    const rows=[['事件','标题','主题','难度','模式','种子','结局','总分','模拟秒数','消耗操作点','接班后受影响次数','判断命中数','关键面板数','有效反证','提示数','待重练']];
+    for(const v of store.records){
+      const sim=simulate(v),c=sim.c,r=grade(v,sim);
+      rows.push([codeOf(v.id),c.title,c.topic,levels[c.tier],modes[v.mode],v.seed,
+        r.win?'通过':v.closed==='timeout'?'超时':v.closed==='giveup'?'提前交班':'未通过',r.score,v.t*TICK,costOf(v),
+        sim.last.incident,r.correct,r.strong,r.against?'是':'否',v.hints,r.win&&r.score>=85?'否':'是']);
+    }
+    // 仅写固定字段和可复算数值。自由文本仅进入可导回的 JSON。
+    content='\ufeff'+rows.map(r=>r.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');
+  }
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:csv?'text/csv;charset=utf-8':'application/json'}));
+  a.download=csv?'值班现场-成绩.csv':'值班现场-本地记录.json';a.href=url;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+let imported=null;
+el('importer').addEventListener('change',async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file)return;
+  try{
+    if(file.size>2e6)throw Error('过大');
+    imported=decode(await file.text());
+    modal('import','确认导入',`<p>该备份含 ${imported.games.length} 关进度与 ${imported.records.length} 次交班，导入会替换本机现有记录。</p>${dialogActions('导入并替换','importNow','取消','storage')}`);
+  }catch(e){imported=null;toast('文件无效、内容过大或版本不符。现有记录没有改变。')}
+});
+function help(){
+  modal('help','两分钟上手',`<p>你在虚构的潮汐票务值班。时钟默认暂停，阅览和写笔记不耗时。所有操作只影响本地模型。</p>
+    <ol class="howto">
+     <li><b>看偏差</b> · 对照基线和近期变更。点击曲线回到历史样本，切换路由组检查分布。</li>
+     <li><b>串证据</b> · 点图钉标记故障中的记录。需要 3 个不同面板各有一条有效线索，另有 1 条反证，最多 6 条。重复标记同一项会替换或移除。</li>
+     <li><b>选假设</b> · 先查一条异常请求，点请求 ID 展开链路。重叠段不能相加。点击调用段可回查日志。</li>
+     <li><b>干预</b> · 在处置台核对影响再执行。时间和操作点有限，撤回只恢复配置。停止入口仍计入用户损失。</li>
+     <li><b>确认恢复</b> · 持久修复后撤回临时措施，快进观察。进入验证面板，确认恢复并写下交班小结。正式提交会结束本局。</li>
+    </ol>
+    <h3>键盘与时间</h3>
+    ${row('打开查询','⌘ / Ctrl + K')+row('运行或暂停','空格')+row('推进 15 秒','→')+row('切换观测面板','1 到 8')+row('图表检查与回看','← / → · 回车')+row('关闭面板','Esc')}
+    <p>自动运行每 ${6/ui.speed} 秒推进一个采样点，打开弹窗或离开页面自动暂停。更多菜单可调速、备份和重开。</p>
+    <div class="inline-actions">${link('sampling','采样说明','secondary')}${link('close','开始排查','primary')}</div>`,'medium');
+}
+function sampling(){
+  modal('sampling','采样与统计口径',`<p>每个点代表截至标记时刻的 15 秒。基线取变更前同一路由组的完整正常窗口平均值，趋势图单位见图例。当前值取所选窗口的最后一个点。</p>
+    <p>业务失败率按受理量计算，完全关闭入口时显示 100% 不可用。成功吞吐扣除拒绝与失败。受影响次数按每窗入口与成功吞吐之差累计，包括降级拒绝。计分只使用接班后的增量。</p>
+    <p>延迟为教学分位数，无受理请求时留空。每个路由组每窗最多展示两条合成请求，优先抽取异常并保留正常对照。不要用日志占比估算全局错误率。</p>
+    <p>路由组 A / B / C 对应服务实例分组，扩容不改变分组名称。资源面板展示代表进程和共享组件的采样，缓存、数据库和队列按服务汇总。异步关卡按业务完成口径衡量，等待回执可能超时。</p>
+    <p>复盘按证据来源、判断、损失、风险、修复和持续稳定计分。未通过最高 69 分，提示每层扣 3 分。数据为虚构演练，详见离线包中的原理说明。</p>`);
+}
+function more(){
+  modal('more','本局设置',`<div class="row"><span>运行速度</span>${select('speed','运行速度',[[1,'1× · 6 秒一步'],[2,'2× · 3 秒一步'],[4,'4× · 1.5 秒一步']].map(([n,t])=>opt(n,t,ui.speed)).join(''))}</div>
+    <div class="dialog-list">
+     ${link('mode',icon('target')+'切换模式 · '+modes[g.mode],'list-btn')}
+     ${link('events',icon('rewind')+'查看处置时间线','list-btn')}
+     ${link('storage',icon('cloud')+'本地存档与备份','list-btn')}
+     ${link('restart',icon('rewind')+'同种子重开 · '+g.seed,'list-btn')}
+     ${link('variant',icon('pulse')+'更换种子重开','list-btn')}
+     ${link('quit',icon('flag')+'提前交班并复盘','list-btn')}</div>`);
+}
+function query(){
+  historyIndex=commandHistory.length;
+  modal('query','本地查询',`<p>仅支持下列只读教学指令。直接点击中文按钮也能打开面板。</p>
+    <div class="cmd-input">${icon('prompt',21)}<input id="command" maxlength="70" placeholder="输入 threads 或 logs warn" aria-label="教学指令" autocomplete="off" autofocus>${link('submitCommand','查询','primary')}</div>
+    <div id="commandError" role="status" class="micro">Tab 补全 · ↑ ↓ 历史 · 回车执行</div>
+    <div id="suggestions" class="commands"></div>`,'medium');
+  suggest();
+}
+function suggest(){
+  const input=el('command').value.trim().toLowerCase();
+  const keys=Object.keys(queries).filter(k=>k.startsWith(input.split(' ')[0]));
+  el('suggestions').innerHTML=keys.map(k=>link('command:'+k,`<code>${k} ${queries[k][2]||''}</code><span>${queries[k][0]}</span>`,'list-btn')).join('')||'<p>未匹配。可用 help 列出全部指令。</p>';
+}
+function runQuery(value){
+  const parsed=parseQuery(value,requests);
+  if(!parsed){el('commandError').textContent='无效指令或当前窗口找不到请求。仅接受列表内的指令和参数。';return}
+  const {cmd,arg,panel}=parsed;
+  if(cmd==='help'){el('command').value='';suggest();el('commandError').textContent='logs 支持 error、warn、info 或当前窗口的请求 ID，trace 支持请求 ID。';return}
+  if(cmd==='history'){
+    el('suggestions').innerHTML=commandHistory.slice().reverse().map((item,i)=>link('history:'+i,esc(item),'list-btn')).join('')||'<p>本局还没有查询记录。</p>';return;
+  }
+  commandHistory.push(value.trim());commandHistory=commandHistory.slice(-24);
+  closeModal();ui.filters=blankFilters();
+  if(arg&&cmd==='trace')ui.rid=arg;
+  if(arg&&cmd==='logs'){if(arg.startsWith('r'))ui.filters.rid=arg;else ui.filters.level=arg.toUpperCase()}
+  setPanel(panel);
+  if(cmd==='pool')root.querySelector('[data-fact="connection"]')?.scrollIntoView({block:'center'});
+}
+
+function resetSearch(){
+  ui.filters=blankFilters();ui.rid=null;ui.focusSpan=null;
+}
+function retarget(){
+  // 改时间窗或实例时保留主动输入的条件，只取消来自跳转的单请求限定。
+  ui.filters.page=0;ui.filters.rid='';ui.rid=null;ui.focusSpan=null;
+}
+function seePanel(){
+  const rect=el('observations').getBoundingClientRect();
+  if(rect.top>window.innerHeight-260||rect.top<0)el('observations').scrollIntoView({block:'start'});
+  root.querySelector('.tabs .active')?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function setPanel(panel){
+  closeModal();ui.panel=panel;ui.expanded=panel==='overview';render();seePanel();
+}
+function ifClosed(){
+  if(g.closed){showReview();return true}return false;
+}
+function tickGame(steps,watch=false){
+  if(ifClosed())return;
+  if(ui.spot!=null){pause();toast('正在回看，返回当前后才能推进时间。');return}
+  if(!advance(g,steps))return;
+  if(g.closed)return recordResult();
+  render(true);
+  if(watch)showRestore();
+  if(timer&&sim.last.streak===c.observe){pause();render();toast('已完成观察窗口，请手动确认恢复。')}
+}
+function changeTime(t=null){
+  pause();closeModal();ui.spot=t===g.t?null:t;resetSearch();render();
+  if(ui.spot!=null)toast('正在回看 '+stamp(c,f.t)+' 的现场，可标记历史证据。');
+}
+function inspect(i){
+  const pin=g.pins[i];if(!pin)return;
+  ui.scope=pin.s;changeTime(pin.t);
+  if(pin.i!==undefined){
+    const r=traceAt(g,f,pin.s,pin.sample);
+    ui.rid=r.rid;ui.filters.rid=r.rid;ui.focusSpan=pin.i;
+  }
+  setPanel(panelOf(pin.k));
+  const node=root.querySelector('[data-fact="'+pin.k+'"]')||root.querySelector('.highlight')||root.querySelector('#data-pane .pinned');
+  if(node){node.scrollIntoView({block:'center'});node.classList.add('inspect');setTimeout(()=>node.classList.remove('inspect'),2000)}
+}
+function handleAction(id){
+  const [act,a,b,d,e,h]=id.split(':');
+  const n=Number(a);
+  if(g.closed&&!['compare','time','jump','jumpPick','live','expand','tab','metric','scope','page','resetFilters','trace','peer','log','inspect','pins','events','notebook','daily','query','command','history','submitCommand','close','home','next','open','drill','archive','gallery','records','filter','restart','variant','restartNow','mode','switchMode','csv','export','import','importNow','storage','help','sampling','more','review'].includes(act)){showReview();return}
+  switch(act){
+    case 'home':closeModal();ui.panel='overview';ui.expanded=true;resetSearch();render();window.scrollTo(0,0);break;
+    case 'close':closeModal();break;
+    case 'help':help();break;
+    case 'gallery':gallery();break;
+    case 'filter':ui.gallery=a;gallery();break;
+    case 'records':records();break;
+    case 'archive':archive(n);break;
+    case 'storage':storage();break;
+    case 'export':downloadProgress();break;
+    case 'csv':downloadProgress(true);break;
+    case 'import':el('importer').click();break;
+    case 'importNow':if(imported){store=imported;imported=null;startGame(store.current)}break;
+    case 'query':query();break;
+    case 'command':runQuery(a);break;
+    case 'history':runQuery(commandHistory.slice().reverse()[n]);break;
+    case 'submitCommand':runQuery(el('command').value);break;
+    case 'mode':showModes();break;
+    case 'switchMode':if(modes[a]&&a!==g.mode)confirmRestart(a);else {closeModal();ifClosed()}break;
+    case 'open':startGame(n);break;
+    case 'drill':{
+      const item=store.games.find(item=>item.id===n);
+      startGame(n,g.mode,item?.seed,!!item?.closed);break;
+    }
+    case 'next':startGame(g.id%cases.length+1);break;
+    case 'restart':confirmRestart();break;
+    case 'variant':confirmRestart(g.mode,g.seed*37%999983+1);break;
+    case 'restartNow':startGame(c.id,a,Number(b),true);break;
+    case 'more':more();break;
+    case 'sampling':sampling();break;
+    case 'time':timePicker();break;
+    case 'compare':compare();break;
+    case 'jumpPick':changeTime(Number(el('jumpTime').value));break;
+    case 'jump':changeTime(n);break;
+    case 'live':changeTime();break;
+    case 'advance':pause();tickGame(n);break;
+    case 'play':
+      if(ui.spot!=null){toast('请先返回当前时间。');break}
+      if(timer)pause();else timer=setInterval(()=>tickGame(1),6000/ui.speed);
+      render();break;
+    case 'metric':ui.metric=a;ui.expanded=true;render();if(el('chart').getBoundingClientRect().top<0)el('chart').scrollIntoView({block:'center'});break;
+    case 'expand':ui.expanded=!ui.expanded;render();break;
+    case 'tab':
+      if(a!==ui.panel)resetSearch();
+      setPanel(a);break;
+    case 'scope':ui.scope=a;retarget();render();break;
+    case 'daily':{
+      const daily=round(c.base*86400*.54);
+      modal('daily','前一日业务简报',`<p>潮汐票务 · ${c.page} · 合成训练日报</p>
+      ${row('完成及失败总量',num(daily)+' 次')+row('失败样本总数',num(round(daily*.0018))+' 次')+row('同档入口',num(c.base)+' 次/s')+row('P95 延迟',c.p95+' ms')+row('可用路由组','3 / 3')}
+      <p>昨日同档没有持续告警。例行海报压缩曾记录格式警告，主交易链路未见同步异常。今日观测以本局变更前样本为准。</p>`);break;
+    }
+    case 'page':ui.filters.page+=a==='next'?1:-1;el('results').innerHTML=resultPane();seePanel();break;
+    case 'resetFilters':resetSearch();render();break;
+    case 'trace':resetSearch();ui.rid=a;setPanel('traces');break;
+    case 'peer':resetSearch();ui.filters.service=a;setPanel('traces');break;
+    case 'log':resetSearch();ui.filters.rid=a;ui.focusSpan=b===undefined?null:Number(b);setPanel('logs');
+      root.querySelector('.log.highlight')?.scrollIntoView({block:'center'});break;
+    case 'notebook':modal('notebook','当班调查',notebook(true));break;
+    case 'guess':showGuess();break;
+    case 'choose':choose(g,n);render(true);showGuess();break;
+    case 'pin':{
+      const pin={k:a,t:Number(b),s:d};
+      if(e!==''){pin.sample=Number(e);pin.i=Number(h)}
+      const msg=mark(g,sim,pin);
+      render(true);toast(msg||((g.pins.some(p=>p.k===a)?'已记入调查笔记 · ':'已移除 · ')+labels[a]));break;
+    }
+    case 'inspect':inspect(n);break;
+    case 'unpin':g.pins.splice(n,1);render(true);
+      if(ui.modal==='pins')showPins();else if(ui.modal==='notebook')handleAction('notebook');break;
+    case 'pins':showPins();break;
+    case 'hint':showHints();break;
+    case 'getHint':hint(g);render(true);showHints();break;
+    case 'actions':showActions();break;
+    case 'action':actionDetail(a);break;
+    case 'run':{
+      const undo=b==='1',msg=execute(g,a,undo);
+      if(msg){toast(msg);break}
+      closeModal();resetSearch();ui.expanded=true;
+      if(g.closed){recordResult();break}
+      render(true);
+      const last=g.ops[g.ops.length-1];
+      toast(opText(c,last)+' · +'+(last.end-last.start)*TICK+'s');
+      window.scrollTo(0,0);break;
+    }
+    case 'events':modal('events','现场时间线',eventList()+link('time','回看采样','secondary full'));break;
+    case 'restore':showRestore();break;
+    case 'watch':tickGame(1,true);break;
+    case 'confirm':{
+      const msg=verifyRecovery(g,sim);
+      if(msg)toast(msg);else{render(true);showRestore();toast('已确认恢复，提交前请核对证据链。')}break;
+    }
+    case 'finish':{
+      const msg=finish(g);
+      if(msg){el('remaining').textContent='尚需完成 · '+msg;el('remaining').classList.add('danger-text');return}
+      recordResult();break;
+    }
+    case 'review':showReview();break;
+    case 'quit':modal('quit','提前交班',`<p>本次记录会标记为未通过并展示完整解答。仍可回到现场继续排查。</p>
+      <p>${esc(requirements(g,sim).join('，')||'已具备提交条件，建议正常提交。')}</p>
+      ${dialogActions('结束本轮并看解答','giveup','继续排查','close','danger')}`);break;
+    case 'giveup':finish(g,true);recordResult();break;
+  }
+}
+document.addEventListener('click',ev=>{
+  const btn=ev.target.closest('button[data-act]');
+  if(btn&&!btn.disabled){handleAction(btn.dataset.act);return}
+  const chart=ev.target.closest('#chart');
+  if(chart){
+    const r=chart.getBoundingClientRect();
+    const index=Math.round(clamp((ev.clientX-r.left)/r.width)*Number(chart.getAttribute('aria-valuemax')));
+    changeTime(windowStart()+index);
+  }
+});
+document.addEventListener('pointermove',ev=>{
+  const chart=ev.target.closest('#chart');
+  if(chart){
+    const r=chart.getBoundingClientRect();
+    pointHover(Math.round((ev.clientX-r.left)/r.width*Number(chart.getAttribute('aria-valuemax'))));
+  }else if(el('cross')&&!el('cross').hidden&&document.activeElement!==el('chart'))el('cross').hidden=true;
+});
+document.addEventListener('change',ev=>{
+  const {id,value}=ev.target;
+  switch(id){
+    case 'scope':ui.scope=value;retarget();render();break;
+    case 'span':ui.span=Number(value);retarget();render();break;
+    case 'series':ui.metric=value;render();break;
+    case 'level':case 'service':case 'period':ui.filters[id]=value;ui.filters.page=0;el('results').innerHTML=resultPane();break;
+    case 'tracePicker':ui.rid=value;el('results').innerHTML=resultPane();el('tracePicker')?.focus({preventScroll:true});break;
+    case 'speed':ui.speed=Number(value);break;
+  }
+});
+document.addEventListener('focusin',ev=>{
+  if(timer&&ev.target.matches('input,select,textarea')){
+    pause();const button=root.querySelector('[data-act="play"]');
+    if(button){button.innerHTML=icon('play',15)+'运行';button.className=''}
+    const time=root.querySelector('.time-select');
+    if(time)time.innerHTML=time.innerHTML.replace('运行','暂停');
+  }
+});
+document.addEventListener('input',ev=>{
+  const {id,value}=ev.target;
+  if(id==='word'){
+    ui.filters.q=value;ui.filters.page=0;el('results').innerHTML=resultPane();
+  }else if(id==='command')suggest();
+  else if(id==='note'&&!g.closed){
+    g.note=value;persist();
+    const need=requirements(g,sim);
+    el('remaining').textContent=need.length?'尚需完成 · '+need.join('，'):'提交后将判定假设、证据链与反证。';
+  }
+});
+document.addEventListener('keydown',ev=>{
+  if(ev.isComposing||ev.keyCode===229)return;
+  const id=ev.target.id, key=ev.key;
+  if(id==='command'){
+    const input=ev.target;
+    if(key==='Enter'){ev.preventDefault();runQuery(input.value);return}
+    if(key==='Tab'&&!ev.shiftKey&&input.value.trim()){
+      const option=Object.keys(queries).find(k=>k.startsWith(input.value.trim().toLowerCase()));
+      if(option&&option!==input.value.trim()){ev.preventDefault();input.value=option;suggest()}return;
+    }
+    if(['ArrowUp','ArrowDown'].includes(key)){
+      ev.preventDefault();historyIndex=clamp(historyIndex+(key==='ArrowUp'?-1:1),0,commandHistory.length);
+      input.value=commandHistory[historyIndex]||'';suggest();
+    }
+    return;
+  }
+  if(overlay.open||ev.target.matches('input,textarea,select,[contenteditable]'))return;
+  if((ev.ctrlKey||ev.metaKey)&&key.toLowerCase()==='k'){ev.preventDefault();handleAction('query');return}
+  if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.repeat&&id!=='chart')return;
+  if(id==='chart'){
+    const i=Number(ev.target.getAttribute('aria-valuenow'));
+    if(['ArrowLeft','ArrowRight'].includes(key)){
+      ev.preventDefault();pointHover(i+(key==='ArrowLeft'?-1:1));return;
+    }
+    if(key==='Enter'){ev.preventDefault();changeTime(windowStart()+i);return}
+  }
+  if(key===' '&&!ev.target.closest('button')){ev.preventDefault();handleAction('play')}
+  else if(key==='ArrowRight'){ev.preventDefault();handleAction('advance:1')}
+  else if(/^[1-8]$/.test(key))handleAction('tab:'+Object.keys(panels)[Number(key)-1]);
+  else if(key==='?')handleAction('help');
+});
+overlay.addEventListener('cancel',ev=>{ev.preventDefault();handleAction('close')});
+overlay.addEventListener('click',ev=>{
+  if(ev.target!==overlay)return;
+  const r=overlay.getBoundingClientRect();
+  if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)handleAction('close');
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){pause();render()}});
+window.addEventListener('pagehide',pause);
+render(!storageWarning);
+if(storageWarning)toast(storageWarning);
+if(g.closed)showReview();
+
+})();
+</script>
+</body>
+</html>

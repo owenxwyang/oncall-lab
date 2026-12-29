@@ -1,0 +1,23 @@
+// 独立维护的验收路线。仅测试和单独解答使用，构建网页时不会读入。
+module.exports=[
+  ['stack','release','trace','traffic'],
+  ['gc','mem','log','restart'],
+  ['connection','tx','trace','dbload'],
+  ['plan','log','trace','locks'],
+  ['locks','connection','log','victim'],
+  ['victim','log','trace','locks'],
+  ['key','dbload','log','ttl'],
+  ['ttl','dbload','trace','evict'],
+  ['evict','log','dbload','traffic'],
+  ['ready','stack','trace','ack'],
+  ['ack','stack','log','ready'],
+  ['redelivery','query','log','victim'],
+  ['workpool','trace','log','dbload'],
+  ['trace','log','workpool','traffic'],
+  ['quota','cpu','log','stack'],
+  ['restart','heap','log','gc'],
+  ['probe','release','log','mem'],
+  ['split','version','log','routine'],
+  ['trace','log','tail','dbload'],
+  ['origin','speed','dbload','traffic']
+];

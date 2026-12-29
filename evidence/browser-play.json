@@ -1,0 +1,311 @@
+{
+  "version": "Chrome/159.0.8154.113",
+  "details": [
+    {
+      "id": 1,
+      "score": 100,
+      "ticks": 7,
+      "steps": 3,
+      "ops": 3,
+      "locations": [
+        "jvm",
+        "overview",
+        "traces",
+        "overview"
+      ]
+    },
+    {
+      "id": 2,
+      "score": 100,
+      "ticks": 7,
+      "steps": 3,
+      "ops": 3,
+      "locations": [
+        "jvm",
+        "pods",
+        "logs",
+        "pods"
+      ]
+    },
+    {
+      "id": 3,
+      "score": 99,
+      "ticks": 8,
+      "steps": 3,
+      "ops": 3,
+      "locations": [
+        "jvm",
+        "db",
+        "traces",
+        "db"
+      ]
+    },
+    {
+      "id": 4,
+      "score": 100,
+      "ticks": 7,
+      "steps": 3,
+      "ops": 3,
+      "locations": [
+        "db",
+        "logs",
+        "traces",
+        "db"
+      ]
+    },
+    {
+      "id": 5,
+      "score": 99,
+      "ticks": 8,
+      "steps": 3,
+      "ops": 3,
+      "locations": [
+        "db",
+        "jvm",
+        "logs",
+        "db"
+      ]
+    },
+    {
+      "id": 6,
+      "score": 95,
+      "ticks": 11,
+      "steps": 3,
+      "ops": 5,
+      "locations": [
+        "db",
+        "logs",
+        "traces",
+        "db"
+      ]
+    },
+    {
+      "id": 7,
+      "score": 100,
+      "ticks": 7,
+      "steps": 3,
+      "ops": 3,
+      "locations": [
+        "cache",
+        "db",
+        "logs",
+        "cache"
+      ]
+    },
+    {
+      "id": 8,
+      "score": 100,
+      "ticks": 7,
+      "steps": 3,
+      "ops": 3,
+      "locations": [
+        "cache",
+        "db",
+        "traces",
+        "cache"
+      ]
+    },
+    {
+      "id": 9,
+      "score": 99,
+      "ticks": 8,
+      "steps": 3,
+      "ops": 3,
+      "locations": [
+        "cache",
+        "logs",
+        "db",
+        "overview"
+      ]
+    },
+    {
+      "id": 10,
+      "score": 100,
+      "ticks": 7,
+      "steps": 3,
+      "ops": 3,
+      "locations": [
+        "mq",
+        "jvm",
+        "traces",
+        "mq"
+      ]
+    },
+    {
+      "id": 11,
+      "score": 100,
+      "ticks": 7,
+      "steps": 3,
+      "ops": 3,
+      "locations": [
+        "mq",
+        "jvm",
+        "logs",
+        "mq"
+      ]
+    },
+    {
+      "id": 12,
+      "score": 99,
+      "ticks": 8,
+      "steps": 3,
+      "ops": 3,
+      "locations": [
+        "mq",
+        "db",
+        "logs",
+        "db"
+      ]
+    },
+    {
+      "id": 13,
+      "score": 100,
+      "ticks": 7,
+      "steps": 3,
+      "ops": 3,
+      "locations": [
+        "jvm",
+        "traces",
+        "logs",
+        "db"
+      ]
+    },
+    {
+      "id": 14,
+      "score": 99,
+      "ticks": 8,
+      "steps": 4,
+      "ops": 3,
+      "locations": [
+        "traces",
+        "logs",
+        "jvm",
+        "overview"
+      ]
+    },
+    {
+      "id": 15,
+      "score": 99,
+      "ticks": 9,
+      "steps": 4,
+      "ops": 3,
+      "locations": [
+        "pods",
+        "jvm",
+        "logs",
+        "jvm"
+      ]
+    },
+    {
+      "id": 16,
+      "score": 99,
+      "ticks": 8,
+      "steps": 4,
+      "ops": 3,
+      "locations": [
+        "pods",
+        "jvm",
+        "logs",
+        "jvm"
+      ]
+    },
+    {
+      "id": 17,
+      "score": 98,
+      "ticks": 10,
+      "steps": 6,
+      "ops": 3,
+      "locations": [
+        "pods",
+        "overview",
+        "logs",
+        "pods"
+      ]
+    },
+    {
+      "id": 18,
+      "score": 99,
+      "ticks": 9,
+      "steps": 4,
+      "ops": 3,
+      "locations": [
+        "overview",
+        "pods",
+        "logs",
+        "logs"
+      ]
+    },
+    {
+      "id": 19,
+      "score": 99,
+      "ticks": 8,
+      "steps": 4,
+      "ops": 3,
+      "locations": [
+        "traces",
+        "logs",
+        "overview",
+        "db"
+      ]
+    },
+    {
+      "id": 20,
+      "score": 93,
+      "ticks": 14,
+      "steps": 6,
+      "ops": 5,
+      "locations": [
+        "cache",
+        "mq",
+        "db",
+        "overview"
+      ]
+    }
+  ],
+  "memory": [
+    {
+      "id": 0,
+      "documents": 1,
+      "nodes": 927,
+      "jsEventListeners": 11,
+      "usedSize": 1271208
+    },
+    {
+      "id": 4,
+      "documents": 1,
+      "nodes": 937,
+      "jsEventListeners": 11,
+      "usedSize": 1634264
+    },
+    {
+      "id": 8,
+      "documents": 1,
+      "nodes": 949,
+      "jsEventListeners": 11,
+      "usedSize": 1925820
+    },
+    {
+      "id": 12,
+      "documents": 1,
+      "nodes": 937,
+      "jsEventListeners": 11,
+      "usedSize": 1760048
+    },
+    {
+      "id": 16,
+      "documents": 1,
+      "nodes": 937,
+      "jsEventListeners": 11,
+      "usedSize": 1931772
+    },
+    {
+      "id": 20,
+      "documents": 1,
+      "nodes": 954,
+      "jsEventListeners": 11,
+      "usedSize": 1994772
+    }
+  ],
+  "external": 0,
+  "errors": 0
+}

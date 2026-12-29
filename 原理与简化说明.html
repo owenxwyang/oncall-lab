@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>原理与简化说明 · 值班现场</title><style>:root{font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#21394b;background:#f3f6f8;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,dl,dd{margin:0}
+header{background:#12283a;color:#eefafa}nav{display:flex;gap:26px;align-items:center;flex-wrap:wrap;max-width:1070px;padding:15px 28px;margin:auto;font-size:14px}
+nav strong{display:flex;align-items:center;margin-right:auto;font-size:18px;gap:11px;color:white}nav strong svg{width:28px;height:28px}
+nav a{color:#d5e4ec;text-decoration:none}nav a[aria-current],nav a:hover{color:#95f1d7}
+a{color:#006e63;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:#005850}
+main{width:min(980px,100% - 42px);margin:32px auto 48px}
+.hero{border-radius:20px;padding:38px 42px;color:white;background:linear-gradient(128deg,#112a3e,#18495a);position:relative;overflow:hidden;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #74e2c43d;z-index:-1;width:320px;height:320px;border-radius:50%;top:-200px;right:-95px;box-shadow:0 0 0 28px #73e9d50d,0 0 0 56px #73e9d509,0 0 0 84px #73e9d508}
+.hero:after{top:auto;bottom:-300px;right:15%;width:330px;height:330px}
+.hero p{text-wrap:pretty;max-width:740px;color:#e0edf3;font-size:16px}
+.kicker{font-size:13px;font-weight:650;color:#8eedda;letter-spacing:.08em}
+.cta{display:inline-block;color:#093e38;background:#80e6c6;padding:8px 19px;border-radius:9px;margin-top:24px;text-decoration:none;font-weight:650}
+h1{text-wrap:balance;font-size:clamp(27px,4vw,38px);line-height:1.3;margin:9px 0 15px;letter-spacing:.02em}
+h2{font-size:23px;line-height:1.5;color:#102d41;margin-bottom:16px}
+h3,dt{font-size:17px;color:#103d48;font-weight:650;margin:23px 0 5px}
+p+p{margin-top:12px}li+li{margin-top:9px}
+section{background:white;border:1px solid #dce5eb;border-radius:15px;padding:28px 34px;margin-top:20px;overflow-wrap:anywhere}
+.step{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:18px;padding:17px 0}
+.step+.step{border-top:1px solid #e7edf1}.step h3{margin:0 0 4px}
+.step>b{background:#e4f6f2;color:#067165;font-size:16px;padding:8px 13px;border-radius:10px;line-height:1.45;font-family:ui-monospace,monospace}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;text-align:center}
+.strip b{padding:15px 8px;background:white;border:1px solid #dce5eb;border-radius:11px;font-size:14px;color:#315163}
+.strip b strong{display:block;font-size:26px;color:#00776b;line-height:1.35}
+.tip,.formula,.figure-card{margin:18px 0 0;background:#eaf7f4;color:#244d4e;border-radius:12px;padding:18px 22px;font-size:15px}
+.formula{background:#16344a;color:#f3fbff}.formula p+p{margin-top:5px}
+.figure-card{background:#f6f9fb}.figure-card svg{display:block;width:100%}.figure-card p,figcaption{font-size:14px;color:#526778}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:11px 12px;text-align:left;border-bottom:1px solid #e0e9ed;vertical-align:top}
+th{font-weight:650;color:#244c58;background:#eff5f7}td:first-child{font-weight:550}
+code{background:#f1f5f7;border-radius:5px;font:13px/1.6 ui-monospace,Menlo,monospace;padding:2px 5px;color:#17415d;overflow-wrap:anywhere}
+.diagram{display:flex;align-items:center;justify-content:center;gap:12px;margin:23px auto}
+.diagram div{border:1px solid #c3e7de;flex:1;text-align:center;background:#f0faf7;border-radius:12px;color:#0f6459;font-size:15px;font-weight:600;padding:16px 6px}
+.diagram small{display:block;color:#435e68;font-size:12px;font-weight:400}
+figure{margin:20px 0 0}figure img{max-width:100%;display:block;margin:0 auto;border-radius:11px;border:1px solid #dce5eb}
+figcaption{margin:10px 0 15px}.small{font-size:13px;color:#526877}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:18px}.twin img{max-height:740px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-top:26px;color:#536b7c;font-size:13px}
+summary{font-size:17px;font-weight:600;color:#1c4655;cursor:pointer;line-height:1.65;padding:12px 0}
+summary::marker{color:#008575}details+details{border-top:1px solid #dde7eb}
+details[open]{padding-bottom:20px}details h3{font-size:16px}details p{font-size:15px}
+.evidence{border-radius:10px;background:#f3f7f9;padding:15px 20px;margin-top:14px}.evidence small{display:block;color:#567081;line-height:1.6}
+.evidence p{font-size:14px}.evidence .counter{color:#98521a}
+hr{border:0;border-top:1px solid #dce5eb;margin:22px 0}
+@media(max-width:680px){:root{font-size:15px}nav{padding:13px 18px;gap:10px 18px;font-size:13px}nav strong{width:100%}main{width:calc(100% - 24px);margin-top:15px}.hero,section{padding:21px 18px}.hero p{font-size:15px}h2{font-size:20px}.strip{grid-template-columns:1fr 1fr}.tip,.figure-card,.formula,.evidence{padding:14px}.step{gap:11px}.step>b{padding:6px 8px;font-size:14px}td,th{padding:9px 7px}.diagram{flex-direction:column;gap:3px}.diagram div{width:100%;padding:10px}.diagram b{transform:rotate(90deg)}.twin{grid-template-columns:1fr}.scroll{overflow-x:auto}.scroll table{min-width:500px}summary{font-size:15px}ul{padding-left:20px}}
+@media print{nav,.cta,footer{display:none}main{margin:0;width:100%}.hero,section{border:0;padding:12px 0;background:transparent;color:black}.hero p,.kicker{color:#384f60}figure,.step,tr{break-inside:avoid}}
+</style></head><body>
+<header id="top"><nav><strong><svg viewBox="0 0 36 36" aria-hidden="true"><g fill="#71e6c5"><path d="M1 7l11 3v3L1 16zm34 0-11 3v3l11 3zM18 1l6 6H12z"/><path d="M13 15h10l1 6-12 3zm-2 12 14-4 1 7H10zM6 32h24v2H6z"/></g><path fill="#fff" d="M15 9h6v4h-6z"/></svg>值班现场</strong><a href="index.html">进入演练</a><a href="两分钟上手.html">上手指南</a><a href="验收记录.html">验收记录</a><a href="原理与简化说明.html" aria-current="page">原理与边界</a></nav></header>
+<main><div class="hero">
+<span class="kicker">工程笔记　/　训练模型与适用边界</span>
+<h1>从症状回到机制</h1>
+<p>同一条告警可能来自不同的瓶颈。这里解释如何读数、怎样交叉验证，以及游戏为有限时间的练习做了哪些简化。技术链接仅供主动查阅，全程断网仍可演练。</p>
+</div>
+<section><h2>时间怎样推进</h2>
+<p>一局由事件编号、种子、模式、时间刻度以及带生效时间的操作序列决定。加载时会核对预算、顺序、证据位置和恢复确认。改变种子会改变请求波动、观测噪声与选项顺序，同一关的核心机制和过关条件保持一致。</p>
+<div class="diagram" aria-label="每窗的计算顺序"><div>上一窗状态<small>积压、内存、重启</small></div><b>→</b><div>生效的处置<small>耗时与副作用</small></div><b>→</b><div>本窗计算<small>需求、处理、损失</small></div><b>→</b><div>现场证据<small>曲线、日志、链路</small></div></div>
+<p>告警时刻是第 0 步，之前保留 32 个采样点。常规变更发生在第 −8 步，症状从第 −7 步开始发展。每步 15 秒，标签为采样窗结束时刻。行动会推进到生效时刻，之前的读数保留，生效点开始展示新配置的结果。撤回也会消耗时间。</p>
+<div class="tip">模拟器不运行真实 Java、Go、数据库或集群。压力到延迟和失败率的映射、服务容量、操作耗时、侧效应和风险扣分都是教学参数。请勿据此推断真实系统容量或直接套用处置。</div>
+</section>
+<section><h2>读数约定</h2>
+<dl>
+<dt>入口、成功吞吐和受影响次数</dt><dd>入口包含被拒绝的请求。每组先算受理，再扣除业务失败。每窗影响为 15 ×（每秒入口 − 每秒成功吞吐）并取整。拒绝的请求只计一次。异步事件用回执超时或重复效果表示业务失败。接班前的损失会展示，计分只用接班后的增量。</dd>
+<dt>路由组与分位数</dt><dd>A、B、C 表示路由采样组，增加副本后仍沿用这三个组。全局入口等于三组之和，失败率按各组实际受理量加权。P50、P95、P99 是有序的合成分位点，全局分位数按压力和小群体暴露程度另估，不能把分组 P95 直接平均。JVM 面板采用代表进程口径，数据库、缓存、队列属于共享服务。</dd>
+<dt>窗口与基线</dt><dd>曲线基线取变更前同组采样均值，交接卡与恢复门槛用设定的同档容量基准，二者会有小幅差别。时间窗决定趋势与请求范围，指标卡和组件面板取末点。没有受理请求时不画延迟，完全关闭入口显示 100% 不可用。</dd>
+<dt>日志与请求</dt><dd>每组每窗抽取至多两条业务记录，保留异常与正常对照。正常请求可能也有不影响业务的附属警告。采样倾向保留异常，不能用日志占比推算真实失败率。请求 ID 是短教学标识，日志时间由各调用段的结束时刻生成。</dd>
+</dl>
+<div class="figure-card">
+<svg viewBox="0 0 660 218" role="img" aria-label="原创调用链示意。请求总耗时二百毫秒，缓存与资料同时开始，两者重叠时间不能重复累加。">
+<g fill="#425e71" font-size="14"><text x="137" y="18">0</text><text x="259" y="18">50</text><text x="379" y="18">100</text><text x="505" y="18">150</text><text x="599" y="18">200 ms</text></g>
+<path d="M140 25V207 M265 25V207 M390 25V207 M515 25V207 M640 25V207" fill="none" stroke="#dce5ea"/>
+<g font-size="15" fill="#263d50"><text x="4" y="52">入口　200</text><text x="4" y="87">应用　160</text><text x="4" y="122">缓存　40</text><text x="4" y="157">用户资料　60</text><text x="4" y="192">串行计算　70</text></g>
+<rect x="140" y="37" width="500" height="16" rx="4" fill="#274f70"/><rect x="190" y="72" width="400" height="16" rx="4" fill="#008175"/>
+<rect x="215" y="107" width="100" height="16" rx="4" fill="#4cafa2"/><rect x="215" y="142" width="150" height="16" rx="4" fill="#4cafa2"/>
+<rect x="390" y="177" width="175" height="16" rx="4" fill="#dc583f"/></svg>
+<p>原创示意。缓存和资料读取同时开始，较慢的 60 ms 决定这段何时结束。整条请求耗时 200 ms，应用和子段的时间都已包含在内。</p></div>
+</section>
+<section><h2>机制速查与技术依据</h2>
+<p>版本号限定本作采用的语义范围。部分站点维护滚动文档，后续默认值和新特性不在模拟范围内。链接指向技术提供方，点击会离开本地说明。</p>
+<h3>JVM、线程与池化资源</h3>
+<p><b>J1 · Java SE 21</b>　<a rel="noopener noreferrer" target="_blank" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.State.html">Thread.State</a> 中的 RUNNABLE 也可能包含等待处理器等资源的线程。需对照热点栈、实际 CPU 和单位请求计算量。游戏把 WAITING 与 TIMED_WAITING 合并，不列举新建及已终止线程。</p>
+<p><b>J2 · HotSpot 21 / G1</b>　<a rel="noopener noreferrer" target="_blank" href="https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-garbage-collector-tuning.html">G1 调优指南</a>讨论老年代空间回收不足与 Full GC。本作模拟对象保留和回收后的水位，未实现逐对象分区、标记与晋升。一次长停顿本身不能证明内存泄漏。</p>
+<p><b>J3 · Java SE 21</b>　<a rel="noopener noreferrer" target="_blank" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html">ThreadPoolExecutor</a> 的线程上限与排队策略共同影响入队、扩线程和拒绝行为。模型以有界等待、净处理差额和队尾耗时抽象积压。</p>
+<p><b>J4 · HotSpot 21</b>　<a rel="noopener noreferrer" target="_blank" href="https://docs.oracle.com/en/java/javase/21/vm/native-memory-tracking.html">Native Memory Tracking</a> 不能覆盖一切本地分配。堆、进程 RSS、原生分配和容器内存的口径各异，不能把这些数字直接相加。</p>
+<p><b>J5 · HikariCP 5.1.0</b>　<a rel="noopener noreferrer" target="_blank" href="https://github.com/brettwooldridge/HikariCP/blob/HikariCP-5.1.0/README.md">官方池配置</a>定义上限及借用超时。借不到连接时 SQL 可能还没有发出。模型并列展示借用等待、事务边界和数据库执行时间。</p>
+<h3>MySQL 8.4 · InnoDB</h3>
+<p><b>M1 / M4</b>　<a rel="noopener noreferrer" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain-output.html">EXPLAIN 输出</a>中的 rows 是估算。<a rel="noopener noreferrer" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/explain.html">EXPLAIN ANALYZE</a> 涉及实际执行。面板把估算、样本扫描和输出并列，属于教学重绘，页面 SQL 均为不可执行的字符串。</p>
+<p><b>M2 / M3</b>　<a rel="noopener noreferrer" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/performance-schema-data-lock-waits-table.html">data_lock_waits</a>区分请求方与持有方。<a rel="noopener noreferrer" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html">死锁机制</a>和<a rel="noopener noreferrer" target="_blank" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html">处理建议</a>说明资源次序和整笔事务重试的重要性。当前锁图可能已经无环，要结合历史回放。这里只画少量事务和记录，没有真正的隔离级别或间隙锁执行器。</p>
+<h3>缓存与并发重建</h3>
+<p><b>C1 / C4 · Redis 7.2</b>　参考<a rel="noopener noreferrer" target="_blank" href="https://raw.githubusercontent.com/redis/redis/7.2/redis.conf">官方配置</a>、<a rel="noopener noreferrer" target="_blank" href="https://redis.io/docs/latest/develop/reference/eviction/">淘汰策略</a>与<a rel="noopener noreferrer" target="_blank" href="https://redis.io/docs/latest/commands/info/">INFO</a>。模拟选用允许淘汰的策略，通过同窗计数增量计算命中率、自然过期与淘汰。maxmemory 与主机物理内存有别，访问量相近时也会出现命中率下降。</p>
+<p><b>C2 / C3</b>　<a rel="noopener noreferrer" target="_blank" href="https://redis.io/docs/latest/commands/expire/">过期机制</a>包含访问时检查和主动清理。<a rel="noopener noreferrer" target="_blank" href="https://aws.amazon.com/builders-library/caching-challenges-and-strategies/">AWS 缓存设计经验</a>解释同一资源失效引起的并发回源。<a rel="noopener noreferrer" target="_blank" href="https://pkg.go.dev/golang.org/x/sync/singleflight">Go x/sync/singleflight</a>（查阅版本 v0.25.0）的 Group 可共享同键正在执行的加载。此处取该接口的并发语义，不假设它自动跨进程生效。</p>
+<h3>RabbitMQ 4.1 · 手动确认</h3>
+<p><b>Q1 / Q2</b>　参考<a rel="noopener noreferrer" target="_blank" href="https://www.rabbitmq.com/docs/4.1/confirms">消费者确认与发布确认</a>、<a rel="noopener noreferrer" target="_blank" href="https://www.rabbitmq.com/docs/4.1/queues">队列状态</a>。发布成功与消费完成分开处理，已投递未确认的消息可能在通道关闭后重新入队。</p>
+<p><b>Q3 / Q4</b>　<a rel="noopener noreferrer" target="_blank" href="https://www.rabbitmq.com/docs/4.1/consumer-prefetch">预取窗口</a>限制未确认数量。“总信用”是消费者窗口的教学汇总。<a rel="noopener noreferrer" target="_blank" href="https://www.rabbitmq.com/docs/4.1/reliability">可靠性指南</a>讨论重复投递与业务幂等。重投记录本身不能证明业务重复生效。</p>
+<div class="formula"><p>本窗 ready = 上窗 ready + 新发布 + 重新入队 − 本窗投递</p>
+<p>本窗 unacked = 上窗 unacked + 本窗投递 − 重新入队 − 确认</p>
+<p>两项相加，只有新发布与确认改变消息总数。</p></div>
+<p>模型按窗结算整数消息，允许同窗内确认后再次利用信用。总数不含死信、过期删除、清空和丢弃。重投从待重投集合取出，重复效果另计。速率除以 15 后显示到小数点后一位，守恒检查使用原始条数。</p>
+<h3>Kubernetes · Linux 容器</h3>
+<p><b>K1 · 1.34 常规容器语义</b>　<a rel="noopener noreferrer" target="_blank" href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">资源管理</a>和<a rel="noopener noreferrer" target="_blank" href="https://raw.githubusercontent.com/kubernetes/website/release-1.34/content/en/docs/concepts/configuration/manage-resources-containers.md">1.34 文档源文件</a>说明 CPU 与内存上限的执行方式不同。检查<a rel="noopener noreferrer" target="_blank" href="https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/">OOMKilled 退出原因</a>应结合之前的峰值，退出码本身不能唯一说明原因。游戏不模拟内核的 OOM 选择算法。</p>
+<p><b>K2 / K3</b>　<a rel="noopener noreferrer" target="_blank" href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">启动、存活、就绪检查</a>的后果各异。启动探针通过前可阻止另外两类探针运行。参考<a rel="noopener noreferrer" target="_blank" href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">灰度发布</a>与<a rel="noopener noreferrer" target="_blank" href="https://raw.githubusercontent.com/kubernetes/website/release-1.34/content/en/docs/concepts/workloads/controllers/deployment.md">1.34 版本说明</a>。本作由路由层显式设置流量权重，副本数与权重不自动等同。</p>
+<h3>端到端时间与重试</h3>
+<p><b>T1 / S1</b>　<a rel="noopener noreferrer" target="_blank" href="https://opentelemetry.io/docs/specs/otel/trace/api/">OpenTelemetry Trace API</a>定义调用段、起止时间和父子上下文。游戏用简化结构，不对接真实追踪协议。指标组织参考 <a rel="noopener noreferrer" target="_blank" href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE 监控章节</a>中的流量、延迟、错误和饱和度。</p>
+<p><b>R1</b>　<a rel="noopener noreferrer" target="_blank" href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">AWS Builders’ Library</a>讨论重试放大、退避与抖动。各层最大尝试数相乘可得上界。瀑布只展开一轮内部尝试，实际轮数与上限通过日志区分。</p>
+<p><b>N1 / N2 · NGINX HTTP 模块</b>　<a rel="noopener noreferrer" target="_blank" href="https://nginx.org/en/docs/http/ngx_http_core_module.html#var_request_time">请求总耗时</a>、<a rel="noopener noreferrer" target="_blank" href="https://nginx.org/en/docs/http/ngx_http_upstream_module.html#var_upstream_response_time">上游响应耗时</a>与<a rel="noopener noreferrer" target="_blank" href="https://nginx.org/en/docs/http/ngx_http_core_module.html#limit_rate">响应传输限速</a>提供不同观测角度。时间变量参考毫秒分辨率可用的 1.3.9 以后语义。模型假设接收、上游、写回顺序发生，未模拟流式传输、代理缓冲与多次上游切换。</p>
+</section>
+<section><h2>交班判定与计分</h2>
+<p>结构检查会先提示缺少哪些步骤。正式提交后，所选原因必须与本轮独立问题一致，至少三条有效正向记录来自三个不同面板，另需一条反证。复合事故还需覆盖两个问题的直接组件。验证必须在最终变更之后完成，并且在时限内提交。小结只检查长度，正文不参与语义评分。</p>
+<div class="scroll"><table><thead><tr><th>分项</th><th>上限</th><th>可复算规则</th></tr></thead><tbody>
+<tr><td>用户保护</td><td>20</td><td>起始 20。每累计损失相当于 6 秒基准入口的请求，扣 1 分。模拟时间每满 8 步再扣 1 分。两项分别向下取整。</td></tr>
+<tr><td>根因判断</td><td>20</td><td>20 乘以实际命中原因数再除以本关原因总数，向下取整。</td></tr>
+<tr><td>证据链</td><td>22</td><td>每个独立关键面板 6 分，最多 3 个。有反证加 4 分。复合事故只取到一边的直接证据时，面板数最多计 2。</td></tr>
+<tr><td>操作与回退</td><td>12</td><td>暂停入口扣 7，次要无效调整扣 2，高风险误操作或被保护窗口拦截扣 4。已生效的风险操作撤回可减免一次 1 分。</td></tr>
+<tr><td>修复效果</td><td>16</td><td>移除所有持久原因 10 分，同时达到业务健康且恢复正常入口与容量再得 6 分。</td></tr>
+<tr><td>稳定验证</td><td>10</td><td>完成连续观察 6 分，手动确认 4 分。后续变更会重置观察和确认。</td></tr>
+</tbody></table></div>
+<p>各分项最低 0 分。每层提示再扣 3 分，最终以 0 至 100 分为界，未通过最高 69 分。通过与否由规则判定，不由得分反推。最新单关记录未通过或低于 85 分时会进入按主题重练列表。成绩表的“待重练”为该条记录自身的判定。</p>
+<p>恢复窗口要求失败率低于 1%，P95 不超过设定基准的 1.3 倍，受理量不低于设定基准的 92%。异步事故还要求 ready 小于 100、unacked 不超过 80、当窗无重复效果。存在保留对象、预热或执行器积压的场景还要等待对应压力消退。不同事件所需窗口为 45、60 或 90 秒。阈值仅用于教学，本作没有设置真实服务承诺。</p>
+</section>
+<footer><span>潮汐票务　/　离线教学演练</span><a href="#top">回到页首 ↑</a></footer></main></body></html>
